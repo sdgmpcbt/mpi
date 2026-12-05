@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI IPAS Kelas 4 - Bentuk dan Fungsi Pancaindra | SD Global Mandiri Patrol</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Fredoka untuk nuansa ramah anak SD namun bersih dan terbaca jelas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#0284c7',
+              lightBlue: '#e0f2fe',
+              green: '#16a34a',
+              yellow: '#facc15',
+              orange: '#f97316',
+              navy: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef9c3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Animasi lembut untuk elemen interaktif */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    @keyframes vibrateSound {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    @keyframes scentFloat {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      25% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(115px, -65px) scale(1.15); opacity: 0; }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    .hotspot-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: rgba(250, 204, 21, 0.7);
+      animation: pulseRing 1.8s infinite;
+      z-index: -1;
+    }
+    .scent-particle {
+      animation: scentFloat 2.8s ease-in-out infinite;
+    }
+    .scent-particle-2 {
+      animation: scentFloat 2.8s ease-in-out 0.9s infinite;
+    }
+    .scent-particle-3 {
+      animation: scentFloat 2.8s ease-in-out 1.8s infinite;
+    }
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR GLOBAL (Tampil setelah Splash Screen)              -->
+  <!-- ===================================================================== -->
+  <header id="globalHeader" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Identitas Sekolah & Mata Pelajaran -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('menu')" title="Ke Menu Utama">
+        <!-- SVG Logo SD Global Mandiri Patrol -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 p-1.5 shadow flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+            <circle cx="32" cy="32" r="26" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="3"/>
+            <path d="M18 36C18 26 24 20 32 20C40 20 46 26 46 36" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 44L32 26L42 44H22Z" fill="#ffffff"/>
+            <circle cx="32" cy="16" r="4" fill="#facc15"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <p class="text-[11px] sm:text-xs font-extrabold tracking-wider text-emerald-700 uppercase">SD GLOBAL MANDIRI PATROL</p>
+          <p class="text-sm sm:text-base font-display font-bold text-sky-900">IPAS Kelas 4 • Pancaindra</p>
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi Global -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="navigateTo('menu')" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95" title="Menu Utama (Beranda)">
+          <span>🏠</span>
+          <span class="hidden md:inline">Menu</span>
+        </button>
+
+        <button onclick="navigateTo('guide')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm flex items-center gap-1 transition active:scale-95" title="Petunjuk Penggunaan">
+          <span>❓</span>
+          <span class="hidden lg:inline">Petunjuk</span>
+        </button>
+
+        <button onclick="replayCurrentNarration()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm flex items-center gap-1 transition active:scale-95" title="Ulangi Narasi Suara Layar Ini">
+          <span>🗣️</span>
+          <span class="hidden lg:inline">Bacakan</span>
+        </button>
+
+        <button id="muteToggleBtn" onclick="toggleAudioMute()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition active:scale-95" title="Aktifkan / Matikan Suara">
+          <span id="muteIcon">🔊</span>
+          <span id="muteLabel" class="hidden sm:inline">Suara Aktif</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTAINER UTAMA HALAMAN (SPA VIEWS)                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 1: SPLASH SCREEN / TITLE PAGE                                 -->
+    <!-- =================================================================== -->
+    <section id="view-splash" class="min-h-[88vh] flex flex-col justify-center items-center">
+      <div class="w-full max-w-4xl bg-white/95 rounded-3xl shadow-2xl border-4 border-sky-300 overflow-hidden relative">
+        <!-- Dekorasi Latar Laboratorium Sains -->
+        <div class="bg-gradient-to-r from-sky-600 via-cyan-600 to-emerald-600 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-white">
+          <div class="flex items-center gap-3">
+            <!-- Emblem Instansi -->
+            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur border-2 border-white/60 flex items-center justify-center p-1.5 shadow-inner">
+              <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                <circle cx="32" cy="32" r="27" stroke="#facc15" stroke-width="3.5"/>
+                <path d="M20 44L32 22L44 44H20Z" fill="#ffffff"/>
+                <circle cx="32" cy="15" r="4" fill="#facc15"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-900 font-extrabold text-[11px] tracking-wider uppercase">Media Pembelajaran Interaktif</span>
+              <h2 class="font-display font-bold text-base sm:text-lg tracking-wide">SD GLOBAL MANDIRI PATROL</h2>
+            </div>
+          </div>
+
+          <!-- Tombol Mute di Splash Screen -->
+          <button onclick="toggleAudioMute()" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <span class="splash-mute-icon">🔊</span>
+            <span class="splash-mute-text">Suara: Aktif</span>
+          </button>
+        </div>
+
+        <!-- Konten Utama Splash Screen -->
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200">
+              <span>🔬</span>
+              <span>IPAS | Kelas IV (Fase B) | Kurikulum Merdeka</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 leading-tight">
+              Jelajah Pancaindra Manusia: <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">Kenali Bentuk &amp; Fungsinya!</span>
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Ayo bertualang di Laboratorium Sains SD Global Mandiri Patrol! Kita akan mengamati bentuk bagian tubuh pancaindra, mencoba simulasi percobaan seru, dan menguji pemahamanmu.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <button onclick="startLearning()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-display font-bold text-lg sm:text-xl shadow-lg shadow-amber-300/60 border-b-4 border-orange-600 flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5 active:translate-y-0.5">
+                <span>MULAI BELAJAR</span>
+                <span class="text-2xl">▶</span>
+              </button>
+
+              <button onclick="navigateTo('menu')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-sm border-2 border-sky-200 transition">
+                Langsung ke Menu Utama 🧭
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Karakter Lab Sains & Ikon 5 Indra -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-xs sm:max-w-sm bg-gradient-to-b from-sky-100 to-emerald-100 rounded-3xl p-4 border-2 border-sky-200 shadow-inner animate-float">
+              <svg viewBox="0 0 320 300" class="w-full h-auto" fill="none">
+                <!-- Latar Lingkaran Lab -->
+                <circle cx="160" cy="155" r="115" fill="#ffffff" stroke="#bae6fd" stroke-width="4"/>
+                <!-- Tabung Reaksi Kiri -->
+                <rect x="44" y="185" width="22" height="58" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <path d="M46 212H64V232C64 237 60 241 55 241C50 241 46 237 46 232V212Z" fill="#38bdf8"/>
+                <circle cx="53" cy="202" r="3" fill="#0284c7"/>
+                <circle cx="58" cy="194" r="2.5" fill="#0284c7"/>
+                <!-- Tabung Erlenmeyer Kanan -->
+                <path d="M254 190H270L282 238C283 242 280 245 276 245H248C244 245 241 242 242 238L254 190Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+                <path d="M246 222H278L281 237C282 241 279 244 275 244H249C245 244 242 241 243 237L246 222Z" fill="#4ade80"/>
+                <!-- Karakter Siswa Sains -->
+                <circle cx="160" cy="145" r="46" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+                <!-- Rambut -->
+                <path d="M114 140C114 110 135 94 160 94C185 94 206 110 206 140C198 124 182 118 160 118C138 118 122 124 114 140Z" fill="#1e293b"/>
+                <!-- Kacamata Lab -->
+                <rect x="128" y="134" width="26" height="20" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <rect x="166" y="134" width="26" height="20" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <line x1="154" y1="144" x2="166" y2="144" stroke="#0284c7" stroke-width="3"/>
+                <circle cx="141" cy="144" r="4" fill="#0f172a"/>
+                <circle cx="179" cy="144" r="4" fill="#0f172a"/>
+                <!-- Senyum -->
+                <path d="M148 166C153 173 167 173 172 166" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Jas Lab Putih -->
+                <path d="M108 248C108 214 128 195 160 195C192 195 212 214 212 248H108Z" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                <path d="M160 195V248" stroke="#cbd5e1" stroke-width="2.5"/>
+                <!-- 5 Lencana Pancaindra Melayang -->
+                <!-- Mata -->
+                <g transform="translate(88, 52)">
+                  <circle cx="22" cy="22" r="22" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+                  <ellipse cx="22" cy="22" rx="13" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                  <circle cx="22" cy="22" r="4.5" fill="#0284c7"/>
+                </g>
+                <!-- Telinga -->
+                <g transform="translate(188, 52)">
+                  <circle cx="22" cy="22" r="22" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/>
+                  <path d="M20 11C28 11 31 17 29 24C27 30 23 34 19 33" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- Hidung -->
+                <g transform="translate(138, 22)">
+                  <circle cx="22" cy="22" r="22" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                  <path d="M22 11L17 26C17 29 21 31 25 29" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- Lidah -->
+                <g transform="translate(36, 114)">
+                  <circle cx="20" cy="20" r="20" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
+                  <path d="M12 18C12 27 16 31 20 31C24 31 28 27 28 18H12Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+                </g>
+                <!-- Kulit / Tangan -->
+                <g transform="translate(244, 114)">
+                  <circle cx="20" cy="20" r="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+                  <path d="M14 25V15M18 25V12M22 25V13M26 25V16" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 2: PETUNJUK PENGGUNAAN                                        -->
+    <!-- =================================================================== -->
+    <section id="view-guide" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider">Bagian Pendahuluan</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Petunjuk Penggunaan Media</h2>
+          </div>
+          <span class="text-4xl">🧭</span>
+        </div>
+
+        <p class="text-slate-600 mb-6 text-sm sm:text-base">
+          Sebelum memulai petualangan belajar, kenali terlebih dahulu fungsi tombol-tombol navigasi berikut agar kamu mudah menjelajahi seluruh isi materi dan simulasi:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-600 text-white text-2xl flex items-center justify-center shrink-0 shadow">🏠</div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-sky-900">Tombol Menu Utama (Beranda)</h3>
+              <p class="text-sm text-slate-600">Digunakan untuk kembali ke peta Menu Utama kapan saja sehingga kamu bebas memilih bagian belajar.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white text-xl font-bold flex items-center justify-center shrink-0 shadow">◀ ▶</div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-emerald-900">Tombol Sebelumnya &amp; Selanjutnya</h3>
+              <p class="text-sm text-slate-600">Digunakan untuk berpindah ke halaman materi atau tahap pembelajaran berikutnya secara berurutan.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white text-2xl flex items-center justify-center shrink-0 shadow">🔊</div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-indigo-900">Tombol Suara &amp; Bacakan Narasi</h3>
+              <p class="text-sm text-slate-600">Mengaktifkan atau mematikan efek bunyi serta mendengarkan narasi penjelasan materi secara otomatis.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 text-2xl flex items-center justify-center shrink-0 shadow">🎯</div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-amber-900">Titik Interaktif (Hotspot Anatomi)</h3>
+              <p class="text-sm text-slate-600">Klik tombol atau titik bagian organ tubuh pada gambar untuk melihat detail bentuk serta fungsinya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('splash')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span>Halaman Sampul</span>
+          </button>
+          <button onclick="navigateTo('competency')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span>Tujuan Pembelajaran</span>
+            <span>▶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 3: KOMPETENSI / TUJUAN PEMBELAJARAN                           -->
+    <!-- =================================================================== -->
+    <section id="view-competency" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs uppercase tracking-wider">Kurikulum Merdeka • IPAS Fase B</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Kompetensi &amp; Tujuan Pembelajaran</h2>
+          </div>
+          <span class="text-4xl">🎯</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          <!-- Capaian Pembelajaran -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-50 to-cyan-50 border-2 border-sky-200">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold text-xs">CP FASE B</span>
+              <h3 class="font-display font-bold text-lg text-sky-950">Capaian Pembelajaran</h3>
+            </div>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Murid menganalisis hubungan antara <strong>bentuk</strong> serta <strong>fungsi</strong> bagian tubuh pada manusia, khususnya sistem alat indra (pancaindra) dalam merespons rangsangan lingkungan.
+            </p>
+          </div>
+
+          <!-- Tujuan Pembelajaran -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">TP UTAMA</span>
+              <h3 class="font-display font-bold text-lg text-emerald-950">Tujuan Pembelajaran</h3>
+            </div>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Melalui eksplorasi media interaktif dan simulasi percobaan, <strong>murid dapat menjelaskan bentuk dan fungsi pancaindra manusia dengan tepat</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Indikator Ketercapaian -->
+        <div class="p-5 rounded-2xl bg-amber-50/80 border-2 border-amber-200">
+          <h3 class="font-display font-bold text-lg text-amber-950 mb-3 flex items-center gap-2">
+            <span>📌</span>
+            <span>Indikator Ketercapaian Tujuan Pembelajaran:</span>
+          </h3>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Mengidentifikasi <strong>lima alat indra manusia</strong> (mata, telinga, hidung, lidah, dan kulit) beserta jenis rangsangan yang diterimanya.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Menjelaskan <strong>bentuk bagian luar dan bagian dalam utama</strong> pada masing-masing pancaindra.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Menghubungkan <strong>bentuk struktur bagian pancaindra dengan fungsinya</strong> dalam kehidupan sehari-hari.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('guide')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span>Petunjuk Penggunaan</span>
+          </button>
+          <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span>Masuk ke Menu Utama</span>
+            <span>🏠</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 4: MENU UTAMA (PETA EKSPLORASI NON-LINEAR)                    -->
+    <!-- =================================================================== -->
+    <section id="view-menu" class="hidden space-y-6">
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider">Peta Petualangan Sains</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Menu Utama Pembelajaran</h2>
+            <p class="text-slate-600 text-sm sm:text-base">Pilih stasiun belajar di bawah ini. Kamu dapat menjelajah secara berurutan maupun bebas memilih topik!</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="navigateTo('guide')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition">❓ Petunjuk</button>
+            <button onclick="navigateTo('competency')" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm transition">🎯 Tujuan Belajar</button>
+          </div>
+        </div>
+
+        <!-- Grid 5 Kartu Stasiun Belajar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Stasiun 1: Materi Pancaindra -->
+          <button onclick="navigateTo('material')" class="group text-left p-6 rounded-3xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 relative overflow-hidden">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">📘</div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-100">Stasiun 1 • Inti Materi</span>
+            <h3 class="text-xl font-display font-bold mt-0.5">Materi Pancaindra</h3>
+            <p class="text-sm text-sky-100 mt-2">Pelajari bentuk anatomi dan fungsi Mata, Telinga, Hidung, Lidah, dan Kulit secara interaktif.</p>
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/20 px-3 py-1.5 rounded-full">
+              <span>Buka Materi</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Stasiun 2: Lab Simulasi Interaktif -->
+          <button onclick="navigateTo('simulation')" class="group text-left p-6 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 relative overflow-hidden">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">🧪</div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">Stasiun 2 • Praktik</span>
+            <h3 class="text-xl font-display font-bold mt-0.5">Lab Simulasi Interaktif</h3>
+            <p class="text-sm text-emerald-100 mt-2">Uji coba pasangkan organ, atur cahaya &amp; suara, serta pecahkan kasus detektif sains!</p>
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/20 px-3 py-1.5 rounded-full">
+              <span>Masuk Lab</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Stasiun 3: Rangkuman Materi -->
+          <button onclick="navigateTo('summary')" class="group text-left p-6 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 relative overflow-hidden">
+            <div class="w-14 h-14 rounded-2xl bg-white/40 backdrop-blur flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">📝</div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">Stasiun 3 • Kesimpulan</span>
+            <h3 class="text-xl font-display font-bold mt-0.5">Rangkuman Materi</h3>
+            <p class="text-sm text-amber-950/90 mt-2">Lihat peta konsep utama hubungan bentuk dan fungsi kelima pancaindra manusia.</p>
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/50 px-3 py-1.5 rounded-full">
+              <span>Baca Rangkuman</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Stasiun 4: Kuis Evaluasi -->
+          <button onclick="navigateTo('quiz')" class="group text-left p-6 rounded-3xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 relative overflow-hidden">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">🏆</div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-200">Stasiun 4 • Evaluasi</span>
+            <h3 class="text-xl font-display font-bold mt-0.5">Kuis Evaluasi (10 Soal)</h3>
+            <p class="text-sm text-purple-100 mt-2">Uji pemahamanmu dengan 10 soal pilihan ganda, umpan balik langsung, dan raih Bintang Sains!</p>
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/20 px-3 py-1.5 rounded-full">
+              <span>Mulai Kuis</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Stasiun 5: Referensi & Profil -->
+          <button onclick="navigateTo('profile')" class="group text-left p-6 rounded-3xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 relative overflow-hidden sm:col-span-2 lg:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">🏫</div>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Stasiun 5 • Informasi</span>
+                <h3 class="text-xl font-display font-bold mt-0.5">Referensi &amp; Profil Pengembang</h3>
+                <p class="text-sm text-slate-300 mt-1">Sumber buku teks Kurikulum Merdeka Kemendikbudristek serta identitas Guru IPAS Kelas IV SD Global Mandiri Patrol.</p>
+                <div class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 px-3 py-1.5 rounded-full">
+                  <span>Lihat Profil &amp; Sumber</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 5–9: PENYAJIAN MATERI (EKSPLORASI 5 ALAT INDRA)               -->
+    <!-- =================================================================== -->
+    <section id="view-material" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-sky-200">
+        <!-- Header Materi -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs uppercase tracking-wider">Bagian Isi • Eksplorasi Anatomi</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Mengenal Bentuk &amp; Fungsi Pancaindra</h2>
+          </div>
+          <button onclick="speakSenseIntro()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow transition">
+            <span>🔊</span>
+            <span>Dengarkan Penjelasan Indra Ini</span>
+          </button>
+        </div>
+
+        <!-- Tab Selector 5 Pancaindra -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-3 my-5" id="senseTabs">
+          <button onclick="selectSense(0)" data-sense="0" class="sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+            <span class="text-xl sm:text-2xl">👁️</span>
+            <span>Mata</span>
+          </button>
+          <button onclick="selectSense(1)" data-sense="1" class="sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+            <span class="text-xl sm:text-2xl">👂</span>
+            <span>Telinga</span>
+          </button>
+          <button onclick="selectSense(2)" data-sense="2" class="sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+            <span class="text-xl sm:text-2xl">👃</span>
+            <span>Hidung</span>
+          </button>
+          <button onclick="selectSense(3)" data-sense="3" class="sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+            <span class="text-xl sm:text-2xl">👅</span>
+            <span>Lidah</span>
+          </button>
+          <button onclick="selectSense(4)" data-sense="4" class="sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+            <span class="text-xl sm:text-2xl">✋</span>
+            <span>Kulit</span>
+          </button>
+        </div>
+
+        <!-- Area Konten Dinamis Indra Terpilih -->
+        <div id="senseContentContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Kiri: Kanvas Anatomi Interaktif & Demo Animasi -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-3xl p-4 sm:p-5 border-2 border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="senseBadgeRangsangan" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">Rangsangan: Cahaya</span>
+              <span class="text-xs font-bold text-slate-500">Klik tombol bagian untuk detail!</span>
+            </div>
+
+            <!-- Wadah SVG Anatomi -->
+            <div id="senseSvgStage" class="w-full bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-center min-h-[250px] sm:min-h-[280px] relative overflow-hidden">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Kontrol Animasi Mini Khusus tiap Indra -->
+            <div id="senseMiniDemoControls" class="p-3.5 rounded-2xl bg-sky-100/80 border border-sky-200">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Penjelasan Konsep, Tombol Hotspot Bagian, & Kartu Detail -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200">
+              <h3 id="senseTitle" class="text-2xl font-display font-bold text-slate-900">1. Mata (Indra Penglihat)</h3>
+              <p id="senseOverview" class="text-slate-700 text-sm sm:text-base mt-2 leading-relaxed"></p>
+            </div>
+
+            <!-- Daftar Tombol Bagian Anatomi (Hotspot Selector) -->
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Pilih Bagian Organ untuk Melihat Bentuk &amp; Fungsinya:</p>
+              <div id="sensePartButtons" class="flex flex-wrap gap-2">
+                <!-- Diisi dinamis oleh JS -->
+              </div>
+            </div>
+
+            <!-- Kartu Detail Bagian Terpilih -->
+            <div id="sensePartDetailCard" class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-sm transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 id="partDetailName" class="text-lg font-display font-bold text-amber-950">Bagian Organ</h4>
+                <span id="partDetailGroup" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-bold text-xs">Struktur</span>
+              </div>
+              <div class="space-y-2 text-sm sm:text-base text-slate-700">
+                <p><strong class="text-slate-900">Bentuk &amp; Ciri:</strong> <span id="partDetailShape"></span></p>
+                <p><strong class="text-slate-900">Fungsi Utama:</strong> <span id="partDetailFunction"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Antar Indra & Ke Simulasi -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevSenseBtn" onclick="prevSense()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span id="prevSenseLabel">Menu Utama</span>
+          </button>
+
+          <div class="text-xs font-bold text-slate-500" id="senseStepIndicator">Indra 1 dari 5</div>
+
+          <button id="nextSenseBtn" onclick="nextSense()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span id="nextSenseLabel">Telinga</span>
+            <span>▶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 10: AKTIVITAS INTERAKTIF / LAB SIMULASI                       -->
+    <!-- =================================================================== -->
+    <section id="view-simulation" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-emerald-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider">Bagian Isi • Praktik Laboratorium</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Lab Simulasi Interaktif Pancaindra</h2>
+          </div>
+          <span class="text-4xl">🧪</span>
+        </div>
+
+        <!-- Sub-Tab 3 Mode Simulasi -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-5">
+          <button onclick="selectSimTab(1)" id="simTabBtn1" class="sim-tab-btn p-3.5 rounded-2xl border-2 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <span>🧩</span>
+            <span>1. Pasangkan Bentuk &amp; Fungsi</span>
+          </button>
+          <button onclick="selectSimTab(2)" id="simTabBtn2" class="sim-tab-btn p-3.5 rounded-2xl border-2 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <span>🎛️</span>
+            <span>2. Uji Respon Cahaya &amp; Bunyi</span>
+          </button>
+          <button onclick="selectSimTab(3)" id="simTabBtn3" class="sim-tab-btn p-3.5 rounded-2xl border-2 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <span>🕵️</span>
+            <span>3. Detektif Studi Kasus</span>
+          </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SIMULASI 1: DRAG-AND-DROP / KLIK PASANGKAN                      -->
+        <!-- =============================================================== -->
+        <div id="simPanel1" class="space-y-5">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm sm:text-base text-slate-700">
+              <strong>Cara Bermain:</strong> Seret (<em>drag</em>) kartu nama organ ke kotak fungsi yang sesuai, atau <strong>klik kartu organ</strong> lalu <strong>klik kotak fungsi</strong> tujuannya!
+            </p>
+            <button onclick="initMatchingGame()" class="px-4 py-2 rounded-xl bg-white hover:bg-sky-100 text-sky-800 font-bold text-xs border border-sky-300 shadow-sm transition">
+              🔄 Acak Ulang Kartu
+            </button>
+          </div>
+
+          <!-- Status Skor Simulasi 1 -->
+          <div id="matchFeedbackBanner" class="hidden p-3.5 rounded-2xl font-bold text-sm text-center"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Sumber Kartu Organ -->
+            <div class="lg:col-span-5 bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-3">
+              <h3 class="font-display font-bold text-base text-slate-800 text-center">Kartu Bagian Pancaindra</h3>
+              <div id="draggableCardsContainer" class="space-y-2.5">
+                <!-- Diisi JS -->
+              </div>
+            </div>
+
+            <!-- Target Kotak Fungsi -->
+            <div class="lg:col-span-7 bg-emerald-50/60 p-4 rounded-2xl border-2 border-emerald-200 space-y-3">
+              <h3 class="font-display font-bold text-base text-emerald-950 text-center">Kotak Fungsi dalam Tubuh</h3>
+              <div id="dropZonesContainer" class="space-y-2.5">
+                <!-- Diisi JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SIMULASI 2: UJI RESPON CAHAYA & BUNYI (SLIDER REAL-TIME)        -->
+        <!-- =============================================================== -->
+        <div id="simPanel2" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Eksperimen A: Respon Pupil Mata terhadap Cahaya -->
+            <div class="p-5 rounded-3xl bg-slate-900 text-white border-4 border-sky-400 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-yellow-300">🔦 Percobaan A: Pupil &amp; Cahaya</h3>
+                <span id="lightLevelBadge" class="px-3 py-1 rounded-full bg-sky-500/30 text-sky-200 font-bold text-xs">Cahaya Sedang (50%)</span>
+              </div>
+
+              <!-- SVG Mata Dinamis -->
+              <div id="simEyeBox" class="rounded-2xl p-4 flex flex-col items-center justify-center transition-colors duration-300" style="background-color: #1e293b;">
+                <svg viewBox="0 0 260 150" class="w-full max-w-[250px] h-auto">
+                  <!-- Sinar Senter -->
+                  <polygon id="flashlightBeam" points="0,35 125,65 125,85 0,115" fill="#fef08a" opacity="0.35"/>
+                  <!-- Sklera Mata -->
+                  <path d="M55 75C85 32 175 32 205 75C175 118 85 118 55 75Z" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+                  <!-- Iris -->
+                  <circle cx="130" cy="75" r="32" fill="#0284c7"/>
+                  <circle cx="130" cy="75" r="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+                  <!-- Pupil (berubah radius) -->
+                  <circle id="simPupilCircle" cx="130" cy="75" r="14" fill="#090d16"/>
+                  <!-- Kilau cahaya -->
+                  <circle cx="121" cy="66" r="4" fill="#ffffff" opacity="0.85"/>
+                </svg>
+              </div>
+
+              <div class="space-y-2">
+                <label for="lightSlider" class="flex justify-between text-xs font-bold text-slate-300">
+                  <span>🌑 Ruangan Gelap</span>
+                  <span>Geser Intensitas Cahaya</span>
+                  <span>☀️ Cahaya Terang</span>
+                </label>
+                <input id="lightSlider" type="range" min="10" max="100" value="50" oninput="updateLightSim(this.value)" class="w-full accent-yellow-400 cursor-pointer h-2.5 rounded-lg" />
+              </div>
+
+              <p id="lightSimExplanation" class="text-xs sm:text-sm text-sky-100 bg-white/10 p-3 rounded-xl leading-relaxed">
+                Pada cahaya sedang, ukuran pupil normal sehingga cahaya yang masuk ke retina pas.
+              </p>
+            </div>
+
+            <!-- Eksperimen B: Getaran Gendang Telinga terhadap Bunyi -->
+            <div class="p-5 rounded-3xl bg-amber-50 border-4 border-amber-300 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-amber-950">🔔 Percobaan B: Gendang Telinga</h3>
+                <span id="soundLevelBadge" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs">Bunyi Sedang (50 dB)</span>
+              </div>
+
+              <!-- SVG Gendang Telinga Dinamis -->
+              <div class="bg-white rounded-2xl p-4 border border-amber-200 flex flex-col items-center justify-center">
+                <svg viewBox="0 0 260 150" class="w-full max-w-[250px] h-auto">
+                  <!-- Gelombang bunyi masuk -->
+                  <path id="soundWave1" d="M25 55Q40 75 25 95" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+                  <path id="soundWave2" d="M45 45Q65 75 45 105" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+                  <path id="soundWave3" d="M68 35Q92 75 68 115" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Liang telinga -->
+                  <path d="M85 52H155" stroke="#fdba74" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M85 98H155" stroke="#fdba74" stroke-width="8" stroke-linecap="round"/>
+                  <!-- Gendang Telinga (bergetar) -->
+                  <ellipse id="simEardrum" cx="160" cy="75" rx="9" ry="26" fill="#fb7185" stroke="#be123c" stroke-width="3"/>
+                  <!-- 3 Tulang Pendengaran -->
+                  <path id="simOssicles" d="M169 75L192 62L212 75" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Koklea -->
+                  <circle cx="225" cy="75" r="18" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+                  <path d="M225 75C225 70 231 70 231 75C231 82 219 82 219 74C219 65 235 65 235 76" fill="none" stroke="#a16207" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="space-y-2">
+                <label for="soundSlider" class="flex justify-between text-xs font-bold text-amber-900">
+                  <span>🤫 Bisikan Pelan</span>
+                  <span>Geser Kekuatan Bunyi</span>
+                  <span>📢 Sirine Keras</span>
+                </label>
+                <input id="soundSlider" type="range" min="10" max="100" value="50" oninput="updateSoundSim(this.value)" class="w-full accent-orange-500 cursor-pointer h-2.5 rounded-lg" />
+              </div>
+
+              <div class="flex items-center justify-between gap-2 bg-amber-100/80 p-3 rounded-xl">
+                <p id="soundSimExplanation" class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                  Getaran bunyi sedang menggetarkan gendang telinga secara teratur menuju tulang pendengaran.
+                </p>
+                <button onclick="playTestTone()" class="px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shrink-0 shadow transition">
+                  🔊 Bunyikan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SIMULASI 3: DETEKTIF STUDI KASUS PANCAINDRA                     -->
+        <!-- =============================================================== -->
+        <div id="simPanel3" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Kasus 1 -->
+            <div class="p-5 rounded-3xl bg-rose-50 border-2 border-rose-200 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-rose-500 text-white text-2xl flex items-center justify-center shrink-0">🤧</span>
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-rose-700">Kasus Detektif #1</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Makanan Terasa Hambar Saat Flu</h3>
+                </div>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-2xl border border-rose-100">
+                Budi sedang pilek berat dan hidungnya tersumbat lendir. Saat makan sup ayam hangat kesukaannya, Budi merasa masakan itu hambar. Mengapa hal ini terjadi?
+              </p>
+              <div class="space-y-2" id="case1Options">
+                <button onclick="checkCaseStudy(1, false, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-xs sm:text-sm font-semibold transition">
+                  A. Kuncup pengecap pada lidah ikut membeku saat suhu tubuh naik.
+                </button>
+                <button onclick="checkCaseStudy(1, true, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-xs sm:text-sm font-semibold transition">
+                  B. Saraf pembau di hidung terhalang lendir sehingga kerja sama indra pembau dan pengecap terganggu.
+                </button>
+                <button onclick="checkCaseStudy(1, false, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-xs sm:text-sm font-semibold transition">
+                  C. Gendang telinga tidak dapat menangkap aroma uap sup ayam.
+                </button>
+              </div>
+              <div id="case1Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+            </div>
+
+            <!-- Kasus 2 -->
+            <div class="p-5 rounded-3xl bg-indigo-50 border-2 border-indigo-200 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-600 text-white text-2xl flex items-center justify-center shrink-0">🕶️</span>
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-indigo-700">Kasus Detektif #2</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Pandangan Gelap Masuk Kelas Redup</h3>
+                </div>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-2xl border border-indigo-100">
+                Setelah bermain di halaman sekolah yang terik matahari, Dina masuk ke ruang kelas yang lampunya dimatikan. Sesaat matanya terasa gelap, lalu perlahan bisa melihat. Bagian mata mana yang sedang bekerja?
+              </p>
+              <div class="space-y-2" id="case2Options">
+                <button onclick="checkCaseStudy(2, true, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
+                  A. Iris mengatur pupil agar melebar sehingga lebih banyak cahaya masuk ke mata.
+                </button>
+                <button onclick="checkCaseStudy(2, false, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
+                  B. Alis mata menebal untuk menyerap cahaya di dalam ruangan gelap.
+                </button>
+                <button onclick="checkCaseStudy(2, false, this)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
+                  C. Bulu mata memanjang untuk menyentuh benda-benda di sekitar meja.
+                </button>
+              </div>
+              <div id="case2Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('material')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span>Kembali ke Materi</span>
+          </button>
+          <button onclick="navigateTo('summary')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span>Lanjut ke Rangkuman</span>
+            <span>▶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 11: RANGKUMAN MATERI (PETA KONSEP INTERAKTIF)                 -->
+    <!-- =================================================================== -->
+    <section id="view-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider">Bagian Penutup • Intisari</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Rangkuman Bentuk &amp; Fungsi Pancaindra</h2>
+          </div>
+          <button onclick="replayCurrentNarration()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow transition">
+            <span>🔊</span>
+            <span>Bacakan Rangkuman</span>
+          </button>
+        </div>
+
+        <!-- Peta Konsep 5 Indra -->
+        <div class="my-6 p-5 rounded-3xl bg-gradient-to-br from-sky-50 via-emerald-50 to-amber-50 border-2 border-sky-200">
+          <div class="text-center mb-5">
+            <span class="inline-block px-5 py-2.5 rounded-2xl bg-sky-700 text-white font-display font-bold text-base sm:text-lg shadow">
+              🧠 OTAK MANUSIA (Pusat Pengolah Rangsangan Saraf)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-4 rounded-2xl bg-white border-2 border-sky-200 shadow-sm text-center">
+              <div class="text-3xl mb-1">👁️</div>
+              <h3 class="font-display font-bold text-sky-900">Indra Penglihat</h3>
+              <p class="text-xs font-bold text-sky-600 mt-1">Rangsang: Cahaya</p>
+              <p class="text-xs text-slate-600 mt-2">Kornea, pupil, lensa, dan retina memfokuskan cahaya menjadi bayangan benda.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-orange-200 shadow-sm text-center">
+              <div class="text-3xl mb-1">👂</div>
+              <h3 class="font-display font-bold text-orange-900">Indra Pendengar</h3>
+              <p class="text-xs font-bold text-orange-600 mt-1">Rangsang: Getaran Bunyi</p>
+              <p class="text-xs text-slate-600 mt-2">Daun telinga menangkap bunyi, menggetarkan gendang telinga hingga koklea.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-teal-200 shadow-sm text-center">
+              <div class="text-3xl mb-1">👃</div>
+              <h3 class="font-display font-bold text-teal-900">Indra Pembau</h3>
+              <p class="text-xs font-bold text-teal-600 mt-1">Rangsang: Gas / Bau</p>
+              <p class="text-xs text-slate-600 mt-2">Rambut hidung menyaring udara, saraf pembau mengenali aroma.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-rose-200 shadow-sm text-center">
+              <div class="text-3xl mb-1">👅</div>
+              <h3 class="font-display font-bold text-rose-900">Indra Pengecap</h3>
+              <p class="text-xs font-bold text-rose-600 mt-1">Rangsang: Zat Cair</p>
+              <p class="text-xs text-slate-600 mt-2">Bintil papila berkuncup pengecap merasakan manis, asin, asam, pahit, gurih.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm text-center sm:col-span-2 lg:col-span-1">
+              <div class="text-3xl mb-1">✋</div>
+              <h3 class="font-display font-bold text-emerald-900">Indra Peraba</h3>
+              <p class="text-xs font-bold text-emerald-600 mt-1">Rangsang: Sentuhan/Suhu</p>
+              <p class="text-xs text-slate-600 mt-2">Ujung saraf pada lapisan dermis merasakan halus, kasar, panas, dingin, nyeri.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Poin Kesimpulan Utama -->
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-lg text-slate-900">4 Poin Kesimpulan Penting:</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3">
+              <span class="text-xl">1️⃣</span>
+              <p>Manusia memiliki <strong>lima alat indra (pancaindra)</strong> yaitu mata, telinga, hidung, lidah, dan kulit.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3">
+              <span class="text-xl">2️⃣</span>
+              <p>Setiap indra memiliki <strong>bentuk struktur khusus</strong> yang sesuai dengan jenis rangsangan yang diterimanya.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3">
+              <span class="text-xl">3️⃣</span>
+              <p>Bagian pelindung seperti <strong>alis, bulu mata, daun telinga, dan rambut hidung</strong> menjaga organ dari debu dan cedera.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3">
+              <span class="text-xl">4️⃣</span>
+              <p>Kelima indra mengirim impuls saraf ke <strong>otak</strong> dan wajib kita jaga kebersihan serta kesehatannya setiap hari.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('simulation')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span>Lab Simulasi</span>
+          </button>
+          <button onclick="navigateTo('quiz')" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span>Mulai Kuis Evaluasi (10 Soal)</span>
+            <span>🏆</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 12: LATIHAN & EVALUASI (KUIS INTERAKTIF 10 SOAL)              -->
+    <!-- =================================================================== -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-purple-200">
+        <!-- Header Kuis -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs uppercase tracking-wider">Bagian Penutup • Evaluasi Pemahaman</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Kuis Tantangan Pancaindra</h2>
+          </div>
+          <div id="quizScoreChip" class="px-4 py-2 rounded-2xl bg-purple-50 border border-purple-200 font-display font-bold text-purple-900 text-sm">
+            Skor Sementara: 0
+          </div>
+        </div>
+
+        <!-- Layar Awal Kuis (Input Nama Murid) -->
+        <div id="quizIntroBox" class="py-8 max-w-xl mx-auto text-center space-y-5">
+          <div class="w-20 h-20 rounded-3xl bg-purple-100 text-purple-700 text-4xl flex items-center justify-center mx-auto shadow-inner">🏆</div>
+          <h3 class="text-2xl font-display font-bold text-slate-900">Siap Menguji Kemampuanmu?</h3>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Kuis terdiri dari <strong>10 soal pilihan ganda</strong> yang diacak secara otomatis. Bacalah setiap soal tentang bentuk dan fungsi pancaindra dengan teliti!
+          </p>
+          <div class="text-left max-w-sm mx-auto">
+            <label for="studentNameInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Nama Lengkap Murid Kelas 4:</label>
+            <input id="studentNameInput" type="text" placeholder="Contoh: Aisyah Putri Ramadhani" class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-semibold text-slate-800" />
+          </div>
+          <button onclick="startQuiz()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-display font-bold text-lg shadow-lg transition transform hover:-translate-y-0.5">
+            Mulai Mengerjakan Kuis 🚀
+          </button>
+        </div>
+
+        <!-- Area Pertanyaan Kuis Aktif -->
+        <div id="quizActiveBox" class="hidden space-y-5 mt-5">
+          <!-- Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-extrabold text-slate-600">
+              <span id="quizProgressText">Soal 1 dari 10</span>
+              <span id="quizPercentText">10%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-300" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <!-- Kartu Soal -->
+          <div class="p-5 sm:p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
+            <div class="flex items-start gap-3">
+              <span id="questionNumberBadge" class="w-9 h-9 rounded-xl bg-purple-600 text-white font-display font-bold flex items-center justify-center shrink-0">1</span>
+              <p id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></p>
+            </div>
+
+            <!-- Pilihan Jawaban -->
+            <div id="optionsContainer" class="grid grid-cols-1 gap-3 pt-1">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Kotak Feedback Langsung -->
+          <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl border-2 text-sm sm:text-base leading-relaxed"></div>
+
+          <!-- Tombol Lanjut Soal -->
+          <div class="flex justify-end">
+            <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm flex items-center gap-2 shadow transition">
+              <span id="nextQuestionBtnText">Soal Berikutnya</span>
+              <span>▶</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar Hasil Akhir Kuis -->
+        <div id="quizResultBox" class="hidden py-6 space-y-6">
+          <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-purple-50 via-indigo-50 to-amber-50 border-2 border-purple-300 text-center space-y-4">
+            <div id="resultBadgeEmoji" class="text-6xl">🌟</div>
+            <span id="resultTitleBadge" class="inline-block px-4 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">Bintang Sains Emas</span>
+            <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+              Selamat, <span id="resultStudentName" class="text-purple-700">Sobat Sains</span>!
+            </h3>
+
+            <div class="py-3">
+              <p class="text-xs font-extrabold uppercase text-slate-500">Nilai Akhir Evaluasi</p>
+              <p id="resultFinalScore" class="text-5xl sm:text-6xl font-display font-bold text-purple-700 mt-1">100</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto text-sm">
+              <div class="p-3 rounded-2xl bg-emerald-100 text-emerald-900 font-bold">
+                ✅ Benar: <span id="resultCorrectCount">10</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-100 text-rose-900 font-bold">
+                ❌ Salah: <span id="resultWrongCount">0</span>
+              </div>
+            </div>
+
+            <p id="resultMotivationMsg" class="text-sm sm:text-base text-slate-700 max-w-lg mx-auto"></p>
+
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow transition">
+                🔄 Ulangi Kuis
+              </button>
+              <button onclick="toggleReviewAnswers()" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border-2 border-slate-300 transition">
+                📋 Tinjau Pembahasan Jawaban
+              </button>
+              <button onclick="navigateTo('profile')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+                🏫 Profil Pengembang ▶
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Tinjauan Jawaban -->
+          <div id="quizReviewPanel" class="hidden space-y-3 max-w-3xl mx-auto pt-4">
+            <h4 class="font-display font-bold text-xl text-slate-900">Pembahasan Lengkap Hasil Kuis:</h4>
+            <div id="quizReviewList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAYAR 13: REFERENSI & PROFIL PENGEMBANG                             -->
+    <!-- =================================================================== -->
+    <section id="view-profile" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-bold text-xs uppercase tracking-wider">Bagian Penutup • Informasi Media</span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mt-1">Referensi &amp; Profil Pengembang</h2>
+          </div>
+          <span class="text-4xl">🏫</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Profil Pengembang -->
+          <div class="lg:col-span-5 p-6 rounded-3xl bg-gradient-to-br from-sky-600 to-emerald-600 text-white space-y-4 shadow-lg">
+            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur border-2 border-white/60 flex items-center justify-center p-2">
+              <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                <circle cx="32" cy="32" r="27" stroke="#facc15" stroke-width="3.5"/>
+                <path d="M20 44L32 22L44 44H20Z" fill="#ffffff"/>
+                <circle cx="32" cy="15" r="4" fill="#facc15"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-300">Identitas Pengembang Media</span>
+              <h3 class="text-2xl font-display font-bold mt-1">Guru IPAS Kelas IV</h3>
+              <p class="text-sky-100 font-bold text-base">SD GLOBAL MANDIRI PATROL</p>
+            </div>
+            <div class="pt-2 border-t border-white/20 space-y-1.5 text-sm text-sky-50">
+              <p><strong>Mata Pelajaran:</strong> Ilmu Pengetahuan Alam dan Sosial (IPAS)</p>
+              <p><strong>Kelas / Fase:</strong> IV (Empat) / Fase B</p>
+              <p><strong>Topik Materi:</strong> Bentuk dan Fungsi Pancaindra</p>
+              <p><strong>Tahun Pengembangan:</strong> 2026</p>
+            </div>
+          </div>
+
+          <!-- Daftar Referensi -->
+          <div class="lg:col-span-7 p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
+            <h3 class="font-display font-bold text-xl text-slate-900 flex items-center gap-2">
+              <span>📚</span>
+              <span>Daftar Referensi &amp; Sumber Materi</span>
+            </h3>
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed list-disc pl-5">
+              <li>
+                Amalia Fitri, dkk. (2021). <em>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas IV</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Badan Penelitian dan Pengembangan dan Perbukuan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.
+              </li>
+              <li>
+                Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Buku Panduan Guru Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas IV</em>. Jakarta: Kemendikbudristek.
+              </li>
+              <li>
+                Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan (BSKAP) tentang Capaian Pembelajaran IPAS Fase B Kurikulum Merdeka.
+              </li>
+              <li>
+                Aset grafis vektor anatomi edukatif dirancang khusus secara interaktif (SVG) serta sintesis suara edukasi Bahasa Indonesia (Web Speech API &amp; Web Audio API).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="navigateTo('quiz')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+            <span>◀</span>
+            <span>Kembali ke Kuis</span>
+          </button>
+          <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <span>Kembali ke Menu Utama</span>
+            <span>🏠</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA: NAVIGASI, AUDIO, MATERI INTERAKTIF, SIMULASI, KUIS  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE GLOBAL & SISTEM AUDIO (WEB SPEECH API + WEB AUDIO API SFX)
+    // =========================================================================
+    let isAudioMuted = false;
+    let currentView = 'splash';
+    let currentNarrationText = "Halo, Sobat Sains SD Global Mandiri Patrol! Selamat datang di petualangan mengenal bentuk dan fungsi pancaindra manusia. Klik tombol Mulai Belajar untuk memulai!";
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Efek suara sintetis ringan tanpa file eksternal
+    function playSfx(type) {
+      if (isAudioMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.12);
+            g.gain.setValueAtTime(0.16, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi pertama
+      }
+    }
+
+    // Narasi Suara Bahasa Indonesia menggunakan Web Speech API
+    function speakText(text) {
+      currentNarrationText = text;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (isAudioMuted || !text) return;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.05;
+
+      // Cari suara Bahasa Indonesia jika tersedia di perangkat
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
+      if (idVoice) {
+        utterance.voice = idVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function replayCurrentNarration() {
+      playSfx('click');
+      if (isAudioMuted) {
+        toggleAudioMute();
+      }
+      speakText(currentNarrationText);
+    }
+
+    function toggleAudioMute() {
+      isAudioMuted = !isAudioMuted;
+      const muteIcon = document.getElementById('muteIcon');
+      const muteLabel = document.getElementById('muteLabel');
+      const splashIcons = document.querySelectorAll('.splash-mute-icon');
+      const splashTexts = document.querySelectorAll('.splash-mute-text');
+
+      if (isAudioMuted) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (muteIcon) muteIcon.textContent = '🔇';
+        if (muteLabel) muteLabel.textContent = 'Suara Mati';
+        splashIcons.forEach(el => el.textContent = '🔇');
+        splashTexts.forEach(el => el.textContent = 'Suara: Mati');
+      } else {
+        if (muteIcon) muteIcon.textContent = '🔊';
+        if (muteLabel) muteLabel.textContent = 'Suara Aktif';
+        splashIcons.forEach(el => el.textContent = '🔊');
+        splashTexts.forEach(el => el.textContent = 'Suara: Aktif');
+        playSfx('click');
+        speakText(currentNarrationText);
+      }
+    }
+
+    // =========================================================================
+    // 2. SISTEM NAVIGASI ANTAR LAYAR (SPA ROUTING)
+    // =========================================================================
+    const screenNarrations = {
+      splash: "Halo, Sobat Sains SD Global Mandiri Patrol! Selamat datang di petualangan mengenal bentuk dan fungsi pancaindra manusia. Klik tombol Mulai Belajar!",
+      guide: "Ini adalah halaman Petunjuk Penggunaan. Gunakan tombol Beranda untuk ke menu utama, tombol panah untuk berpindah halaman, dan klik bagian organ pada gambar untuk melihat penjelasannya.",
+      competency: "Tujuan pembelajaran kita hari ini adalah murid dapat menjelaskan bentuk dan fungsi pancaindra manusia dengan tepat sesuai Capaian Pembelajaran IPAS Fase B.",
+      menu: "Selamat datang di Menu Utama! Silakan pilih stasiun belajar: Materi Pancaindra, Lab Simulasi Interaktif, Rangkuman Materi, atau Kuis Evaluasi.",
+      material: "Mari kita eksplorasi bentuk dan fungsi lima alat indra manusia. Klik tab indra dan klik bagian-bagian organnya!",
+      simulation: "Selamat datang di Laboratorium Simulasi Interaktif! Cobalah pasangkan organ dengan fungsinya, uji respon cahaya dan bunyi, serta pecahkan kasus detektif sains.",
+      summary: "Mari kita simak rangkuman materi. Manusia memiliki lima alat indra yang bekerja sama mengirimkan rangsangan ke otak.",
+      quiz: "Saatnya kuis evaluasi! Masukkan namamu lalu jawab sepuluh soal tentang bentuk dan fungsi pancaindra.",
+      profile: "Media pembelajaran interaktif ini disusun oleh Guru IPAS Kelas empat SD Global Mandiri Patrol berdasarkan buku Kurikulum Merdeka."
+    };
+
+    function startLearning() {
+      playSfx('correct');
+      navigateTo('guide');
+    }
+
+    function navigateTo(viewId) {
+      playSfx('click');
+      currentView = viewId;
+
+      const views = ['splash', 'guide', 'competency', 'menu', 'material', 'simulation', 'summary', 'quiz', 'profile'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) {
+          el.classList.toggle('hidden', v !== viewId);
+        }
+      });
+
+      const header = document.getElementById('globalHeader');
+      if (header) {
+        header.classList.toggle('hidden', viewId === 'splash');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewId === 'material') {
+        selectSense(currentSenseIndex, false);
+        speakSenseIntro();
+      } else {
+        speakText(screenNarrations[viewId] || '');
+      }
+    }
+
+    // =========================================================================
+    // 3. DATA & INTERAKSI MATERI 5 PANCAINDRA (LAYAR 5–9)
+    // =========================================================================
+    let currentSenseIndex = 0;
+    let currentPartIndex = 0;
+
+    const sensesData = [
+      {
+        name: "Mata",
+        fullTitle: "1. Mata (Indra Penglihat)",
+        stimulus: "Rangsangan: Cahaya",
+        overview: "Mata adalah indra penglihat yang peka terhadap rangsangan cahaya. Mata memiliki bagian pelindung di luar serta bagian optik di dalam untuk membentuk bayangan benda.",
+        narration: "Mata adalah indra penglihat yang menerima rangsangan cahaya. Bagian luar seperti alis dan bulu mata melindungi mata dari debu. Di dalam mata terdapat kornea, pupil, lensa, dan retina untuk melihat bentuk dan warna benda.",
+        parts: [
+          {
+            name: "Alis & Bulu Mata",
+            group: "Mata Bagian Luar",
+            shape: "Rambut halus melengkung di atas mata (alis) dan di tepi kelopak mata (bulu mata).",
+            function: "Melindungi mata dari tetesan keringat, debu, kotoran, serta cahaya yang terlalu menyilaukan."
+          },
+          {
+            name: "Kornea",
+            group: "Mata Bagian Dalam",
+            shape: "Selaput bening (transparan) berbentuk cembung di bagian paling depan bola mata.",
+            function: "Menerima dan meneruskan cahaya yang masuk ke dalam mata serta membantu memfokuskan cahaya."
+          },
+          {
+            name: "Iris & Pupil",
+            group: "Mata Bagian Dalam",
+            shape: "Iris adalah selaput berwarna (cokelat/hitam), sedangkan pupil adalah lubang bulat hitam di tengah iris.",
+            function: "Iris mengatur besar-kecilnya pupil. Pupil membesar di tempat gelap dan mengecil di tempat terang untuk mengatur jumlah cahaya."
+          },
+          {
+            name: "Lensa Mata",
+            group: "Mata Bagian Dalam",
+            shape: "Benda bening berbentuk cembung di belakang pupil yang dapat menebal dan menipis (daya akomodasi).",
+            function: "Memfokuskan dan meneruskan cahaya agar bayangan benda jatuh tepat pada retina."
+          },
+          {
+            name: "Retina & Saraf Optik",
+            group: "Mata Bagian Dalam",
+            shape: "Retina berupa lapisan sel peka cahaya di dinding belakang mata yang terhubung ke serabut saraf optik.",
+            function: "Retina menangkap bayangan benda, lalu saraf optik mengirimkan sinyal penglihatan tersebut ke otak."
+          }
+        ],
+        renderSvg: (activePart) => `
+          <svg viewBox="0 0 360 230" class="w-full max-w-md h-auto">
+            <!-- Alis -->
+            <path d="M55 48Q125 22 205 46" fill="none" stroke="${activePart === 0 ? '#eab308' : '#334155'}" stroke-width="${activePart === 0 ? '9' : '6'}" stroke-linecap="round"/>
+            <!-- Bola Mata Penampang Samping -->
+            <circle cx="170" cy="125" r="76" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+            <!-- Retina (Lapisan belakang) -->
+            <path d="M170 53A72 72 0 1 1 170 197" fill="none" stroke="${activePart === 4 ? '#f59e0b' : '#fb7185'}" stroke-width="${activePart === 4 ? '9' : '6'}"/>
+            <!-- Saraf Optik -->
+            <path d="M242 115H325M242 135H325" stroke="${activePart === 4 ? '#f59e0b' : '#fda4af'}" stroke-width="8" stroke-linecap="round"/>
+            <!-- Kornea (Cembung Depan) -->
+            <path d="M104 82C78 105 78 145 104 168" fill="#e0f2fe" fill-opacity="0.7" stroke="${activePart === 1 ? '#eab308' : '#0284c7'}" stroke-width="${activePart === 1 ? '7' : '4'}"/>
+            <!-- Iris Atas & Bawah -->
+            <line x1="112" y1="86" x2="112" y2="110" stroke="${activePart === 2 ? '#eab308' : '#0369a1'}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="112" y1="140" x2="112" y2="164" stroke="${activePart === 2 ? '#eab308' : '#0369a1'}" stroke-width="8" stroke-linecap="round"/>
+            <!-- Pupil (Celah Tengah) -->
+            <rect id="materialPupilGap" x="108" y="112" width="8" height="26" rx="4" fill="#0f172a"/>
+            <!-- Lensa Mata -->
+            <ellipse cx="132" cy="125" rx="11" ry="30" fill="#bae6fd" stroke="${activePart === 3 ? '#eab308' : '#0284c7'}" stroke-width="${activePart === 3 ? '5' : '3'}"/>
+            <!-- Bulu Mata -->
+            <path d="M95 76L82 64M104 71L94 57" stroke="${activePart === 0 ? '#eab308' : '#334155'}" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Label Ringkas -->
+            <text x="15" y="45" font-size="11" font-weight="bold" fill="#334155">Alis</text>
+            <text x="12" y="128" font-size="11" font-weight="bold" fill="#0369a1">Kornea</text>
+            <text x="115" y="218" font-size="11" font-weight="bold" fill="#0369a1">Iris &amp; Lensa</text>
+            <text x="255" y="105" font-size="11" font-weight="bold" fill="#be123c">Retina &amp; Saraf</text>
+          </svg>
+        `,
+        renderDemo: () => `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-950">✨ Animasi Pupil Mata:</span>
+            <div class="flex gap-2">
+              <button onclick="demoEyePupil('dark')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 transition">🌑 Tempat Gelap (Membesar)</button>
+              <button onclick="demoEyePupil('bright')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-500 transition">☀️ Tempat Terang (Mengecil)</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        name: "Telinga",
+        fullTitle: "2. Telinga (Indra Pendengar)",
+        stimulus: "Rangsangan: Getaran Bunyi",
+        overview: "Telinga merupakan indra pendengar yang menerima rangsangan berupa gelombang bunyi. Selain mendengar, telinga bagian dalam juga menjaga keseimbangan tubuh.",
+        narration: "Telinga adalah indra pendengar yang menangkap getaran bunyi. Daun telinga berbentuk corong menangkap gelombang suara, menggetarkan gendang telinga dan tulang pendengaran, lalu diteruskan oleh rumah siput ke otak.",
+        parts: [
+          {
+            name: "Daun Telinga",
+            group: "Telinga Luar",
+            shape: "Tulang rawan lentur berlekuk-lekuk menyerupai corong di sisi kanan dan kiri kepala.",
+            function: "Menangkap dan mengumpulkan gelombang bunyi dari lingkungan agar masuk ke liang telinga."
+          },
+          {
+            name: "Liang Telinga",
+            group: "Telinga Luar",
+            shape: "Saluran sempit penghubung daun telinga dengan gendang telinga yang memiliki rambut halus dan kelenjar minyak.",
+            function: "Menyalurkan gelombang bunyi ke gendang telinga serta menahan debu atau serangga kecil."
+          },
+          {
+            name: "Gendang Telinga",
+            group: "Telinga Tengah",
+            shape: "Selaput tipis lentur (membran timpani) yang membentang di ujung liang telinga.",
+            function: "Menerima gelombang bunyi dan bergetar sesuai tinggi rendahnya frekuensi suara."
+          },
+          {
+            name: "3 Tulang Pendengaran",
+            group: "Telinga Tengah",
+            shape: "Tiga tulang terkecil dalam tubuh (martil, landasan, dan sanggurdi) yang saling tersambung.",
+            function: "Memperkuat getaran dari gendang telinga dan meneruskannya ke telinga bagian dalam."
+          },
+          {
+            name: "Rumah Siput (Koklea)",
+            group: "Telinga Dalam",
+            shape: "Saluran melingkar menyerupai cangkang siput yang berisi cairan dan sel rambut saraf pendengaran.",
+            function: "Mengubah getaran bunyi menjadi sinyal listrik saraf untuk dikirim ke otak. Di dekatnya terdapat saluran setengah lingkaran sebagai alat keseimbangan tubuh."
+          }
+        ],
+        renderSvg: (activePart) => `
+          <svg viewBox="0 0 360 230" class="w-full max-w-md h-auto">
+            <!-- Daun Telinga -->
+            <path d="M85 45C42 45 32 95 45 145C55 182 88 190 102 168" fill="#fed7aa" stroke="${activePart === 0 ? '#eab308' : '#ea580c'}" stroke-width="${activePart === 0 ? '7' : '4'}" stroke-linecap="round"/>
+            <path d="M78 68C58 72 54 112 68 142" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <!-- Liang Telinga -->
+            <path d="M88 105H175" stroke="${activePart === 1 ? '#eab308' : '#fdba74'}" stroke-width="14" stroke-linecap="round"/>
+            <path d="M88 135H175" stroke="${activePart === 1 ? '#eab308' : '#fdba74'}" stroke-width="14" stroke-linecap="round"/>
+            <!-- Gendang Telinga -->
+            <ellipse id="materialEardrum" cx="180" cy="120" rx="8" ry="24" fill="${activePart === 2 ? '#facc15' : '#fb7185'}" stroke="#be123c" stroke-width="3"/>
+            <!-- 3 Tulang Pendengaran -->
+            <path d="M188 120L212 104L234 118" fill="none" stroke="${activePart === 3 ? '#eab308' : '#475569'}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Saluran Setengah Lingkaran -->
+            <path d="M242 96C236 68 268 64 266 94" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+            <!-- Rumah Siput (Koklea) -->
+            <circle cx="262" cy="122" r="26" fill="${activePart === 4 ? '#fef08a' : '#fde047'}" stroke="${activePart === 4 ? '#ea5808' : '#ca8a04'}" stroke-width="4"/>
+            <path d="M262 122C262 115 270 115 270 122C270 132 253 132 253 121C253 108 276 108 276 123" fill="none" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+            <!-- Saraf Pendengaran -->
+            <path d="M288 122H335" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+            <!-- Label -->
+            <text x="22" y="34" font-size="11" font-weight="bold" fill="#9a3412">Daun Telinga</text>
+            <text x="102" y="92" font-size="11" font-weight="bold" fill="#9a3412">Liang</text>
+            <text x="152" y="165" font-size="11" font-weight="bold" fill="#be123c">Gendang</text>
+            <text x="235" y="166" font-size="11" font-weight="bold" fill="#854d0e">Koklea</text>
+          </svg>
+        `,
+        renderDemo: () => `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-950">🔊 Uji Getaran Bunyi:</span>
+            <div class="flex gap-2">
+              <button onclick="demoEarSound('soft')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">🤫 Suara Pelan</button>
+              <button onclick="demoEarSound('loud')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition">📢 Suara Keras</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        name: "Hidung",
+        fullTitle: "3. Hidung (Indra Pembau)",
+        stimulus: "Rangsangan: Bau / Gas di Udara",
+        overview: "Hidung adalah indra pembau (penciuman) yang mengenali berbagai zat kimia berupa gas atau aroma yang terbawa oleh udara pernapasan.",
+        narration: "Hidung adalah indra pembau yang menerima rangsangan bau di udara. Rambut hidung menyaring debu, selaput lendir melembapkan udara, dan saraf pembau di bagian atas rongga hidung meneruskan sinyal aroma ke otak.",
+        parts: [
+          {
+            name: "Lubang & Rambut Hidung",
+            group: "Hidung Bagian Luar",
+            shape: "Dua lubang masuk udara yang dilengkapi rambut-rambut halus di bagian dalamnya.",
+            function: "Menjadi jalan masuk udara sekaligus menyaring debu dan kotoran berukuran besar agar tidak masuk ke paru-paru."
+          },
+          {
+            name: "Rongga Hidung & Selaput Lendir",
+            group: "Hidung Bagian Dalam",
+            shape: "Ruang di belakang lubang hidung yang dilapisi selaput lendir (mukosa) yang selalu lembap.",
+            function: "Menghangatkan dan melembapkan udara pernapasan serta memerangkap kuman atau partikel halus."
+          },
+          {
+            name: "Saraf Pembau (Olfaktori)",
+            group: "Hidung Bagian Atas",
+            shape: "Serabut-serabut saraf khusus yang terletak di langit-langit bagian atas rongga hidung.",
+            function: "Mendeteksi molekul bau yang larut pada selaput lendir dan mengirimkan sinyal aroma ke otak."
+          }
+        ],
+        renderSvg: (activePart) => `
+          <svg viewBox="0 0 360 230" class="w-full max-w-md h-auto">
+            <!-- Profil Wajah & Hidung -->
+            <path d="M120 35C118 75 95 115 80 142C74 152 84 162 104 162H125C122 174 126 184 138 186" fill="#fed7aa" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
+            <!-- Rongga Hidung -->
+            <path d="M110 154C112 115 142 75 195 75C235 75 258 102 258 138C258 156 232 162 195 162H115" fill="${activePart === 1 ? '#fef08a' : '#fecdd3'}" stroke="${activePart === 1 ? '#eab308' : '#e11d48'}" stroke-width="4"/>
+            <!-- Rambut Hidung -->
+            <path d="M104 158L108 146M114 158L116 145M124 158L124 146" stroke="${activePart === 0 ? '#eab308' : '#1e293b'}" stroke-width="3" stroke-linecap="round"/>
+            <!-- Saraf Pembau (Olfaktori) di Atap Rongga -->
+            <path d="M168 76V52H250" fill="none" stroke="${activePart === 2 ? '#eab308' : '#0284c7'}" stroke-width="6" stroke-linecap="round"/>
+            <path d="M162 76L158 92M168 76L168 94M174 76L178 92" stroke="${activePart === 2 ? '#eab308' : '#0284c7'}" stroke-width="3" stroke-linecap="round"/>
+            <!-- Partikel Aroma Bunga Melayang -->
+            <circle cx="48" cy="182" r="5" fill="#ec4899" class="scent-particle"/>
+            <circle cx="56" cy="192" r="4" fill="#f59e0b" class="scent-particle-2"/>
+            <circle cx="42" cy="195" r="4.5" fill="#10b981" class="scent-particle-3"/>
+            <!-- Label -->
+            <text x="18" y="145" font-size="11" font-weight="bold" fill="#9a3412">Lubang &amp; Rambut</text>
+            <text x="155" y="132" font-size="11" font-weight="bold" fill="#be123c">Rongga &amp; Lendir</text>
+            <text x="182" y="45" font-size="11" font-weight="bold" fill="#0369a1">Saraf Pembau</text>
+          </svg>
+        `,
+        renderDemo: () => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-950">🌸 Simulasi Aliran Aroma:</span>
+            <span class="text-xs font-bold text-emerald-800">Molekul bau masuk lewat lubang hidung menuju saraf pembau di bagian atas!</span>
+          </div>
+        `
+      },
+      {
+        name: "Lidah",
+        fullTitle: "4. Lidah (Indra Pengecap)",
+        stimulus: "Rangsangan: Rasa Zat Cair / Larut",
+        overview: "Lidah adalah indra pengecap yang terdiri atas kumpulan otot lentur. Permukaan lidah memiliki bintil-bintil kasar yang peka terhadap berbagai rasa makanan.",
+        narration: "Lidah adalah indra pengecap yang peka terhadap rasa zat cair. Permukaan lidah berbintil-bintil yang disebut papila, berisi kuncup pengecap untuk mengenali rasa manis, asin, asam, pahit, dan gurih.",
+        parts: [
+          {
+            name: "Papila & Kuncup Pengecap",
+            group: "Permukaan Lidah",
+            shape: "Bintil-bintil kecil kasar pada permukaan atas lidah yang di dalamnya terdapat ribuan kuncup pengecap.",
+            function: "Menerima rangsangan rasa zat makanan yang telah larut oleh air liur lalu meneruskannya ke saraf otak."
+          },
+          {
+            name: "Otot Lidah yang Lentur",
+            group: "Struktur Dalam Lidah",
+            shape: "Kumpulan otot lurik yang sangat lentur dan kuat di dasar rongga mulut.",
+            function: "Membantu membolak-balikkan makanan saat dikunyah, mendorong makanan saat ditelan, dan membentuk bunyi huruf saat berbicara."
+          },
+          {
+            name: "Lima Rasa Utama (Manis, Asin, Asam, Pahit, Gurih)",
+            group: "Kepekaan Rasa",
+            shape: "Seluruh area kuncup pengecap di permukaan lidah dapat mendeteksi kelima rasa utama dengan tingkat kepekaan berbeda.",
+            function: "Membantu kita menikmati makanan bergizi sekaligus mewaspadai makanan basi atau beracun."
+          }
+        ],
+        renderSvg: (activePart) => `
+          <svg viewBox="0 0 360 230" class="w-full max-w-md h-auto">
+            <!-- Bibir & Rongga Mulut -->
+            <path d="M85 60C115 35 245 35 275 60C295 85 285 165 245 192C205 215 155 215 115 192C75 165 65 85 85 60Z" fill="#881337" stroke="#be123c" stroke-width="4"/>
+            <!-- Badan Lidah -->
+            <path d="M118 65H242V142C242 182 214 202 180 202C146 202 118 182 118 142V65Z" fill="#fb7185" stroke="${activePart === 1 ? '#facc15' : '#e11d48'}" stroke-width="4"/>
+            <!-- Garis Tengah Lidah -->
+            <line x1="180" y1="72" x2="180" y2="185" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+            <!-- Bintil Papila -->
+            <g fill="${activePart === 0 ? '#fef08a' : '#fecdd3'}">
+              <circle cx="145" cy="95" r="5"/>
+              <circle cx="215" cy="95" r="5"/>
+              <circle cx="140" cy="125" r="5"/>
+              <circle cx="220" cy="125" r="5"/>
+              <circle cx="152" cy="155" r="5"/>
+              <circle cx="208" cy="155" r="5"/>
+              <circle cx="180" cy="172" r="5"/>
+            </g>
+            <!-- Sorotan Rasa Pilihan -->
+            <circle id="tongueTasteHighlight" cx="180" cy="145" r="28" fill="#fef08a" opacity="0.0"/>
+            <text id="tongueTasteText" x="180" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a"></text>
+          </svg>
+        `,
+        renderDemo: () => `
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold text-sky-950 block">🍽️ Klik Sampel Makanan untuk Uji Kuncup Pengecap:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="demoTongueTaste('Manis (Cokelat)', '#f472b6')" class="px-2.5 py-1 rounded-lg bg-white border border-pink-300 text-xs font-bold hover:bg-pink-50">🍫 Cokelat</button>
+              <button onclick="demoTongueTaste('Asin (Garam)', '#38bdf8')" class="px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-xs font-bold hover:bg-sky-50">🧂 Garam</button>
+              <button onclick="demoTongueTaste('Asam (Lemon)', '#facc15')" class="px-2.5 py-1 rounded-lg bg-white border border-yellow-400 text-xs font-bold hover:bg-yellow-50">🍋 Lemon</button>
+              <button onclick="demoTongueTaste('Pahit (Kopi)', '#a8a29e')" class="px-2.5 py-1 rounded-lg bg-white border border-stone-400 text-xs font-bold hover:bg-stone-100">☕ Kopi</button>
+              <button onclick="demoTongueTaste('Gurih (Kaldu)', '#fb923c')" class="px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-xs font-bold hover:bg-orange-50">🍲 Kaldu</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        name: "Kulit",
+        fullTitle: "5. Kulit (Indra Peraba)",
+        stimulus: "Rangsangan: Sentuhan, Suhu, Tekanan, Nyeri",
+        overview: "Kulit adalah indra peraba yang membungkus seluruh permukaan tubuh kita. Kulit memiliki tiga lapisan utama dan ujung saraf yang peka terhadap sentuhan serta suhu.",
+        narration: "Kulit adalah indra peraba yang menutupi seluruh tubuh. Lapisan luar disebut epidermis, lapisan tengah disebut dermis yang berisi ujung saraf peraba dan kelenjar keringat, serta lapisan bawah yaitu hipodermis.",
+        parts: [
+          {
+            name: "Epidermis (Kulit Ari)",
+            group: "Lapisan Terluar",
+            shape: "Lapisan kulit paling luar yang tipis, tersusun rapat, dan terus memperbarui sel-sel kulit mati.",
+            function: "Melindungi jaringan tubuh di bawahnya dari gesekan, kuman penyakit, dan kehilangan cairan."
+          },
+          {
+            name: "Dermis (Kulit Jangat)",
+            group: "Lapisan Tengah",
+            shape: "Lapisan yang lebih tebal di bawah epidermis, berisi ujung-ujung saraf peraba, kelenjar keringat, akar rambut, dan pembuluh darah.",
+            function: "Merasakan sentuhan halus-kasar, panas-dingin, tekanan, dan rasa sakit, serta mengeluarkan keringat untuk mengatur suhu tubuh."
+          },
+          {
+            name: "Hipodermis (Jaringan Bawah Kulit)",
+            group: "Lapisan Terdalam",
+            shape: "Lapisan paling bawah yang banyak mengandung jaringan lemak.",
+            function: "Menjaga kehangatan tubuh dan menjadi bantalan pelindung organ dalam dari benturan."
+          }
+        ],
+        renderSvg: (activePart) => `
+          <svg viewBox="0 0 360 230" class="w-full max-w-md h-auto">
+            <!-- Lapisan 1: Epidermis -->
+            <rect x="45" y="55" width="230" height="28" rx="4" fill="${activePart === 0 ? '#fde047' : '#fed7aa'}" stroke="#c2410c" stroke-width="2.5"/>
+            <!-- Lapisan 2: Dermis -->
+            <rect x="45" y="83" width="230" height="72" rx="4" fill="${activePart === 1 ? '#fef08a' : '#fecdd3'}" stroke="#e11d48" stroke-width="2.5"/>
+            <!-- Lapisan 3: Hipodermis (Lemak) -->
+            <rect x="45" y="155" width="230" height="45" rx="4" fill="${activePart === 2 ? '#fde047' : '#fef3c7'}" stroke="#d97706" stroke-width="2.5"/>
+            <!-- Bulatan lemak di Hipodermis -->
+            <circle cx="75" cy="177" r="11" fill="#facc15" opacity="0.7"/>
+            <circle cx="115" cy="177" r="11" fill="#facc15" opacity="0.7"/>
+            <circle cx="155" cy="177" r="11" fill="#facc15" opacity="0.7"/>
+            <circle cx="195" cy="177" r="11" fill="#facc15" opacity="0.7"/>
+            <circle cx="235" cy="177" r="11" fill="#facc15" opacity="0.7"/>
+            <!-- Batang & Akar Rambut -->
+            <path d="M105 22L112 135" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="112" cy="136" rx="7" ry="10" fill="#334155"/>
+            <!-- Kelenjar Keringat -->
+            <path d="M170 55V132C170 144 186 144 186 132C186 122 174 122 174 132" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Ujung Saraf Peraba -->
+            <path id="skinNerveHighlight" d="M225 148V92M225 92L216 82M225 92L234 82" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+            <!-- Objek Sentuhan (Es / Hangat) -->
+            <text id="skinTouchIcon" x="225" y="42" text-anchor="middle" font-size="24">❄️</text>
+            <!-- Label -->
+            <text x="282" y="73" font-size="11" font-weight="bold" fill="#9a3412">Epidermis</text>
+            <text x="282" y="122" font-size="11" font-weight="bold" fill="#be123c">Dermis</text>
+            <text x="282" y="180" font-size="11" font-weight="bold" fill="#b45309">Hipodermis</text>
+          </svg>
+        `,
+        renderDemo: () => `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-950">🌡️ Uji Ujung Saraf Dermis:</span>
+            <div class="flex gap-2">
+              <button onclick="demoSkinTouch('cold')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">🧊 Sentuh Es Batu</button>
+              <button onclick="demoSkinTouch('warm')" class="px-3 py-1.5 rounded-xl bg-orange-500 text-white text-xs font-bold hover:bg-orange-600 transition">☕ Sentuh Air Hangat</button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function selectSense(index, shouldSpeak = true) {
+      currentSenseIndex = index;
+      currentPartIndex = 0;
+      const sense = sensesData[index];
+
+      // Update Tab Active Styling
+      document.querySelectorAll('.sense-tab').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 border-sky-600 bg-sky-600 text-white font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 shadow-md transition';
+        } else {
+          btn.className = 'sense-tab p-2.5 sm:p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-700 font-display font-bold text-xs sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1.5 transition';
+        }
+      });
+
+      document.getElementById('senseBadgeRangsangan').textContent = sense.stimulus;
+      document.getElementById('senseTitle').textContent = sense.fullTitle;
+      document.getElementById('senseOverview').textContent = sense.overview;
+      document.getElementById('senseMiniDemoControls').innerHTML = sense.renderDemo();
+
+      renderSenseParts();
+      updateSenseNavButtons();
+
+      if (shouldSpeak) {
+        playSfx('click');
+        speakText(sense.narration);
+      }
+    }
+
+    function speakSenseIntro() {
+      playSfx('click');
+      speakText(sensesData[currentSenseIndex].narration);
+    }
+
+    function renderSenseParts() {
+      const sense = sensesData[currentSenseIndex];
+      const buttonsContainer = document.getElementById('sensePartButtons');
+      buttonsContainer.innerHTML = '';
+
+      sense.parts.forEach((part, idx) => {
+        const btn = document.createElement('button');
+        const isActive = idx === currentPartIndex;
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl bg-amber-400 border-2 border-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition'
+          : 'px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition';
+        btn.textContent = (isActive ? '📍 ' : '') + part.name;
+        btn.onclick = () => {
+          currentPartIndex = idx;
+          playSfx('click');
+          renderSenseParts();
+          speakText(`${part.name}. Bentuknya: ${part.shape} Fungsinya: ${part.function}`);
+        };
+        buttonsContainer.appendChild(btn);
+      });
+
+      const activePartObj = sense.parts[currentPartIndex];
+      document.getElementById('partDetailName').textContent = activePartObj.name;
+      document.getElementById('partDetailGroup').textContent = activePartObj.group;
+      document.getElementById('partDetailShape').textContent = activePartObj.shape;
+      document.getElementById('partDetailFunction').textContent = activePartObj.function;
+
+      document.getElementById('senseSvgStage').innerHTML = sense.renderSvg(currentPartIndex);
+    }
+
+    function updateSenseNavButtons() {
+      const prevLabel = document.getElementById('prevSenseLabel');
+      const nextLabel = document.getElementById('nextSenseLabel');
+      const stepInd = document.getElementById('senseStepIndicator');
+
+      stepInd.textContent = `Indra ${currentSenseIndex + 1} dari 5`;
+      prevLabel.textContent = currentSenseIndex === 0 ? 'Menu Utama' : sensesData[currentSenseIndex - 1].name;
+      nextLabel.textContent = currentSenseIndex === sensesData.length - 1 ? 'Ke Lab Simulasi' : sensesData[currentSenseIndex + 1].name;
+    }
+
+    function prevSense() {
+      if (currentSenseIndex > 0) {
+        selectSense(currentSenseIndex - 1);
+      } else {
+        navigateTo('menu');
+      }
+    }
+
+    function nextSense() {
+      if (currentSenseIndex < sensesData.length - 1) {
+        selectSense(currentSenseIndex + 1);
+      } else {
+        navigateTo('simulation');
+      }
+    }
+
+    // Mini Demo pada Halaman Materi
+    function demoEyePupil(mode) {
+      playSfx('click');
+      const gap = document.getElementById('materialPupilGap');
+      if (!gap) return;
+      if (mode === 'dark') {
+        gap.setAttribute('y', '104');
+        gap.setAttribute('height', '42');
+        speakText("Di tempat gelap, pupil mata membesar agar lebih banyak cahaya masuk.");
+      } else {
+        gap.setAttribute('y', '118');
+        gap.setAttribute('height', '14');
+        speakText("Di tempat terang, pupil mata mengecil agar mata tidak silau.");
+      }
+    }
+
+    function demoEarSound(mode) {
+      const drum = document.getElementById('materialEardrum');
+      if (!drum) return;
+      if (mode === 'soft') {
+        playSfx('click');
+        drum.setAttribute('rx', '7');
+        speakText("Suara pelan membuat gendang telinga bergetar lembut.");
+      } else {
+        playSfx('wrong');
+        drum.setAttribute('rx', '13');
+        speakText("Suara keras membuat gendang telinga bergetar kuat.");
+      }
+    }
+
+    function demoTongueTaste(label, color) {
+      playSfx('correct');
+      const circle = document.getElementById('tongueTasteHighlight');
+      const text = document.getElementById('tongueTasteText');
+      if (circle && text) {
+        circle.setAttribute('fill', color);
+        circle.setAttribute('opacity', '0.75');
+        text.textContent = label;
+      }
+      speakText("Kuncup pengecap pada papila lidah mendeteksi rasa " + label);
+    }
+
+    function demoSkinTouch(temp) {
+      playSfx('click');
+      const icon = document.getElementById('skinTouchIcon');
+      const nerve = document.getElementById('skinNerveHighlight');
+      if (icon && nerve) {
+        if (temp === 'cold') {
+          icon.textContent = '🧊';
+          nerve.setAttribute('stroke', '#0284c7');
+          speakText("Ujung saraf pada lapisan dermis merasakan suhu dingin dari es batu dan mengirim sinyal ke otak.");
+        } else {
+          icon.textContent = '☕';
+          nerve.setAttribute('stroke', '#ea580c');
+          speakText("Ujung saraf pada lapisan dermis merasakan suhu hangat dan mengirim sinyal ke otak.");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. AKTIVITAS INTERAKTIF / LAB SIMULASI (LAYAR 10)
+    // =========================================================================
+    function selectSimTab(tabNum) {
+      playSfx('click');
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById('simTabBtn' + n);
+        const panel = document.getElementById('simPanel' + n);
+        if (n === tabNum) {
+          btn.className = 'sim-tab-btn p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'sim-tab-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // Simulasi 1: Drag-and-Drop & Click-to-Match
+    const matchingItems = [
+      { id: 'daun_telinga', label: '👂 Daun Telinga', func: 'Berbentuk corong untuk menangkap dan mengumpulkan gelombang bunyi.' },
+      { id: 'papila', label: '👅 Papila Lidah', func: 'Bintil permukaan lidah berisi kuncup pengecap rasa makanan.' },
+      { id: 'pupil', label: '👁️ Pupil Mata', func: 'Membesar di tempat gelap dan mengecil di tempat terang untuk mengatur cahaya.' },
+      { id: 'rambut_hidung', label: '👃 Rambut Hidung', func: 'Menyaring debu dan kotoran yang masuk bersama udara pernapasan.' },
+      { id: 'dermis', label: '✋ Lapisan Dermis Kulit', func: 'Memiliki ujung saraf peraba panas-dingin serta kelenjar keringat.' }
+    ];
+
+    let selectedMatchId = null;
+    let matchedCount = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatchingGame() {
+      selectedMatchId = null;
+      matchedCount = 0;
+      const banner = document.getElementById('matchFeedbackBanner');
+      banner.classList.add('hidden');
+
+      const cardsContainer = document.getElementById('draggableCardsContainer');
+      const zonesContainer = document.getElementById('dropZonesContainer');
+      cardsContainer.innerHTML = '';
+      zonesContainer.innerHTML = '';
+
+      const shuffledCards = shuffleArray(matchingItems);
+      const shuffledZones = shuffleArray(matchingItems);
+
+      shuffledCards.forEach(item => {
+        const card = document.createElement('div');
+        card.id = 'drag-' + item.id;
+        card.draggable = true;
+        card.className = 'p-3.5 rounded-xl bg-white border-2 border-sky-300 font-display font-bold text-sm sm:text-base text-slate-800 shadow-sm cursor-grab active:cursor-grabbing hover:border-sky-500 transition flex items-center justify-between';
+        card.innerHTML = `<span>${item.label}</span><span class="text-xs text-sky-600 font-sans font-bold">Seret / Klik</span>`;
+
+        card.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          selectedMatchId = item.id;
+        });
+
+        card.addEventListener('click', () => {
+          if (card.dataset.matched === 'true') return;
+          playSfx('click');
+          document.querySelectorAll('#draggableCardsContainer > div').forEach(c => {
+            if (c.dataset.matched !== 'true') {
+              c.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-50');
+            }
+          });
+          selectedMatchId = item.id;
+          card.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
+        });
+
+        cardsContainer.appendChild(card);
+      });
+
+      shuffledZones.forEach(item => {
+        const zone = document.createElement('div');
+        zone.id = 'zone-' + item.id;
+        zone.className = 'p-3.5 rounded-xl bg-white border-2 border-dashed border-emerald-400 text-xs sm:text-sm text-slate-700 transition cursor-pointer hover:bg-emerald-50';
+        zone.innerHTML = `<p class="font-semibold">${item.func}</p>`;
+
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('bg-emerald-100');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('bg-emerald-100');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('bg-emerald-100');
+          const draggedId = e.dataTransfer.getData('text/plain') || selectedMatchId;
+          handleMatchAttempt(draggedId, item.id);
+        });
+
+        zone.addEventListener('click', () => {
+          if (selectedMatchId) {
+            handleMatchAttempt(selectedMatchId, item.id);
+          }
+        });
+
+        zonesContainer.appendChild(zone);
+      });
+    }
+
+    function handleMatchAttempt(sourceId, targetId) {
+      if (!sourceId || !targetId) return;
+      const sourceCard = document.getElementById('drag-' + sourceId);
+      const targetZone = document.getElementById('zone-' + targetId);
+      const banner = document.getElementById('matchFeedbackBanner');
+
+      if (!sourceCard || !targetZone || targetZone.dataset.matched === 'true') return;
+
+      if (sourceId === targetId) {
+        playSfx('correct');
+        sourceCard.dataset.matched = 'true';
+        sourceCard.draggable = false;
+        sourceCard.className = 'p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-500 font-display font-bold text-sm text-emerald-900 opacity-60 cursor-default flex items-center justify-between';
+        sourceCard.innerHTML = `<span>${matchingItems.find(i => i.id === sourceId).label}</span><span>✅ Terpasang</span>`;
+
+        targetZone.dataset.matched = 'true';
+        targetZone.className = 'p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-600 text-xs sm:text-sm text-emerald-950 font-bold';
+        targetZone.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><span class="text-emerald-800">${matchingItems.find(i => i.id === sourceId).label}</span><span>✅</span></div><p class="font-normal">${matchingItems.find(i => i.id === targetId).func}</p>`;
+
+        selectedMatchId = null;
+        matchedCount++;
+
+        banner.classList.remove('hidden');
+        if (matchedCount === matchingItems.length) {
+          playSfx('fanfare');
+          banner.className = 'p-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm text-center shadow';
+          banner.textContent = '🎉 Luar Biasa! Kamu berhasil memasangkan semua bentuk dan fungsi pancaindra dengan tepat!';
+          speakText("Luar biasa! Kamu berhasil memasangkan semua bentuk dan fungsi pancaindra dengan tepat!");
+        } else {
+          banner.className = 'p-3.5 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-sm text-center';
+          banner.textContent = `✅ Tepat sekali! (${matchedCount} dari ${matchingItems.length} terpasang)`;
+        }
+      } else {
+        playSfx('wrong');
+        banner.classList.remove('hidden');
+        banner.className = 'p-3.5 rounded-2xl bg-rose-100 text-rose-900 border border-rose-300 font-bold text-sm text-center';
+        banner.textContent = '❌ Belum tepat, coba perhatikan lagi hubungan bentuk organ dan fungsinya!';
+      }
+    }
+
+    // Simulasi 2: Slider Cahaya & Bunyi
+    function updateLightSim(val) {
+      const num = parseInt(val, 10);
+      const badge = document.getElementById('lightLevelBadge');
+      const pupil = document.getElementById('simPupilCircle');
+      const beam = document.getElementById('flashlightBeam');
+      const box = document.getElementById('simEyeBox');
+      const exp = document.getElementById('lightSimExplanation');
+
+      // Semakin terang (num naik), pupil semakin mengecil (radius 24 -> 6)
+      const radius = Math.round(25 - (num / 100) * 19);
+      pupil.setAttribute('r', radius);
+      beam.setAttribute('opacity', (num / 120).toFixed(2));
+
+      if (num < 35) {
+        badge.textContent = `Ruangan Gelap (${num}%)`;
+        box.style.backgroundColor = '#090d16';
+        exp.textContent = 'Saat cahaya redup/gelap, otot iris menarik pupil agar MEMBESAR sehingga cahaya yang masuk ke retina lebih banyak.';
+      } else if (num > 70) {
+        badge.textContent = `Cahaya Terang (${num}%)`;
+        box.style.backgroundColor = '#334155';
+        exp.textContent = 'Saat cahaya sangat terang, otot iris membuat pupil MENGECIL agar mata tidak silau dan retina terlindungi.';
+      } else {
+        badge.textContent = `Cahaya Sedang (${num}%)`;
+        box.style.backgroundColor = '#1e293b';
+        exp.textContent = 'Pada cahaya sedang, ukuran pupil normal sehingga cahaya yang masuk ke retina pas.';
+      }
+    }
+
+    function updateSoundSim(val) {
+      const num = parseInt(val, 10);
+      const badge = document.getElementById('soundLevelBadge');
+      const drum = document.getElementById('simEardrum');
+      const exp = document.getElementById('soundSimExplanation');
+
+      const rx = Math.round(5 + (num / 100) * 10);
+      drum.setAttribute('rx', rx);
+
+      if (num < 35) {
+        badge.textContent = `Bunyi Pelan (${num} dB)`;
+        exp.textContent = 'Gelombang bunyi pelan menghasilkan getaran lembut pada gendang telinga.';
+      } else if (num > 70) {
+        badge.textContent = `Bunyi Keras (${num} dB)`;
+        exp.textContent = 'Gelombang bunyi keras membuat gendang telinga bergetar sangat kuat! Hindari suara terlalu keras agar gendang telinga tetap sehat.';
+      } else {
+        badge.textContent = `Bunyi Sedang (${num} dB)`;
+        exp.textContent = 'Getaran bunyi sedang menggetarkan gendang telinga secara teratur menuju tulang pendengaran.';
+      }
+    }
+
+    function playTestTone() {
+      if (isAudioMuted) {
+        toggleAudioMute();
+      }
+      try {
+        const ctx = getAudioContext();
+        const sliderVal = parseInt(document.getElementById('soundSlider').value, 10);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300 + sliderVal * 4, ctx.currentTime);
+        gain.gain.setValueAtTime(Math.max(0.03, sliderVal / 350), ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    // Simulasi 3: Studi Kasus Detektif
+    function checkCaseStudy(caseNum, isCorrect, btnEl) {
+      const fb = document.getElementById(`case${caseNum}Feedback`);
+      const optionsBox = document.getElementById(`case${caseNum}Options`);
+
+      optionsBox.querySelectorAll('button').forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500');
+      });
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        playSfx('correct');
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.className = 'p-3.5 rounded-2xl bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs sm:text-sm font-semibold';
+        if (caseNum === 1) {
+          fb.textContent = '✅ Analisis Detektif Tepat! Saat flu, selaput lendir menebal menutupi saraf pembau di hidung. Karena indra pembau dan pengecap bekerja sama mengenali cita rasa makanan, makanan pun terasa hambar.';
+        } else {
+          fb.textContent = '✅ Analisis Detektif Tepat! Iris mengatur pupil agar melebar di ruangan redup supaya lebih banyak cahaya masuk ke retina sehingga kita bisa melihat kembali.';
+        }
+        speakText(fb.textContent.replace('✅ ', ''));
+      } else {
+        playSfx('wrong');
+        btnEl.classList.add('bg-rose-100', 'border-rose-500');
+        fb.className = 'p-3.5 rounded-2xl bg-rose-100 border border-rose-400 text-rose-950 text-xs sm:text-sm font-semibold';
+        fb.textContent = '❌ Kurang tepat, Detektif! Coba perhatikan organ indra utama yang berperan dalam peristiwa tersebut.';
+      }
+    }
+
+    // =========================================================================
+    // 5. KUIS EVALUASI 10 SOAL INTERAKTIF (LAYAR 12)
+    // =========================================================================
+    const quizBank = [
+      {
+        q: "Bagian telinga luar yang berbentuk seperti corong dan berfungsi menangkap serta mengumpulkan gelombang bunyi adalah ....",
+        options: ["Gendang telinga", "Rumah siput (koklea)", "Daun telinga", "Tulang sanggurdi"],
+        answer: 2,
+        explanation: "Daun telinga tersusun dari tulang rawan lentur berbentuk corong yang berfungsi menangkap dan mengumpulkan gelombang bunyi dari sekitar."
+      },
+      {
+        q: "Ketika Budi masuk dari halaman sekolah yang terik ke dalam ruang kelas yang redup, ukuran pupil matanya akan ....",
+        options: ["Mengecil agar cahaya tidak masuk", "Membesar agar lebih banyak cahaya masuk", "Menghilang sementara", "Menutup rapat seperti kelopak mata"],
+        answer: 1,
+        explanation: "Pada tempat gelap atau redup, iris mengatur pupil agar membesar supaya lebih banyak cahaya masuk menuju retina."
+      },
+      {
+        q: "Permukaan atas lidah terasa kasar karena terdapat bintil-bintil kecil berisi kuncup pengecap yang disebut ....",
+        options: ["Papila", "Kornea", "Epidermis", "Koklea"],
+        answer: 0,
+        explanation: "Papila adalah bintil-bintil pada permukaan lidah yang di dalamnya terdapat ribuan kuncup pengecap rasa."
+      },
+      {
+        q: "Alis dan bulu mata merupakan bagian mata luar yang memiliki fungsi utama untuk ....",
+        options: ["Memfokuskan bayangan benda ke retina", "Melindungi mata dari keringat, debu, dan kotoran", "Mengubah cahaya menjadi sinyal saraf", "Mengatur tebal tipisnya lensa mata"],
+        answer: 1,
+        explanation: "Alis menahan aliran keringat dari dahi, sedangkan bulu mata menyaring debu dan mengurangi silau cahaya."
+      },
+      {
+        q: "Bagian dalam telinga yang berbentuk melingkar seperti cangkang siput dan berfungsi mengubah getaran bunyi menjadi sinyal saraf ke otak adalah ....",
+        options: ["Liang telinga", "Gendang telinga", "Koklea (rumah siput)", "Daun telinga"],
+        answer: 2,
+        explanation: "Koklea atau rumah siput berisi cairan dan sel rambut saraf yang mengubah getaran bunyi menjadi impuls saraf menuju otak."
+      },
+      {
+        q: "Saat menyentuh es batu, tangan kita langsung merasakan suhu dingin. Bagian kulit yang bertugas menerima rangsangan suhu dan sentuhan tersebut terletak pada lapisan ....",
+        options: ["Epidermis terluar", "Ujung saraf pada lapisan dermis", "Kuku jari tangan", "Batang rambut"],
+        answer: 1,
+        explanation: "Pada lapisan dermis (kulit jangat) terdapat ujung-ujung saraf peraba yang peka terhadap sentuhan, tekanan, panas, dingin, dan nyeri."
+      },
+      {
+        q: "Rambut-rambut halus yang terdapat di dalam lubang hidung memiliki bentuk khusus untuk menjalankan fungsi ....",
+        options: ["Menyaring debu dan kotoran yang masuk bersama udara", "Mengecap rasa manis dan asin makanan", "Menjaga keseimbangan tubuh saat berjalan", "Memperkuat getaran suara"],
+        answer: 0,
+        explanation: "Rambut hidung berfungsi menyaring partikel debu dan kotoran berukuran besar agar udara pernapasan lebih bersih."
+      },
+      {
+        q: "Bagian mata yang bening (transparan) dan cembung di bagian paling depan bola mata untuk meneruskan cahaya masuk adalah ....",
+        options: ["Retina", "Saraf optik", "Kornea", "Alis mata"],
+        answer: 2,
+        explanation: "Kornea adalah selaput bening cembung di bagian depan mata yang meneruskan cahaya menuju pupil dan lensa."
+      },
+      {
+        q: "Selaput tipis pada telinga bagian tengah yang akan bergetar ketika menerima gelombang bunyi dari liang telinga disebut ....",
+        options: ["Gendang telinga", "Saluran setengah lingkaran", "Daun telinga", "Pupil"],
+        answer: 0,
+        explanation: "Gendang telinga (membran timpani) adalah selaput tipis lentur yang bergetar saat terkena gelombang bunyi."
+      },
+      {
+        q: "Mengapa saat sedang flu berat dan hidung tersumbat lendir, makanan yang kita makan sering terasa hambar?",
+        options: ["Karena kelenjar keringat di kulit berhenti bekerja", "Karena indra pembau dan pengecap bekerja sama, sehingga gangguan pada saraf pembau mengurangi kepekaan rasa", "Karena lensa mata tidak bisa memfokuskan gambar makanan", "Karena tulang pendengaran tidak bergetar"],
+        answer: 1,
+        explanation: "Indra pembau (hidung) dan indra pengecap (lidah) bekerja sama saat kita menikmati makanan. Ketika hidung tersumbat, aroma makanan tidak sampai ke saraf pembau."
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let userAnswersLog = [];
+    let hasAnsweredCurrent = false;
+
+    function startQuiz() {
+      playSfx('click');
+      activeQuestions = shuffleArray(quizBank);
+      currentQIndex = 0;
+      quizScore = 0;
+      userAnswersLog = [];
+      hasAnsweredCurrent = false;
+
+      document.getElementById('quizIntroBox').classList.add('hidden');
+      document.getElementById('quizResultBox').classList.add('hidden');
+      document.getElementById('quizReviewPanel').classList.add('hidden');
+      document.getElementById('quizActiveBox').classList.remove('hidden');
+      document.getElementById('quizScoreChip').textContent = 'Skor Sementara: 0';
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      hasAnsweredCurrent = false;
+      const qObj = activeQuestions[currentQIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById('quizProgressText').textContent = `Soal ${currentQIndex + 1} dari ${total}`;
+      const pct = Math.round(((currentQIndex + 1) / total) * 100);
+      document.getElementById('quizPercentText').textContent = `${pct}%`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('questionNumberBadge').textContent = currentQIndex + 1;
+      document.getElementById('questionText').textContent = qObj.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-2xl bg-white hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-400 font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 transition';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-800 font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => selectQuizAnswer(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      const fbBox = document.getElementById('quizFeedbackBox');
+      fbBox.classList.add('hidden');
+      document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+      speakText(`Soal nomor ${currentQIndex + 1}. ${qObj.q}`);
+    }
+
+    function selectQuizAnswer(selectedIndex, btnEl) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const qObj = activeQuestions[currentQIndex];
+      const isCorrect = selectedIndex === qObj.answer;
+      const allBtns = document.querySelectorAll('#optionsContainer button');
+
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-purple-50', 'hover:border-purple-400');
+        if (idx === qObj.answer) {
+          b.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+        } else if (idx === selectedIndex && !isCorrect) {
+          b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+        } else {
+          b.classList.add('opacity-60');
+        }
+      });
+
+      if (isCorrect) {
+        quizScore += 10;
+        playSfx('correct');
+      } else {
+        playSfx('wrong');
+      }
+
+      document.getElementById('quizScoreChip').textContent = `Skor Sementara: ${quizScore}`;
+
+      userAnswersLog.push({
+        question: qObj.q,
+        userAnswer: qObj.options[selectedIndex],
+        correctAnswer: qObj.options[qObj.answer],
+        isCorrect: isCorrect,
+        explanation: qObj.explanation
+      });
+
+      const fbBox = document.getElementById('quizFeedbackBox');
+      fbBox.classList.remove('hidden');
+      if (isCorrect) {
+        fbBox.className = 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 text-sm sm:text-base leading-relaxed';
+        fbBox.innerHTML = `<strong>✅ Jawabanmu Benar! (+10 Poin)</strong><br/>${qObj.explanation}`;
+        speakText("Jawabanmu benar! " + qObj.explanation);
+      } else {
+        fbBox.className = 'p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-950 text-sm sm:text-base leading-relaxed';
+        fbBox.innerHTML = `<strong>❌ Kurang Tepat.</strong> Jawaban yang benar adalah <strong>${qObj.options[qObj.answer]}</strong>.<br/>${qObj.explanation}`;
+        speakText("Kurang tepat. " + qObj.explanation);
+      }
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      const nextBtnText = document.getElementById('nextQuestionBtnText');
+      nextBtn.classList.remove('hidden');
+      nextBtnText.textContent = currentQIndex === activeQuestions.length - 1 ? 'Lihat Skor Akhir 🏆' : 'Soal Berikutnya';
+    }
+
+    function nextQuestion() {
+      playSfx('click');
+      if (currentQIndex < activeQuestions.length - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      playSfx('fanfare');
+      document.getElementById('quizActiveBox').classList.add('hidden');
+      document.getElementById('quizResultBox').classList.remove('hidden');
+
+      const rawName = document.getElementById('studentNameInput').value.trim();
+      const studentName = rawName || 'Sobat Sains Kelas 4';
+      const correctCount = quizScore / 10;
+      const wrongCount = 10 - correctCount;
+
+      document.getElementById('resultStudentName').textContent = studentName;
+      document.getElementById('resultFinalScore').textContent = quizScore;
+      document.getElementById('resultCorrectCount').textContent = correctCount;
+      document.getElementById('resultWrongCount').textContent = wrongCount;
+
+      const badgeEmoji = document.getElementById('resultBadgeEmoji');
+      const titleBadge = document.getElementById('resultTitleBadge');
+      const msgEl = document.getElementById('resultMotivationMsg');
+
+      if (quizScore >= 80) {
+        badgeEmoji.textContent = '🌟';
+        titleBadge.textContent = 'Lencana Bintang Sains Emas';
+        msgEl.textContent = 'Hebat sekali! Kamu sudah memahami bentuk dan fungsi kelima pancaindra manusia dengan sangat baik.';
+      } else if (quizScore >= 60) {
+        badgeEmoji.textContent = '🥈';
+        titleBadge.textContent = 'Lencana Penjelajah Sains';
+        msgEl.textContent = 'Bagus! Kamu sudah menguasai sebagian besar materi. Ayo tinjau pembahasan agar nilaimu semakin sempurna!';
+      } else {
+        badgeEmoji.textContent = '💪';
+        titleBadge.textContent = 'Semangat Belajar Sains';
+        msgEl.textContent = 'Jangan menyerah! Coba eksplorasi kembali materi dan lab simulasi pancaindra, lalu ulangi kuis ini.';
+      }
+
+      // Render Daftar Pembahasan
+      const reviewList = document.getElementById('quizReviewList');
+      reviewList.innerHTML = '';
+      userAnswersLog.forEach((log, idx) => {
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border-2 ${log.isCorrect ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'} text-sm space-y-1.5`;
+        card.innerHTML = `
+          <p class="font-bold text-slate-900">${idx + 1}. ${log.question}</p>
+          <p class="text-xs sm:text-sm">Jawabanmu: <strong class="${log.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${log.userAnswer} ${log.isCorrect ? '✅' : '❌'}</strong></p>
+          ${!log.isCorrect ? `<p class="text-xs sm:text-sm">Jawaban Benar: <strong class="text-emerald-800">${log.correctAnswer}</strong></p>` : ''}
+          <p class="text-xs text-slate-600 pt-1 border-t border-slate-200/80">💡 <em>${log.explanation}</em></p>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      speakText(`Selamat ${studentName}! Nilai akhir evaluasi kamu adalah ${quizScore}. ${msgEl.textContent}`);
+    }
+
+    function resetQuiz() {
+      playSfx('click');
+      document.getElementById('quizResultBox').classList.add('hidden');
+      document.getElementById('quizIntroBox').classList.remove('hidden');
+      document.getElementById('quizScoreChip').textContent = 'Skor Sementara: 0';
+    }
+
+    function toggleReviewAnswers() {
+      playSfx('click');
+      const panel = document.getElementById('quizReviewPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // 6. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Muat daftar suara Web Speech API
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      // Inisialisasi konten awal materi & simulasi
+      selectSense(0, false);
+      selectSimTab(1);
+      initMatchingGame();
+    });
+  </script>
+</body>
+</html>
