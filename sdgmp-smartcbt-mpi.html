@@ -1864,7 +1864,13 @@ setInterval(()=>{
 .mpi-scroll::-webkit-scrollbar-thumb{background:#ddd;border-radius:999px}
 </style>
 <script>
-/* ===== SDGMP SMARTCBT + MPI v9.3 - Media Pembelajaran Interaktif =====
+/* ===== SDGMP SMARTCBT + MPI v9.4 - Media Pembelajaran Interaktif =====
+   v9.4 FIX KELAS: penyaringan siswa kini KETAT — MPI tanpa kelas TIDAK tampil ke siapa pun (sebelumnya tampil ke semua).
+   v9.4: dukung 'Kelas 5', '5A', 'V' / 'IV' (Romawi) di kolom kelas Sheet.
+   v9.4: deteksi kelas siswa tidak lagi ambil label Kelas pertama di DOM (bisa dari kartu quiz kelas lain).
+         Prioritas: hasil loginSiswa (fetch) > cache per-nama > DOM hanya jika satu nilai kelas saja di halaman.
+   v9.4: cache kelas terikat nama siswa — ganti siswa = kelas lama dibuang, tidak tertukar.
+   v9.4: daftar guru ada filter per kelas + badge 'Tanpa Kelas' untuk MPI yang kelasnya kosong.
    Ditambahkan tanpa mengubah fitur CBT yang sudah ada.
    PENYIMPANAN v9.3: Spreadsheet via Apps Script (sheet "MPI") — BUKAN lagi localStorage.
    - Hanya jenis Link / URL Embed. Jenis Kode HTML DIHAPUS.
@@ -1892,7 +1898,13 @@ setInterval(()=>{
 
   function getBase(){ return window.HARDCODED_CLOUD_URL || (function(){ try{ return localStorage.getItem('smartcbt_cloud_url')||''; }catch(e){ return ''; } })(); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function kelasArr(v){ if(Array.isArray(v)) return v.map(function(x){return String(x).replace(/[^1-6]/g,'').slice(0,1)}).filter(Boolean); if(v==null) return []; return String(v).split(/[,;|]/).map(function(x){return String(x).replace(/[^1-6]/g,'').slice(0,1)}).filter(Boolean); }
+  function normKelasToken(x){ var s = String(x==null?'':x).trim().toUpperCase(); if(!s) return ''; // 'Kelas 5' / 'Kelas V' / '5A' / 'V' / 'IV' / '5' — semua dipetakan ke 1-6
+    var m = s.match(/KELAS\s*([IVX1-6]+)/); if(m) s = m[1];
+    if(/^[1-6]$/.test(s)) return s;
+    var d = s.match(/([1-6])/); if(d && !/^[IVX]+$/.test(s.replace(/\s/g,''))) return d[1];
+    var rom = s.replace(/[^IVX]/g,''); var map = {'I':'1','II':'2','III':'3','IV':'4','V':'5','VI':'6'}; if(map[rom]) return map[rom];
+    if(d) return d[1]; return ''; }
+  function kelasArr(v){ var parts = []; if(Array.isArray(v)) parts = v.slice(); else if(v==null) parts = []; else parts = String(v).split(/[,;|]/); var out = []; parts.forEach(function(x){ var k = normKelasToken(x); if(k && out.indexOf(k)<0) out.push(k); }); return out.sort(); }
   function mapelEmoji(m){
     var t = String(m||'').toLowerCase();
     if(t.indexOf('tik')>=0||t.indexOf('komputer')>=0||t.indexOf('informatika')>=0) return '💻';
@@ -1942,13 +1954,7 @@ setInterval(()=>{
   /* ---------- Normalisasi dari Spreadsheet ---------- */
   function normalizeMPIItem(raw){
     if(!raw) return null;
-    var kelasRaw = raw.kelas;
-    var kelas = [];
-    if(Array.isArray(kelasRaw)) kelas = kelasRaw;
-    else if(typeof kelasRaw === 'string') kelas = kelasRaw.split(/[,;|]/);
-    else if(typeof kelasRaw === 'number') kelas = [String(kelasRaw)];
-    kelas = kelas.map(function(x){ return String(x).replace(/[^1-6]/g,'').slice(0,1); }).filter(Boolean);
-    kelas = kelas.filter(function(v,i,a){ return a.indexOf(v)===i; }).sort();
+    var kelas = kelasArr(raw.kelas); // v9.4: pakai normKelasToken — dukung 'Kelas 5', '5A', 'V', 'IV'
     var aktif = raw.aktif;
     if(typeof aktif === 'string'){
       var t = aktif.toLowerCase().trim();
@@ -2050,52 +2056,16 @@ setInterval(()=>{
   }
 
   /* ---------- Deteksi kelas siswa (TANPA pilih manual) ---------- */
-  function detectKelasFromDOM(){
-    try{
-      if(document.body.innerText.indexOf('Peta Petualangan')<0) return null;
-      var els = document.querySelectorAll('span,div,p');
-      for(var i=0;i<els.length;i++){
-        var t = (els[i].textContent||'').trim();
-        if(/^Kelas\s*[1-6]$/.test(t)){
-          var k = t.replace(/[^1-6]/g,'');
-          if(k) return k;
-        }
-      }
-    }catch(e){}
-    return null;
-  }
-  function fetchSiswaKelas(){
-    if(mpiSiswaFetchDone) return;
-    mpiSiswaFetchDone = true;
-    setTimeout(function(){ mpiSiswaFetchDone = false; }, 15000);
-    try{
-      var nama = (localStorage.getItem('smartcbt_current_user_name')||'').trim();
-      var base = getBase();
-      if(!nama || !base) return;
-      fetch(base + '?action=getSiswaPublic').then(function(r){return r.json();}).then(function(d){
-        if(d && d.status==='ok' && Array.isArray(d.siswa)){
-          var found = d.siswa.find(function(s){
-            var n = String(s.nama||s.name||s['nama siswa']||'').trim().toLowerCase();
-            return n === nama.toLowerCase();
-          });
-          if(found){
-            var kk = String(found.kelas||found.class||'').replace(/[^1-6]/g,'').slice(0,1);
-            if(kk){ window.__mpiSiswaKelas = kk; try{localStorage.setItem('smartcbt_mpi_siswa_kelas', kk);}catch(e){} renderSiswaSection(true); }
-          }
-        }
-      }).catch(function(){});
-    }catch(e){}
-  }
-  function resolveSiswaKelas(){
-    if(window.__mpiSiswaKelas) return window.__mpiSiswaKelas;
-    var fromDom = detectKelasFromDOM();
-    if(fromDom){ window.__mpiSiswaKelas = fromDom; try{localStorage.setItem('smartcbt_mpi_siswa_kelas', fromDom);}catch(e){} return fromDom; }
-    var cached = null;
-    try{ cached = localStorage.getItem('smartcbt_mpi_siswa_kelas'); }catch(e){}
-    if(cached && /^[1-6]$/.test(cached)){ window.__mpiSiswaKelas = cached; return cached; }
-    fetchSiswaKelas();
-    return null;
-  }
+  function currentSiswaNama(){ try{ return (localStorage.getItem('smartcbt_current_user_name')||'').trim(); }catch(e){ return ''; } }
+  function cachedKelasForCurrentNama(){ try{ var nama = currentSiswaNama(); var cNama = localStorage.getItem('smartcbt_mpi_siswa_nama')||''; var cKelas = localStorage.getItem('smartcbt_mpi_siswa_kelas')||''; if(!nama || !cNama || cNama.toLowerCase()!==nama.toLowerCase()){ // Nama ganti = kelas lama tidak berlaku lagi
+      if(nama && cNama && cNama.toLowerCase()!==nama.toLowerCase()){ try{ localStorage.removeItem('smartcbt_mpi_siswa_kelas'); localStorage.removeItem('smartcbt_mpi_siswa_nama'); }catch(e){} window.__mpiSiswaKelas = null; } return null; } if(/^[1-6]$/.test(cKelas)) return cKelas; }catch(e){} return null; }
+  function saveSiswaKelas(kk){ if(!/^[1-6]$/.test(kk)) return; window.__mpiSiswaKelas = kk; try{ localStorage.setItem('smartcbt_mpi_siswa_kelas', kk); var nm = currentSiswaNama(); if(nm) localStorage.setItem('smartcbt_mpi_siswa_nama', nm); }catch(e){} }
+  function detectKelasFromDOM(){ try{ if(document.body.innerText.indexOf('Peta Petualangan')<0) return null; // v9.4: jangan ambil label Kelas pertama — itu bisa dari kartu quiz kelas lain. Hanya pakai DOM kalau di halaman cuma ada SATU nilai kelas yang berbeda.
+      var els = document.querySelectorAll('span,div,p'); var found = {}; var count = 0; for(var i=0;i<els.length;i++){ var tx = (els[i].textContent||'').trim(); if(/^Kelas\s*[1-6]$/.test(tx)){ var k = normKelasToken(tx); if(k && !found[k]){ found[k]=true; count++; } } if(count>1) return null; } var keys = Object.keys(found); if(keys.length===1) return keys[0]; }catch(e){} return null; }
+  function fetchSiswaKelas(){ if(mpiSiswaFetchDone) return; mpiSiswaFetchDone = true; setTimeout(function(){ mpiSiswaFetchDone = false; }, 15000); try{ var nama = currentSiswaNama(); var base = getBase(); if(!nama || !base) return; fetch(base + '?action=getSiswaPublic').then(function(r){return r.json();}).then(function(d){ if(d && d.status==='ok' && Array.isArray(d.siswa)){ var found = d.siswa.find(function(s){ var n = String(s.nama||s.name||s['nama siswa']||'').trim().toLowerCase(); return n === nama.toLowerCase(); }); if(found){ var kk = normKelasToken(found.kelas||found.class||''); if(kk){ saveSiswaKelas(kk); renderSiswaSection(true); } } } }).catch(function(){}); }catch(e){} }
+  function resolveSiswaKelas(){ if(window.__mpiSiswaKelas){ var nm = currentSiswaNama(); var cNm = ''; try{ cNm = localStorage.getItem('smartcbt_mpi_siswa_nama')||''; }catch(e){} if(!nm || !cNm || cNm.toLowerCase()===nm.toLowerCase()) return window.__mpiSiswaKelas; window.__mpiSiswaKelas = null; } var cached = cachedKelasForCurrentNama(); if(cached){ window.__mpiSiswaKelas = cached; return cached; } var fromDom = detectKelasFromDOM(); if(fromDom){ saveSiswaKelas(fromDom); return fromDom; } fetchSiswaKelas(); return null; }
+  // v9.4: tangkap kelas dari respons loginSiswa — ini sumber paling andal, bukan tebak dari DOM.
+  (function hookLoginFetch(){ if(window.__mpiFetchHooked) return; window.__mpiFetchHooked = true; try{ var origFetch = window.fetch; window.fetch = function(){ var args = arguments; var p = origFetch.apply(this, args); try{ var url = String(args[0]||''); var body = args[1] && args[1].body ? String(args[1].body) : ''; var isLogin = url.indexOf('loginSiswa')>=0 || body.indexOf('loginSiswa')>=0; if(isLogin){ p.then(function(res){ try{ var cl = res.clone(); cl.json().then(function(d){ if(d && d.status==='ok' && d.kelas){ var kk = normKelasToken(d.kelas); if(kk){ try{ localStorage.setItem('smartcbt_current_user_name', d.nama||currentSiswaNama()); }catch(e){} saveSiswaKelas(kk); setTimeout(function(){ renderSiswaSection(true); }, 300); } } }).catch(function(){}); }catch(e){} }); } }catch(e){} return p; }; }catch(e){} })();
 
   /* ---------- Viewer siswa / guru — HANYA iframe link ---------- */
   function ensureViewer(){
@@ -2245,10 +2215,15 @@ setInterval(()=>{
       + (urlCount>0 ? '<br><button onclick="window.mpiMigrateOld()" style="margin-top:8px;background:#111;color:#fff;border:2px solid #111;border-radius:999px;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;">➡️ Pindahkan '+urlCount+' MPI Link ke Spreadsheet</button>' : '')
       + '</div>';
   }
+  window.__mpiAdminFilterKelas = window.__mpiAdminFilterKelas || 'semua';
+  window.mpiSetAdminFilter = function(k){ window.__mpiAdminFilterKelas = k; renderAdminList(); };
   function renderAdminList(){
     var listEl = document.getElementById('mpi-list');
     var countEl = document.getElementById('mpi-count');
-    var list = loadMPI();
+    var allList = loadMPI();
+    var fK = window.__mpiAdminFilterKelas || 'semua';
+    var list = fK==='semua' ? allList.slice() : fK==='tanpa' ? allList.filter(function(x){ return kelasArr(x.kelas).length===0; }) : allList.filter(function(x){ return kelasArr(x.kelas).indexOf(fK)>=0; });
+    var tanpaKelasCount = allList.filter(function(x){ return kelasArr(x.kelas).length===0; }).length;
     if(countEl) countEl.textContent = list.length + ' media di Spreadsheet' + (mpiLoading ? ' • memuat…' : '');
     updateCloudStatus(); renderMigrateBox();
     if(!listEl) return;
@@ -2256,8 +2231,10 @@ setInterval(()=>{
       listEl.innerHTML = '<div style="background:#fff;border:2px dashed #bbb;border-radius:20px;padding:22px;text-align:center;"><div style="font-size:28px;">🎮</div><div style="font-weight:900;margin-top:6px;">Belum ada Media Interaktif</div><div style="font-size:12px;color:#666;font-weight:700;margin-top:4px;">Tambahkan lewat form di atas. Siswa hanya akan melihat MPI untuk kelasnya sendiri — tanpa pilih kelas.</div></div>';
       return;
     }
-    listEl.innerHTML = list.map(function(it){
-      var kelasBadge = kelasArr(it.kelas).map(function(k){return '<span style="font-size:10px;font-weight:900;background:#111;color:#fff;padding:2px 7px;border-radius:999px;">Kelas '+k+'</span>';}).join(' ');
+    var pills = ['semua','1','2','3','4','5','6','tanpa'].map(function(k){ var label = k==='semua' ? 'Semua ('+allList.length+')' : k==='tanpa' ? '⚠️ Tanpa Kelas ('+tanpaKelasCount+')' : 'Kelas '+k; var on = (window.__mpiAdminFilterKelas||'semua')===k; return '<button onclick="window.mpiSetAdminFilter(\''+k+'\')" style="padding:7px 12px;border-radius:999px;font-weight:900;font-size:11px;cursor:pointer;border:2px solid #111;background:'+(on?'#111;color:#fff;':'#fff;color:#111;')+'">'+label+'</button>'; }).join('');
+    var warnHtml = tanpaKelasCount>0 ? '<div style="background:#fee2e2;border:2px solid #ef4444;border-radius:14px;padding:10px 12px;font-size:11px;font-weight:800;margin-bottom:10px;">⚠️ Ada '+tanpaKelasCount+' MPI tanpa kelas — MPI itu <b>tidak tampil ke siswa mana pun</b> (v9.4 ketat). Klik <b>Edit</b> → centang kelasnya → Simpan.</div>' : '';
+    listEl.innerHTML = warnHtml + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">'+pills+'</div>' + list.map(function(it){
+      var _ka = kelasArr(it.kelas); var kelasBadge = _ka.length===0 ? '<span style="font-size:10px;font-weight:900;background:#ef4444;color:#fff;padding:2px 7px;border-radius:999px;">⚠️ Tanpa Kelas — tidak tampil ke siswa</span>' : _ka.map(function(k){return '<span style="font-size:10px;font-weight:900;background:#111;color:#fff;padding:2px 7px;border-radius:999px;">Kelas '+k+'</span>';}).join(' ');
       var aktifLabel = it.aktif ? '✅ Aktif' : '⏸️ Nonaktif';
       return '<div style="background:#fff;border:3px solid #111;border-radius:20px;padding:14px;box-shadow:4px 4px 0 0 #111;">'
         + '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div style="min-width:0;"><div style="font-weight:900;font-size:15px;">'+mapelEmoji(it.mapel)+' '+esc(it.judul)+'</div>'
@@ -2438,7 +2415,7 @@ setInterval(()=>{
       var kelas = resolveSiswaKelas();
       var all = loadMPI().filter(function(x){return x.aktif!==false;});
       // Jika kelas belum terdeteksi, JANGAN tampilkan semua — tampilkan status memuat.
-      var visible = kelas ? all.filter(function(x){ var ks = kelasArr(x.kelas); return ks.length===0 || ks.indexOf(kelas)>=0; }) : [];
+      var visible = kelas ? all.filter(function(x){ var ks = kelasArr(x.kelas); return ks.length>0 && ks.indexOf(kelas)>=0; }) : []; // v9.4 KETAT: tanpa kelas = tidak tampil ke siapa pun
       var key = (kelas||'?') + '|' + all.length + '|' + (mpiLoaded?'1':'0') + '|' + (mpiLoading?'1':'0') + '|' + visible.map(function(x){return x.id+':'+x.judul+':'+(x.aktif?'1':'0');}).join(',');
       var secExists = !!document.getElementById('mpi-siswa-section');
       if(!force && secExists && window.__mpiLastRender===key) return;
