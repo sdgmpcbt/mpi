@@ -4,908 +4,1244 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE TREASURE: Exploring the Past! - SD Global Mandiri Patrol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --ocean: #0c4a6e;
-      --ocean-light: #0284c7;
-      --sand: #fef3c7;
-      --sand-dark: #fde68a;
-      --gold: #f59e0b;
-      --gold-dark: #b45309;
-      --wood: #78350f;
-      --wood-light: #92400e;
-      --success: #10b981;
-      --danger: #ef4444;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
     body {
-      background: linear-gradient(135deg, #bae6fd 0%, #fef3c7 100%);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 45%, #fef3c7 100%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
-
-    /* Top Header Bar */
-    header {
-      background: linear-gradient(90deg, #0c4a6e, #0369a1);
-      color: #ffffff;
-      padding: 12px 20px;
-      box-shadow: 0 4px 14px rgba(12, 74, 110, 0.3);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
     }
-
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .school-tag h1 {
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-    }
-
-    .school-tag p {
-      font-size: 0.78rem;
-      color: #bae6fd;
-      font-weight: 600;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .coin-counter {
-      background: rgba(245, 158, 11, 0.22);
-      border: 2px solid #fbbf24;
-      color: #fef08a;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.16);
-    }
-
-    .btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .btn-light { background: #ffffff; color: var(--ocean); }
-    .btn-light:hover { background: #f0f9ff; }
-    .btn-gold { background: var(--gold); color: #ffffff; }
-    .btn-gold:hover { background: var(--gold-dark); }
-    .btn-ocean { background: var(--ocean-light); color: #ffffff; }
-    .btn-ocean:hover { background: var(--ocean); }
-    .btn-success { background: var(--success); color: #ffffff; }
-    .btn-danger { background: var(--danger); color: #ffffff; }
-
-    /* Main Container */
-    main {
-      flex: 1;
-      max-width: 1020px;
-      width: 100%;
-      margin: 22px auto;
-      padding: 0 16px;
-    }
-
     .screen {
       display: none;
-      background: var(--card);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
-      border: 3px solid #fde68a;
-      animation: fadeSlide 0.3s ease;
+      animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .screen.active {
       display: block;
     }
-
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    .pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: var(--gold-dark);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      border: 1px solid #fcd34d;
-    }
-
-    /* Splash Screen */
-    .splash {
-      text-align: center;
-      padding: 34px 20px;
-      background: radial-gradient(circle at top, #fffbeb, #ffffff);
-      border-radius: 20px;
-      border: 2px dashed #f59e0b;
-    }
-
-    .cambridge-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #e0f2fe;
-      color: var(--ocean);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    .splash h2 {
-      font-size: 2.3rem;
-      color: var(--wood);
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-    }
-
-    .splash p.desc {
-      max-width: 640px;
-      margin: 0 auto 24px;
-      font-size: 1.08rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* Treasure Map Grid (4 Islands) */
-    .islands-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .island-card {
-      background: #fffbeb;
-      border: 3px solid #fcd34d;
-      border-radius: 20px;
-      padding: 20px 16px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.2s ease;
-    }
-
-    .island-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--ocean-light);
-      background: #f0f9ff;
-      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.15);
-    }
-
-    .island-icon {
-      font-size: 2.8rem;
-      margin-bottom: 8px;
-    }
-
-    .status-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .status-badge.done {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    /* Island 1: Learning Goals */
-    .goal-card {
-      background: #f0f9ff;
-      border-left: 5px solid var(--ocean-light);
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin: 14px 0;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .step-card {
-      background: #fffbeb;
-      border: 2px solid #fde68a;
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 28px;
-      height: 28px;
-      background: var(--gold);
-      color: white;
-      border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 20px;
-    }
-
-    .tab-btn {
-      background: #e2e8f0;
-      color: var(--text);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--ocean);
-      color: #ffffff;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Island 2: Story & Verb Detective */
-    .story-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 780px) {
-      .story-layout { grid-template-columns: 1fr; }
-    }
-
-    .parchment {
-      background: #fffbeb;
-      border: 2px solid #f59e0b;
-      border-radius: 18px;
-      padding: 22px;
-      line-height: 1.85;
-      font-size: 1.06rem;
-    }
-
     .verb-highlight {
-      background: #fde047;
+      background-color: #fde047;
       color: #78350f;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 8px;
       cursor: pointer;
-      border-bottom: 2px solid #d97706;
-      transition: 0.15s;
+      border-bottom: 3px solid #d97706;
+      transition: all 0.15s ease;
+      display: inline-block;
     }
-
-    .verb-highlight:hover {
-      background: #f59e0b;
+    .verb-highlight:hover, .verb-highlight.active-verb {
+      background-color: #f59e0b;
       color: #ffffff;
+      transform: translateY(-1px);
     }
-
-    .detective-box {
-      background: #f0f9ff;
-      border: 2px solid #7dd3fc;
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    /* Grammar Table & Simulator */
-    table.grammar-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 0.95rem;
-    }
-
-    table.grammar-table th, table.grammar-table td {
-      border: 2px solid #cbd5e1;
-      padding: 12px;
-      text-align: left;
-    }
-
-    table.grammar-table th {
-      background: var(--ocean);
-      color: white;
-    }
-
-    .sim-formula-box {
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 18px;
-      padding: 20px;
-      margin-top: 16px;
-    }
-
-    /* Island 3: Treasure Hunt Games */
-    .coins-tray {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 16px 0;
-    }
-
     .gold-coin {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
       color: #78350f;
       border: 3px solid #b45309;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 900;
-      cursor: pointer;
       box-shadow: 0 4px 0 #92400e;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
-
+    .gold-coin:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #92400e;
+    }
     .gold-coin.selected {
-      transform: scale(1.1);
-      outline: 4px solid var(--ocean-light);
+      transform: scale(1.08);
+      outline: 4px solid #0284c7;
     }
-
     .gold-coin.sorted {
       opacity: 0.35;
       pointer-events: none;
+      transform: scale(0.95);
     }
-
-    .chests-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 16px;
+    .btn-push {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
     }
-
-    @media (max-width: 600px) {
-      .chests-row { grid-template-columns: 1fr; }
-    }
-
-    .chest-drop {
-      background: #fffbeb;
-      border: 3px dashed #d97706;
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      min-height: 150px;
-      transition: 0.2s;
-    }
-
-    .chest-drop:hover {
-      background: #fef3c7;
-      border-color: var(--ocean-light);
-    }
-
-    /* Game 2: Sentence Unscrambler */
-    .locks-bar {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .lock-badge {
-      padding: 8px 16px;
-      border-radius: 12px;
-      background: #e2e8f0;
-      font-weight: 800;
-    }
-
-    .lock-badge.unlocked {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .sentence-slot {
-      min-height: 58px;
-      background: #f8fafc;
-      border: 3px dashed #94a3b8;
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: center;
-      margin: 12px 0;
-      font-weight: 700;
-    }
-
-    .word-chip {
-      background: var(--ocean-light);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Island 4: Quiz & Summary */
-    .quiz-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 13px 16px;
-      margin-top: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .quiz-opt:hover:not(:disabled) {
-      border-color: var(--ocean-light);
-      background: #f0f9ff;
-    }
-
-    .quiz-opt.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
-    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-
-    .footer-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 2px dashed #e2e8f0;
-    }
-
-    /* Modals */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: white;
-      border-radius: 20px;
-      max-width: 500px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-
-    footer {
-      text-align: center;
-      padding: 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
+    .btn-push:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
     }
   </style>
 </head>
-<body>
+<body class="text-slate-800 flex flex-col">
 
-  <!-- TOP BAR -->
-  <header>
-    <div class="header-inner">
-      <div class="header-left">
-        <button class="btn btn-light" onclick="openMap()">🏠 Peta Utama</button>
-        <div class="school-tag">
-          <h1>SD Global Mandiri Patrol • Kelas 6</h1>
-          <p>Treasure Map • Super Minds Level 6</p>
+  <!-- TOP BAR NAVIGASI -->
+  <header class="bg-gradient-to-r from-sky-950 via-sky-900 to-sky-800 text-white px-4 py-3 shadow-lg sticky top-0 z-50 border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Kiri: Tombol Peta Utama & Identitas -->
+      <div class="flex items-center gap-3">
+        <button onclick="openMap()" class="btn-push bg-white text-sky-950 hover:bg-sky-50 font-bold px-3.5 py-2 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🏠</span>
+          <span>Peta Utama</span>
+        </button>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-wide text-white leading-tight">
+            SD Global Mandiri Patrol • Kelas 6
+          </h1>
+          <p class="text-xs text-sky-200 font-semibold">
+            Treasure Map • Super Minds Level 6
+          </p>
         </div>
       </div>
-      <div class="header-right">
-        <div class="coin-counter">🪙 <span id="coinDisplay">0</span> / 100</div>
-        <button class="btn btn-gold" id="audioToggleBtn" onclick="toggleAudio()">🔊</button>
-        <button class="btn btn-light" onclick="openModal('helpModal')">❓ Petunjuk</button>
-        <button class="btn btn-danger" onclick="openModal('exitModal')">🚪</button>
+
+      <!-- Kanan: Koin Emas, Dual-Voice Toggle, Petunjuk, Exit -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="bg-amber-500/20 border-2 border-amber-400 text-amber-200 px-3.5 py-1.5 rounded-full font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-inner">
+          <span>🪙</span>
+          <span id="coinDisplay">0</span>
+          <span>/ 100</span>
+        </div>
+
+        <button id="audioToggleBtn" onclick="toggleAudio()" title="Aktifkan/Matikan Suara Dual-Voice TTS" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+          <span id="audioIcon">🔊</span>
+          <span class="hidden sm:inline" id="audioLabel">Suara ON</span>
+        </button>
+
+        <button onclick="openModal('helpModal')" class="btn-push bg-white hover:bg-sky-50 text-sky-950 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+          <span>❓</span>
+          <span>Petunjuk</span>
+        </button>
+
+        <button onclick="openModal('exitModal')" title="Keluar ke Halaman Awal" class="btn-push bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+          <span>🚪</span>
+          <span class="hidden md:inline">Exit</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
     <!-- 0. SPLASH SCREEN -->
-    <section id="splashScreen" class="screen active">
-      <div class="splash">
-        <div class="pill">Media Pembelajaran Interaktif • SD GLOBAL MANDIRI PATROL</div>
-        <div>
-          <span class="cambridge-badge">📘 Cambridge Curriculum • Super Minds • Level 6</span>
+    <section id="splashScreen" class="screen active bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-amber-300">
+      <div class="bg-gradient-to-b from-amber-50 to-white rounded-2xl p-6 sm:p-10 text-center border-2 border-dashed border-amber-400">
+        <div class="inline-flex items-center gap-2 bg-sky-100 text-sky-900 border border-sky-300 px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm mb-4">
+          <span>📘</span>
+          <span>Cambridge Curriculum • Super Minds • Level 6</span>
         </div>
-        <p style="font-weight:800; color:var(--ocean); margin-bottom:6px;">🏴‍☠️ Bahasa Inggris • Kelas 6 Sekolah Dasar</p>
-        <h2>THE TREASURE: Exploring the Past!</h2>
-        <p class="desc">
-          Ayo berpetualang bersama <strong>Ben &amp; Lucy</strong> memecahkan misteri peta harta karun sambil belajar <em>Simple Past Tense</em> dan <em>Reading Comprehension</em>!
+
+        <div class="text-4xl sm:text-5xl mb-3 tracking-widest">🏴‍☠️🗺️💎</div>
+
+        <p class="font-extrabold text-sky-800 text-sm sm:text-base uppercase tracking-wider mb-1">
+          Bahasa Inggris • Kelas 6 Sekolah Dasar
         </p>
-        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <button class="btn btn-gold" style="font-size:1.15rem; padding:14px 30px;" onclick="startAdventure()">START ADVENTURE ▶</button>
-          <button class="btn btn-light" onclick="openModal('helpModal')">🗺️ Petunjuk Penggunaan</button>
+
+        <h2 class="text-3xl sm:text-5xl font-bold text-amber-900 mb-4 leading-tight">
+          THE TREASURE: Exploring the Past!
+        </h2>
+
+        <p class="max-w-2xl mx-auto text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+          Ayo berpetualang bersama <strong class="text-sky-900">Ben &amp; Lucy</strong> memecahkan misteri peta harta karun di pulau tersembunyi sambil menguasai <em class="font-semibold text-amber-800">Simple Past Tense</em> dan <em class="font-semibold text-amber-800">Reading Comprehension</em>!
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="startAdventure()" class="btn-push bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>START ADVENTURE</span>
+            <span>▶</span>
+          </button>
+          <button onclick="openModal('helpModal')" class="btn-push bg-sky-100 hover:bg-sky-200 text-sky-950 font-bold text-base px-6 py-4 rounded-2xl flex items-center gap-2 cursor-pointer border-2 border-sky-300">
+            <span>🗺️</span>
+            <span>Petunjuk Penggunaan</span>
+          </button>
         </div>
-        <p style="margin-top:22px; font-size:0.86rem; color:var(--muted);">
-          Dikembangkan oleh Guru Bahasa Inggris Kelas 6 • SD Global Mandiri Patrol (2026)
-        </p>
+
+        <div class="mt-8 pt-6 border-t border-amber-200/80 text-xs sm:text-sm text-slate-500 font-semibold">
+          🏫 Dikembangkan oleh Guru Bahasa Inggris Kelas 6 • <strong>SD Global Mandiri Patrol</strong> (2026)
+        </div>
       </div>
     </section>
 
     <!-- 1. PETA PETUALANGAN UTAMA -->
-    <section id="mapScreen" class="screen">
-      <span class="pill">Peta Petualangan Utama</span>
-      <h2>Pilih Pulau Tujuanmu! 🗺️</h2>
-      <p style="color:var(--muted); margin-top:4px;">Klik salah satu pulau di bawah ini untuk memulai eksplorasi secara berurutan atau bebas.</p>
+    <section id="mapScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-amber-300 mb-2">
+            🗺️ PETA PETUALANGAN UTAMA
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Pilih Pulau Tujuanmu!</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Jelajahi ke-4 pulau petualangan untuk mengumpulkan <strong>100 Koin Emas</strong> dan meraih gelar <em>Master Explorer</em>.
+          </p>
+        </div>
+      </div>
 
-      <div class="islands-grid">
-        <div class="island-card" onclick="visitIsland(1, 'island1Screen')">
-          <div class="island-icon">🏝️</div>
-          <div class="status-badge" id="badge-1">Pos 1 • Island 1</div>
-          <h3>Learning Goals</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Capaian &amp; Tujuan Pembelajaran materi Simple Past &amp; The Treasure.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Pos 1 -->
+        <div onclick="visitIsland(1, 'island1Screen')" class="group bg-amber-50 hover:bg-sky-50 border-3 border-amber-300 hover:border-sky-500 rounded-2xl p-5 text-center cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-md">
+          <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">🏝️</div>
+          <span id="badge-1" class="inline-block bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+            Pos 1 • Island 1
+          </span>
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Learning Goals</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Capaian Pembelajaran Fase C &amp; tujuan petualangan materi <em>The Treasure</em>.
+          </p>
         </div>
 
-        <div class="island-card" onclick="visitIsland(2, 'island2Screen')">
-          <div class="island-icon">🗺️</div>
-          <div class="status-badge" id="badge-2">Pos 2 • Island 2</div>
-          <h3>Story &amp; Grammar</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Baca cerita interaktif "The Treasure" &amp; pelajari rumus Simple Past Tense.</p>
+        <!-- Pos 2 -->
+        <div onclick="visitIsland(2, 'island2Screen')" class="group bg-amber-50 hover:bg-sky-50 border-3 border-amber-300 hover:border-sky-500 rounded-2xl p-5 text-center cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-md">
+          <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">🗺️</div>
+          <span id="badge-2" class="inline-block bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+            Pos 2 • Island 2
+          </span>
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Story &amp; Grammar</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Baca cerita interaktif <em>Blackbeard's Island</em> &amp; rumus <em>Simple Past Tense</em>.
+          </p>
         </div>
 
-        <div class="island-card" onclick="visitIsland(3, 'island3Screen')">
-          <div class="island-icon">🏴‍☠️</div>
-          <div class="status-badge" id="badge-3">Pos 3 • Island 3</div>
-          <h3>Treasure Hunt Game</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Mini-game pilah koin kata kerja &amp; buka 3 gembok peti harta karun!</p>
+        <!-- Pos 3 -->
+        <div onclick="visitIsland(3, 'island3Screen')" class="group bg-amber-50 hover:bg-sky-50 border-3 border-amber-300 hover:border-sky-500 rounded-2xl p-5 text-center cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-md">
+          <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">🏴‍☠️</div>
+          <span id="badge-3" class="inline-block bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+            Pos 3 • Island 3
+          </span>
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Treasure Hunt Game</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Mini-game pilah koin kata kerja &amp; buka 3 gembok peti harta karun!
+          </p>
         </div>
 
-        <div class="island-card" onclick="visitIsland(4, 'island4Screen')">
-          <div class="island-icon">💎</div>
-          <div class="status-badge" id="badge-4">Pos 4 • Island 4</div>
-          <h3>Final Quiz &amp; Summary</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Rangkuman materi, Kuis Evaluasi 5 soal, &amp; Profil Pengembang.</p>
+        <!-- Pos 4 -->
+        <div onclick="visitIsland(4, 'island4Screen')" class="group bg-amber-50 hover:bg-sky-50 border-3 border-amber-300 hover:border-sky-500 rounded-2xl p-5 text-center cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-md">
+          <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">💎</div>
+          <span id="badge-4" class="inline-block bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+            Pos 4 • Island 4
+          </span>
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Final Quiz &amp; Summary</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Rangkuman Kapten, Kuis Evaluasi 5 soal, serta Referensi &amp; Profil.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- 2. ISLAND 1: LEARNING GOALS -->
-    <section id="island1Screen" class="screen">
-      <span class="pill">🏝️ Island 1 • Kompetensi</span>
-      <h2>Learning Goals (Tujuan Pembelajaran)</h2>
+    <section id="island1Screen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300">
+      <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-sky-300 mb-2">
+        🏝️ Island 1 • Kompetensi Pembelajaran
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Learning Goals (Tujuan Pembelajaran)</h2>
 
-      <div class="goal-card">
-        <h3 style="color:var(--ocean); margin-bottom:6px;">🎯 Capaian Pembelajaran (CP) Fase C</h3>
-        <p style="line-height:1.6;">
+      <div class="bg-sky-50 border-l-4 border-sky-600 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-sky-950 mb-1 flex items-center gap-2">
+          <span>🎯</span>
+          <span>Capaian Pembelajaran (CP) Fase C</span>
+        </h3>
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
           Peserta didik mampu memahami informasi tersurat maupun tersirat dari teks naratif sederhana bertema petualangan serta mengidentifikasi struktur kalimat lampau (<strong>Simple Past Tense</strong>) dalam konteks cerita berdasarkan buku <em>Cambridge Super Minds Level 6</em>.
         </p>
       </div>
 
-      <h3 style="margin-top:18px;">🧭 Setelah berpetualang di media ini, kamu diharapkan dapat:</h3>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h4>Mengidentifikasi Kata Kerja Lampau</h4>
-          <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">Membedakan bentuk <em>Regular Verbs</em> (-ed) dan <em>Irregular Verbs</em> dalam cerita <strong>The Treasure</strong>.</p>
+      <h3 class="text-lg font-bold text-slate-800 mb-3">🧭 Indikator Tujuan Pembelajaran:</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+          <div class="w-8 h-8 bg-amber-500 text-white font-extrabold rounded-full flex items-center justify-center mb-3">1</div>
+          <h4 class="font-bold text-slate-900 mb-1">Mengidentifikasi Kata Kerja Lampau</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Membedakan bentuk <em>Regular Verbs</em> (berakhiran <strong>-ed</strong>) dan <em>Irregular Verbs</em> dalam cerita <strong>The Treasure</strong>.
+          </p>
         </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h4>Menjelaskan Pola Simple Past Tense</h4>
-          <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">Memahami struktur kalimat <strong>(+) Positif</strong>, <strong>(-) Negatif</strong>, dan <strong>(?) Tanya</strong> dengan tepat.</p>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+          <div class="w-8 h-8 bg-amber-500 text-white font-extrabold rounded-full flex items-center justify-center mb-3">2</div>
+          <h4 class="font-bold text-slate-900 mb-1">Menjelaskan Pola Simple Past Tense</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Menyusun struktur kalimat lampau bentuk <strong>(+) Positif</strong>, <strong>(-) Negatif</strong>, dan <strong>(?) Tanya</strong> dengan tepat.
+          </p>
         </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h4>Memahami Isi Bacaan (Reading)</h4>
-          <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">Menjawab pertanyaan pemahaman teks naratif <em>The Mystery of Blackbeard's Island</em>.</p>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+          <div class="w-8 h-8 bg-amber-500 text-white font-extrabold rounded-full flex items-center justify-center mb-3">3</div>
+          <h4 class="font-bold text-slate-900 mb-1">Memahami Isi Bacaan (Reading)</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Menjawab pertanyaan pemahaman teks naratif petualangan <em>The Mystery of Blackbeard's Island</em>.
+          </p>
         </div>
       </div>
 
-      <div class="footer-nav">
-        <button class="btn btn-light" onclick="openMap()">◀ Kembali ke Peta</button>
-        <button class="btn btn-ocean" onclick="visitIsland(2, 'island2Screen')">Lanjut ke Island 2: Story &amp; Grammar ▶</button>
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="openMap()" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Kembali ke Peta
+        </button>
+        <button onclick="visitIsland(2, 'island2Screen')" class="btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lanjut ke Island 2: Story &amp; Grammar ▶
+        </button>
       </div>
     </section>
 
     <!-- 3. ISLAND 2: STORY & GRAMMAR -->
-    <section id="island2Screen" class="screen">
-      <span class="pill">🗺️ Island 2 • Inti Materi</span>
-      <h2>Story &amp; Grammar</h2>
+    <section id="island2Screen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300">
+      <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-amber-300 mb-2">
+        🗺️ Island 2 • Inti Materi
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Story &amp; Grammar</h2>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="i2Tab1" onclick="switchIsland2Tab(1)">📖 1. Reading Text</button>
-        <button class="tab-btn" id="i2Tab2" onclick="switchIsland2Tab(2)">⚙️ 2. Simple Past Grammar</button>
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap gap-2 my-5">
+        <button id="i2Tab1" onclick="switchIsland2Tab(1)" class="btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          📖 1. Reading Text
+        </button>
+        <button id="i2Tab2" onclick="switchIsland2Tab(2)" class="btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ⚙️ 2. Simple Past Grammar
+        </button>
       </div>
 
       <!-- TAB 1: READING TEXT -->
       <div id="i2Panel1" class="tab-panel active">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div>
-            <small style="font-weight:700; color:var(--gold-dark);">Chapter: The Treasure</small>
-            <h3>The Mystery of Blackbeard's Island</h3>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Chapter: The Treasure</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">The Mystery of Blackbeard's Island</h3>
           </div>
-          <button class="btn btn-gold" onclick="readEnglishStory()">🔊 Dengarkan Cerita (EN)</button>
+          <button onclick="readEnglishStory()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+            <span>🔊</span>
+            <span>Dengarkan Cerita (EN)</span>
+          </button>
         </div>
 
-        <div class="story-layout">
-          <div>
-            <div class="parchment">
-              <p style="margin-bottom:12px;">
-                Yesterday, Ben and Lucy <span class="verb-highlight" onclick="inspectVerb('found')">found</span> an old map inside a dusty bottle on the beach. They <span class="verb-highlight" onclick="inspectVerb('looked')">looked</span> at the map carefully. A red cross <span class="verb-highlight" onclick="inspectVerb('marked')">marked</span> a cave near the big waterfall.
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Naskah Cerita -->
+          <div class="lg:col-span-7">
+            <div class="bg-amber-50/90 border-2 border-amber-400 rounded-2xl p-5 sm:p-6 text-slate-800 leading-loose text-base sm:text-lg shadow-inner">
+              <p class="mb-4">
+                Yesterday, Ben and Lucy <span class="verb-highlight" onclick="inspectVerb('found', this)">found</span> an old map inside a dusty bottle on the beach. They <span class="verb-highlight" onclick="inspectVerb('looked', this)">looked</span> at the map carefully. A red cross <span class="verb-highlight" onclick="inspectVerb('marked', this)">marked</span> a cave near the big waterfall.
               </p>
               <p>
-                They <span class="verb-highlight" onclick="inspectVerb('walked')">walked</span> through the dark jungle for two hours. Suddenly, Buster the dog <span class="verb-highlight" onclick="inspectVerb('barked')">barked</span> loudly! Behind a giant rock, they <span class="verb-highlight" onclick="inspectVerb('saw')">saw</span> a wooden chest. Ben <span class="verb-highlight" onclick="inspectVerb('opened')">opened</span> the heavy lid, and they <span class="verb-highlight" onclick="inspectVerb('discovered')">discovered</span> golden coins and a silver compass inside. They <span class="verb-highlight" onclick="inspectVerb('were')">were</span> very happy!
+                They <span class="verb-highlight" onclick="inspectVerb('walked', this)">walked</span> through the dark jungle for two hours. Suddenly, Buster the dog <span class="verb-highlight" onclick="inspectVerb('barked', this)">barked</span> loudly! Behind a giant rock, they <span class="verb-highlight" onclick="inspectVerb('saw', this)">saw</span> a wooden chest. Ben <span class="verb-highlight" onclick="inspectVerb('opened', this)">opened</span> the heavy lid, and they <span class="verb-highlight" onclick="inspectVerb('discovered', this)">discovered</span> golden coins and a silver compass inside. They <span class="verb-highlight" onclick="inspectVerb('were', this)">were</span> very happy!
               </p>
             </div>
-            <p style="font-size:0.88rem; color:var(--muted); margin-top:8px;">
-              💡 <strong>Tips:</strong> Klik kata kerja yang berwarna kuning di dalam cerita untuk melihat artinya dan bentuk dasarnya (Verb 1)!
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 flex items-center gap-1.5">
+              <span>💡</span>
+              <span><strong>Tips:</strong> Klik kata kerja ber-highlight kuning di atas untuk membedah bentuk <em>Verb 1</em>, <em>Verb 2</em>, dan pelafalannya!</span>
             </p>
           </div>
 
-          <div>
-            <div class="detective-box" id="detectivePanel">
-              <h4>🔍 Detektif Kata Kerja</h4>
-              <p style="font-size:0.92rem; color:var(--muted); margin-top:6px;">
-                🕵️‍♂️ Klik salah satu kata kerja ber-highlight kuning pada teks cerita di samping untuk membedah bentuk <strong>Verb 1</strong>, <strong>Verb 2</strong>, dan artinya!
+          <!-- Panel Detektif Kata Kerja & Ringkasan -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="detectivePanel" class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5">
+              <h4 class="font-bold text-sky-950 text-base flex items-center gap-2">
+                <span>🔍</span>
+                <span>Detektif Kata Kerja</span>
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                🕵️‍♂️ Klik salah satu kata kerja berwarna kuning pada naskah cerita di samping untuk melihat bentuk dasar (<strong>Verb 1</strong>), bentuk lampau (<strong>Verb 2</strong>), jenis kata kerja, dan artinya!
               </p>
             </div>
 
-            <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:16px; margin-top:14px;">
-              <h4>🇮🇩 Ringkasan Cerita:</h4>
-              <p style="font-size:0.9rem; color:var(--muted); margin-top:6px; line-height:1.5;">
-                Kemarin, Ben dan Lucy menemukan peta tua di dalam botol berdebu di pantai. Mereka berjalan melewati hutan gelap selama 2 jam hingga Buster menyalak. Di balik batu besar, mereka menemukan peti kayu berisi koin emas dan kompas perak!
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+              <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <span>🇮🇩</span>
+                <span>Ringkasan Cerita</span>
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Kemarin, Ben dan Lucy menemukan peta tua di dalam botol berdebu di pantai. Mereka berjalan menyusuri hutan gelap selama 2 jam hingga Buster menyalak. Di balik batu raksasa, mereka menemukan peti kayu berisi koin emas dan kompas perak!
               </p>
             </div>
           </div>
         </div>
 
-        <div class="footer-nav">
-          <button class="btn btn-light" onclick="visitIsland(1, 'island1Screen')">◀ Island 1</button>
-          <button class="btn btn-ocean" onclick="switchIsland2Tab(2)">Lanjut Pelajari Rumus Simple Past Tense ▶</button>
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+          <button onclick="visitIsland(1, 'island1Screen')" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            ◀ Island 1
+          </button>
+          <button onclick="switchIsland2Tab(2)" class="btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Lanjut Pelajari Rumus Simple Past Tense ▶
+          </button>
         </div>
       </div>
 
       <!-- TAB 2: SIMPLE PAST GRAMMAR -->
       <div id="i2Panel2" class="tab-panel">
-        <div class="goal-card">
-          <h3>⏳ Kapan Menggunakan Simple Past Tense?</h3>
-          <p style="margin-top:4px;">Digunakan untuk menceritakan kejadian atau aktivitas yang <strong>sudah terjadi dan selesai di masa lampau</strong> (seperti petualangan Ben dan Lucy kemarin).</p>
-          <p style="margin-top:8px; font-size:0.92rem;"><strong>📅 Time Signals:</strong> Yesterday (Kemarin) • Last week (Minggu lalu) • Two hours ago (2 jam lalu) • In 2020 (Pada tahun 2020)</p>
+        <div class="bg-sky-50 border-l-4 border-sky-600 rounded-2xl p-5 mb-5">
+          <h3 class="text-lg font-bold text-sky-950 mb-1">⏳ Kapan Menggunakan Simple Past Tense?</h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Digunakan untuk menceritakan aktivitas atau peristiwa yang <strong>sudah terjadi dan selesai di masa lampau</strong>.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs font-bold">
+            <span class="bg-white border border-sky-300 text-sky-900 px-3 py-1 rounded-full">📅 yesterday (kemarin)</span>
+            <span class="bg-white border border-sky-300 text-sky-900 px-3 py-1 rounded-full">📅 last week (minggu lalu)</span>
+            <span class="bg-white border border-sky-300 text-sky-900 px-3 py-1 rounded-full">📅 two hours ago (2 jam lalu)</span>
+            <span class="bg-white border border-sky-300 text-sky-900 px-3 py-1 rounded-full">📅 in 2020 (pada tahun 2020)</span>
+          </div>
         </div>
 
-        <h3 style="margin-top:16px;">📊 Perubahan Kata Kerja (Verb 1 ➔ Verb 2)</h3>
-        <table class="grammar-table">
-          <thead>
-            <tr>
-              <th>Jenis Kata Kerja</th>
-              <th>Aturan Perubahan</th>
-              <th>Contoh dari Cerita (V1 ➔ V2)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Regular Verbs</strong><br><small>(Kata Kerja Beraturan)</small></td>
-              <td>Tambahkan akhiran <strong>-ed</strong> atau <strong>-d</strong> di belakang Verb 1.</td>
-              <td>Look ➔ <strong>Looked</strong><br>Walk ➔ <strong>Walked</strong><br>Open ➔ <strong>Opened</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Irregular Verbs</strong><br><small>(Tidak Beraturan)</small></td>
-              <td>Bentuk kata berubah khusus (tidak ditambah -ed).</td>
-              <td>Find ➔ <strong>Found</strong><br>See ➔ <strong>Saw</strong><br>Be (am/is/are) ➔ <strong>Was / Were</strong></td>
-            </tr>
-          </tbody>
-        </table>
+        <h3 class="text-lg font-bold text-slate-900 mb-3">📊 Perbandingan Regular vs. Irregular Verbs</h3>
+        <div class="overflow-x-auto rounded-2xl border-2 border-slate-300 mb-6">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-sky-900 text-white">
+                <th class="p-3.5 border-b border-slate-300">Jenis Kata Kerja</th>
+                <th class="p-3.5 border-b border-slate-300">Aturan Perubahan</th>
+                <th class="p-3.5 border-b border-slate-300">Contoh dari Cerita (Verb 1 ➔ Verb 2)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="p-3.5 font-bold text-emerald-800 bg-emerald-50/50">
+                  Regular Verbs<br><span class="text-xs font-normal text-slate-500">(Kata Kerja Beraturan)</span>
+                </td>
+                <td class="p-3.5 text-slate-700">
+                  Tambahkan akhiran <strong>-ed</strong> atau <strong>-d</strong> di belakang Verb 1.
+                </td>
+                <td class="p-3.5 font-semibold text-slate-800">
+                  Look ➔ <span class="text-emerald-700 font-bold">Looked</span> • Walk ➔ <span class="text-emerald-700 font-bold">Walked</span> • Open ➔ <span class="text-emerald-700 font-bold">Opened</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold text-sky-800 bg-sky-50/50">
+                  Irregular Verbs<br><span class="text-xs font-normal text-slate-500">(Tidak Beraturan)</span>
+                </td>
+                <td class="p-3.5 text-slate-700">
+                  Bentuk kata berubah khusus (tidak ditambah akhiran -ed).
+                </td>
+                <td class="p-3.5 font-semibold text-slate-800">
+                  Find ➔ <span class="text-sky-700 font-bold">Found</span> • See ➔ <span class="text-sky-700 font-bold">Saw</span> • Are ➔ <span class="text-sky-700 font-bold">Were</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <div class="sim-formula-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <!-- Simulator Rumus Kalimat -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border-2 border-sky-500">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <div>
-              <small style="color:#fbbf24; font-weight:700;">⚡ Simulator Rumus Kalimat</small>
-              <h3>Klik Jenis Kalimat di Bawah Ini!</h3>
+              <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">⚡ Simulator Rumus Kalimat</span>
+              <h3 class="text-lg sm:text-xl font-bold">Klik Jenis Kalimat untuk Mendengar &amp; Melihat Polanya:</h3>
             </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-success" onclick="showFormula('pos')">(+) Positif</button>
-              <button class="btn btn-danger" onclick="showFormula('neg')">(-) Negatif</button>
-              <button class="btn btn-gold" onclick="showFormula('int')">(?) Tanya</button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="showFormula('pos')" class="btn-push bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">
+                (+) Positif
+              </button>
+              <button onclick="showFormula('neg')" class="btn-push bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">
+                (-) Negatif
+              </button>
+              <button onclick="showFormula('int')" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">
+                (?) Tanya
+              </button>
             </div>
           </div>
-          <div id="formulaOutput" style="background:#1e293b; padding:16px; border-radius:12px; margin-top:14px; border:1px solid #334155;">
-            <p style="color:#38bdf8; font-weight:800;">Pola (+) Positif: Subject + Verb 2 + Object</p>
-            <p style="font-size:1.15rem; margin:6px 0;">"Ben <strong>opened</strong> the wooden chest."</p>
-            <p style="font-size:0.88rem; color:#94a3b8;">Artinya: Ben membuka peti kayu itu.</p>
+
+          <div id="formulaOutput" class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5">
+            <p class="text-emerald-400 font-extrabold text-sm sm:text-base">
+              Pola (+) Positif: Subject + Verb 2 + Object
+            </p>
+            <p class="text-lg sm:text-xl font-bold text-white my-1.5">
+              "Ben <span class="text-amber-300 underline">opened</span> the wooden chest."
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Artinya: Ben membuka peti kayu itu. (Menggunakan Verb 2: <em>opened</em>)
+            </p>
           </div>
         </div>
 
-        <div class="footer-nav">
-          <button class="btn btn-light" onclick="switchIsland2Tab(1)">◀ Kembali ke Reading Text</button>
-          <button class="btn btn-gold" onclick="visitIsland(3, 'island3Screen')">Lanjut ke Island 3: Treasure Hunt Game! 🏴‍☠️</button>
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+          <button onclick="switchIsland2Tab(1)" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            ◀ Kembali ke Reading Text
+          </button>
+          <button onclick="visitIsland(3, 'island3Screen')" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Lanjut ke Island 3: Treasure Hunt Game! 🏴‍☠️
+          </button>
         </div>
       </div>
     </section>
 
     <!-- 4. ISLAND 3: TREASURE HUNT CHALLENGE -->
-    <section id="island3Screen" class="screen">
-      <span class="pill">🏴‍☠️ Island 3 • Aktivitas Interaktif</span>
-      <h2>Treasure Hunt Challenge!</h2>
+    <section id="island3Screen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300">
+      <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-amber-300 mb-2">
+        🏴‍☠️ Island 3 • Aktivitas Interaktif
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Treasure Hunt Challenge!</h2>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="gTab1" onclick="switchGameTab(1)">🪙 Game 1: Sort the Verbs</button>
-        <button class="tab-btn" id="gTab2" onclick="switchGameTab(2)">🔐 Game 2: Unlock Chest</button>
+      <div class="flex flex-wrap gap-2 my-5">
+        <button id="gTab1" onclick="switchGameTab(1)" class="btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          🪙 Game 1: Sort the Verbs
+        </button>
+        <button id="gTab2" onclick="switchGameTab(2)" class="btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          🔐 Game 2: Unlock Chest
+        </button>
       </div>
 
       <!-- GAME 1: SORT THE VERBS -->
       <div id="gPanel1" class="tab-panel active">
-        <p>🎯 <strong>Misi 1:</strong> Klik <strong>koin emas kata kerja</strong> di bawah, lalu klik peti yang tepat: <strong>Regular Verbs (-ed)</strong> atau <strong>Irregular Verbs</strong>!</p>
+        <p class="text-slate-700 text-sm sm:text-base mb-4">
+          🎯 <strong>Misi 1:</strong> Klik <strong>koin emas kata kerja</strong> di bawah untuk mendengar pelafalannya, lalu klik peti yang sesuai: <strong>Regular Verbs (-ed)</strong> atau <strong>Irregular Verbs</strong>!
+        </p>
 
-        <div class="coins-tray" id="coinsTray"></div>
+        <div id="coinsTray" class="flex flex-wrap justify-center gap-3 my-5"></div>
 
-        <div class="chests-row">
-          <div class="chest-drop" onclick="dropCoinToChest('regular')">
-            <div style="font-size:2.4rem;">📦</div>
-            <h3>Regular Verbs (-ed)</h3>
-            <p style="font-size:0.85rem; color:var(--muted);">Kata kerja beraturan berakhiran -ed</p>
-            <div id="regularSortedList" style="margin-top:10px; font-weight:800; color:#166534;"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
+          <div onclick="dropCoinToChest('regular')" class="bg-emerald-50 hover:bg-emerald-100/80 border-3 border-dashed border-emerald-500 rounded-2xl p-6 text-center cursor-pointer transition-colors min-h-[170px] flex flex-col justify-between">
+            <div>
+              <div class="text-4xl mb-2">📦</div>
+              <h3 class="text-lg font-bold text-emerald-950">Regular Verbs (-ed)</h3>
+              <p class="text-xs text-emerald-800 mt-1">Kata kerja beraturan berakhiran -ed</p>
+            </div>
+            <div id="regularSortedList" class="mt-3 text-sm font-extrabold text-emerald-700 bg-white/80 rounded-xl py-2 px-3 min-h-[36px]"></div>
           </div>
 
-          <div class="chest-drop" onclick="dropCoinToChest('irregular')">
-            <div style="font-size:2.4rem;">🧰</div>
-            <h3>Irregular Verbs</h3>
-            <p style="font-size:0.85rem; color:var(--muted);">Kata kerja tidak beraturan (berubah bentuk)</p>
-            <div id="irregularSortedList" style="margin-top:10px; font-weight:800; color:#0369a1;"></div>
+          <div onclick="dropCoinToChest('irregular')" class="bg-sky-50 hover:bg-sky-100/80 border-3 border-dashed border-sky-500 rounded-2xl p-6 text-center cursor-pointer transition-colors min-h-[170px] flex flex-col justify-between">
+            <div>
+              <div class="text-4xl mb-2">🧰</div>
+              <h3 class="text-lg font-bold text-sky-950">Irregular Verbs</h3>
+              <p class="text-xs text-sky-800 mt-1">Kata kerja tidak beraturan (berubah bentuk)</p>
+            </div>
+            <div id="irregularSortedList" class="mt-3 text-sm font-extrabold text-sky-700 bg-white/80 rounded-xl py-2 px-3 min-h-[36px]"></div>
           </div>
         </div>
 
-        <p id="sortFeedback" style="text-align:center; font-weight:800; margin-top:14px; color:var(--ocean);"></p>
+        <p id="sortFeedback" class="text-center font-extrabold text-sm sm:text-base mt-4 text-sky-900"></p>
 
-        <div class="footer-nav">
-          <button class="btn btn-light" onclick="initSortGame()">🔄 Ulangi Game 1</button>
-          <button class="btn btn-ocean" onclick="switchGameTab(2)">Lanjut ke Game 2: Unlock Chest ▶</button>
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+          <button onclick="initSortGame()" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🔄 Ulangi Game 1
+          </button>
+          <button onclick="switchGameTab(2)" class="btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Lanjut ke Game 2: Unlock Chest ▶
+          </button>
         </div>
       </div>
 
       <!-- GAME 2: UNLOCK CHEST -->
       <div id="gPanel2" class="tab-panel">
-        <p>🔐 <strong>Misi 2:</strong> Susun potongan kata acak menjadi kalimat <strong>Simple Past Tense</strong> yang benar untuk membuka ke-3 gembok peti harta karun!</p>
+        <p class="text-slate-700 text-sm sm:text-base mb-4">
+          🔐 <strong>Misi 2:</strong> Susun potongan kata acak menjadi kalimat <strong>Simple Past Tense</strong> yang benar untuk membuka ke-3 gembok peti harta karun dan raih bonus <strong>+30 Koin Emas</strong>!
+        </p>
 
-        <div class="locks-bar">
-          <div class="lock-badge" id="lock1">🔒 Gembok 1</div>
-          <div class="lock-badge" id="lock2">🔒 Gembok 2</div>
-          <div class="lock-badge" id="lock3">🔒 Gembok 3</div>
+        <div class="flex flex-wrap justify-center gap-3 my-4">
+          <div id="lock1" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-sm">🔒 Gembok 1</div>
+          <div id="lock2" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-sm">🔒 Gembok 2</div>
+          <div id="lock3" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-sm">🔒 Gembok 3</div>
         </div>
 
-        <div id="lockActiveArea" style="background:#fffbeb; border:2px solid #fcd34d; border-radius:18px; padding:20px; text-align:center;">
-          <p id="lockChallengeTitle" style="font-weight:800; color:var(--wood);">Tantangan Gembok 1 dari 3 (Kalimat Positif)</p>
-          <div class="sentence-slot" id="sentenceSlot">Klik kata-kata di bawah untuk menyusun kalimat di sini...</div>
-          <div id="wordBank" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0;"></div>
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-light" onclick="clearSentenceSlot()">Hapus Susunan ↺</button>
-            <button class="btn btn-gold" onclick="checkLockSentence()">🔑 Periksa &amp; Buka Gembok!</button>
+        <div id="lockActiveArea" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 sm:p-6 text-center">
+          <p id="lockChallengeTitle" class="font-extrabold text-amber-950 text-base sm:text-lg mb-3">
+            Tantangan Gembok 1 dari 3 (Kalimat Positif)
+          </p>
+          <div id="sentenceSlot" class="min-h-[64px] bg-white border-3 border-dashed border-slate-400 rounded-2xl p-3 flex flex-wrap gap-2 items-center justify-center font-bold text-base sm:text-lg text-sky-950 mb-4">
+            Klik potongan kata di bawah untuk menyusun kalimat...
           </div>
-          <p id="lockFeedback" style="font-weight:800; margin-top:12px;"></p>
+          <div id="wordBank" class="flex flex-wrap justify-center gap-2.5 my-4"></div>
+
+          <div class="flex flex-wrap justify-center gap-3 mt-4">
+            <button onclick="clearSentenceSlot()" class="btn-push bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+              Hapus Susunan ↺
+            </button>
+            <button onclick="checkLockSentence()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              🔑 Periksa &amp; Buka Gembok!
+            </button>
+          </div>
+          <p id="lockFeedback" class="font-extrabold text-sm sm:text-base mt-3"></p>
         </div>
 
-        <div id="chestVictoryBox" style="display:none; background:#dcfce7; border:3px solid #10b981; border-radius:18px; padding:24px; text-align:center;">
-          <div style="font-size:3rem;">👑✨💰</div>
-          <h3 style="color:#166534; margin:8px 0;">SELAMAT! PETI HARTA KARUN TERBUKA!</h3>
-          <p style="margin-bottom:14px;">Kamu berhasil menyusun kalimat positif, negatif, dan tanya Simple Past Tense dengan sempurna! Kamu mendapatkan bonus <strong>+30 Koin Emas</strong>!</p>
-          <button class="btn btn-ocean" onclick="initUnlockGame()">Mainkan Lagi</button>
+        <div id="chestVictoryBox" class="hidden bg-emerald-50 border-3 border-emerald-500 rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-2">👑✨💰</div>
+          <h3 class="text-xl sm:text-2xl font-bold text-emerald-900 mb-2">SELAMAT! PETI HARTA KARUN TERBUKA!</h3>
+          <p class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto mb-5">
+            Kamu berhasil menyusun kalimat positif, negatif, dan tanya <em>Simple Past Tense</em> dengan sempurna! Kamu mendapatkan bonus <strong>+30 Koin Emas</strong>!
+          </p>
+          <button onclick="initUnlockGame()" class="btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            Mainkan Lagi
+          </button>
         </div>
 
-        <div class="footer-nav">
-          <button class="btn btn-light" onclick="switchGameTab(1)">◀ Kembali ke Game 1</button>
-          <button class="btn btn-success" onclick="visitIsland(4, 'island4Screen')">Lanjut ke Island 4: Rangkuman &amp; Kuis Akhir 💎</button>
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+          <button onclick="switchGameTab(1)" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            ◀ Kembali ke Game 1
+          </button>
+          <button onclick="visitIsland(4, 'island4Screen')" class="btn-push bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Lanjut ke Island 4: Rangkuman &amp; Kuis Akhir 💎
+          </button>
         </div>
       </div>
     </section>
 
     <!-- 5. ISLAND 4: SUMMARY, QUIZ & CREDITS -->
-    <section id="island4Screen" class="screen">
-      <span class="pill">💎 Island 4 • Penutup &amp; Evaluasi</span>
-      <h2>Summary, Quiz &amp; Credits</h2>
+    <section id="island4Screen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300">
+      <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-sky-300 mb-2">
+        💎 Island 4 • Penutup &amp; Evaluasi
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Summary, Quiz &amp; Credits</h2>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="i4Tab1" onclick="switchIsland4Tab(1)">📜 1. Rangkuman</button>
-        <button class="tab-btn" id="i4Tab2" onclick="switchIsland4Tab(2)">📝 2. Kuis Evaluasi (5 Soal)</button>
-        <button class="tab-btn" id="i4Tab3" onclick="switchIsland4Tab(3)">🏫 3. Referensi &amp; Profil</button>
+      <div class="flex flex-wrap gap-2 my-5">
+        <button id="i4Tab1" onclick="switchIsland4Tab(1)" class="btn-push bg-sky-900 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+          📜 1. Rangkuman
+        </button>
+        <button id="i4Tab2" onclick="switchIsland4Tab(2)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+          📝 2. Kuis Evaluasi (5 Soal)
+        </button>
+        <button id="i4Tab3" onclick="switchIsland4Tab(3)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+          🏫 3. Referensi &amp; Profil
+        </button>
       </div>
 
       <!-- TAB 1: RANGKUMAN -->
       <div id="i4Panel1" class="tab-panel active">
-        <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:18px; padding:22px;">
-          <h3 style="color:var(--wood); margin-bottom:14px;">🪵 Papan Kesimpulan Kapten</h3>
-          <div style="display:grid; gap:12px;">
-            <p><strong>1. Fungsi Simple Past Tense:</strong> Digunakan untuk menceritakan kejadian atau peristiwa yang sudah terjadi dan selesai di masa lampau (<em>yesterday, last week, two hours ago</em>).</p>
-            <p><strong>2. Kalimat Positif (+):</strong> Menggunakan kata kerja bentuk kedua (<strong>Verb 2</strong>). <em>Regular Verbs</em> berakhiran <strong>-ed</strong> (<em>walked, opened</em>), sedangkan <em>Irregular Verbs</em> berubah bentuk (<em>found, saw, were</em>).</p>
-            <p><strong>3. Kalimat Negatif (-) &amp; Tanya (?):</strong> Menggunakan kata bantu <strong>didn't</strong> atau <strong>Did</strong>, dan kata kerjanya <strong>kembali ke bentuk dasar (Verb 1)</strong>. Contoh: <em>Ben didn't open the chest. / Did Ben open the chest?</em></p>
+        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-amber-950 mb-4 flex items-center gap-2">
+            <span>🪵</span>
+            <span>Papan Kesimpulan Kapten</span>
+          </h3>
+          <div class="space-y-3 text-slate-800 text-sm sm:text-base leading-relaxed">
+            <p class="bg-white/80 p-3.5 rounded-xl border border-amber-200">
+              <strong>1. Fungsi Simple Past Tense:</strong> Digunakan untuk menceritakan kejadian atau aktivitas yang sudah terjadi dan selesai di masa lampau (<em>yesterday, last week, two hours ago</em>).
+            </p>
+            <p class="bg-white/80 p-3.5 rounded-xl border border-amber-200">
+              <strong>2. Kalimat Positif (+):</strong> Menggunakan kata kerja bentuk kedua (<strong>Verb 2</strong>). <em>Regular Verbs</em> berakhiran <strong>-ed</strong> (<em>walked, opened</em>), sedangkan <em>Irregular Verbs</em> berubah bentuk (<em>found, saw, were</em>).
+            </p>
+            <p class="bg-white/80 p-3.5 rounded-xl border border-amber-200">
+              <strong>3. Kalimat Negatif (-) &amp; Tanya (?):</strong> Menggunakan kata bantu <strong>didn't</strong> atau <strong>Did</strong>, dan kata kerjanya <strong>kembali ke bentuk dasar (Verb 1)</strong>. Contoh: <em>Ben didn't open the chest. / Did Ben open the chest?</em>
+            </p>
           </div>
-          <div style="margin-top:18px; text-align:right;">
-            <button class="btn btn-gold" onclick="switchIsland4Tab(2)">Siap! Mulai Kuis Evaluasi ▶</button>
+          <div class="mt-6 text-right">
+            <button onclick="switchIsland4Tab(2)" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-sm cursor-pointer">
+              Siap! Mulai Kuis Evaluasi ▶
+            </button>
           </div>
         </div>
       </div>
 
       <!-- TAB 2: KUIS EVALUASI (5 SOAL) -->
       <div id="i4Panel2" class="tab-panel">
-        <div id="quizPlayBox" style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:18px; padding:22px;">
-          <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--ocean); margin-bottom:10px;">
+        <div id="quizPlayBox" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6">
+          <div class="flex justify-between items-center font-extrabold text-sky-900 text-sm sm:text-base mb-3">
             <span id="qCounter">Soal 1 dari 5</span>
-            <span>Skor: <span id="qScore">0</span></span>
+            <span class="bg-sky-100 px-3 py-1 rounded-full">Skor: <span id="qScore">0</span></span>
           </div>
-          <h3 id="qPrompt" style="font-size:1.18rem; margin-bottom:12px;">Memuat pertanyaan...</h3>
-          <div id="qOptions"></div>
-          <p id="qFeedback" style="font-weight:700; margin-top:14px;"></p>
-          <div style="text-align:right; margin-top:14px;">
-            <button class="btn btn-ocean" id="qNextBtn" style="display:none;" onclick="nextQuizItem()">Soal Berikutnya ▶</button>
+          <h3 id="qPrompt" class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Memuat pertanyaan...</h3>
+          <div id="qOptions" class="space-y-2.5"></div>
+          <p id="qFeedback" class="font-bold text-sm sm:text-base mt-4"></p>
+          <div class="text-right mt-5">
+            <button id="qNextBtn" onclick="nextQuizItem()" class="hidden btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+              Soal Berikutnya ▶
+            </button>
           </div>
         </div>
 
-        <div id="quizFinishBox" style="display:none; text-align:center; padding:24px; background:#fffbeb; border:3px solid #f59e0b; border-radius:20px;">
-          <div style="font-size:3rem;">🏆</div>
-          <span class="pill">Master Explorer</span>
-          <h3>Skor Akhir Kamu: <span id="finalScoreVal">100</span> / 100</h3>
-          <p style="margin:10px 0 20px; color:var(--muted);">Luar biasa! Kamu telah menguasai materi Simple Past Tense dan cerita The Treasure dengan sangat baik!</p>
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="startQuiz
+        <div id="quizFinishBox" class="hidden text-center p-6 sm:p-8 bg-amber-50 border-3 border-amber-400 rounded-2xl">
+          <div class="text-5xl mb-2">🏆</div>
+          <span class="inline-block bg-amber-200 text-amber-950 font-extrabold text-xs px-4 py-1 rounded-full mb-2">
+            Master Explorer • +30 Koin Emas
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">Skor Akhir Kamu: <span id="finalScoreVal" class="text-sky-800">100</span> / 100</h3>
+          <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mt-2 mb-6">
+            Luar biasa! Kamu telah menyelesaikan petualangan <em>The Treasure</em> dan menguasai pola kalimat <em>Simple Past Tense</em>!
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="startQuiz()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              🔄 Ulangi Kuis
+            </button>
+            <button onclick="switchIsland4Tab(3)" class="btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              Lihat Referensi &amp; Profil ▶
+            </button>
+            <button onclick="openMap()" class="btn-push bg-white border border-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              🏠 Menu Utama
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: REFERENSI & PROFIL -->
+      <div id="i4Panel3" class="tab-panel">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 sm:p-6 mb-5">
+          <h3 class="text-lg font-bold text-sky-950 mb-2">📚 Referensi &amp; Sumber Materi</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-700">
+            <li>Puchta, H., Gerngross, G., &amp; Lewis-Jones, P. <strong><em>Super Minds Level 6 Student's Book</em></strong> (Chapter: The Treasure). Cambridge University Press.</li>
+            <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. <strong><em>Kurikulum Merdeka – Capaian Pembelajaran Bahasa Inggris Fase C (Kelas 6 SD)</em></strong>.</li>
+            <li>Aset Visual &amp; Audio: Antarmuka Interaktif Kustom &amp; Web Speech Synthesis API (Dual-Voice <code>en-US</code> &amp; <code>id-ID</code>).</li>
+          </ul>
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-amber-950 mb-2">👩‍🏫 Profil Pengembang Media</h3>
+          <div class="space-y-1 text-sm sm:text-base text-slate-800">
+            <p><strong>🎓 Pengembang MPI:</strong> Guru Bahasa Inggris Kelas 6</p>
+            <p><strong>🏫 Satuan Pendidikan:</strong> SD GLOBAL MANDIRI PATROL</p>
+            <p><strong>📅 Tahun Pembuatan:</strong> 2026</p>
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Media Pembelajaran Interaktif ini dirancang untuk menghadirkan pengalaman belajar Bahasa Inggris yang aktif, menyenangkan, dan bermakna bagi peserta didik kelas 6 SD.
+          </p>
+        </div>
+
+        <div class="flex justify-start mt-6 pt-4 border-t-2 border-dashed border-slate-200">
+          <button onclick="openMap()" class="btn-push bg-sky-800 hover:bg-sky-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            🏠 Kembali ke Peta Utama
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 px-4 text-xs sm:text-sm text-slate-600 font-semibold">
+    © 2026 Media Pembelajaran Interaktif Bahasa Inggris Kelas 6 • SD GLOBAL MANDIRI PATROL
+  </footer>
+
+  <!-- MODAL PETUNJUK PENGGUNAAN -->
+  <div id="helpModal" onclick="if(event.target===this) closeModal('helpModal')" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-sky-300">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-xl font-bold text-sky-950">🗺️ Petunjuk Penggunaan</h3>
+        <button onclick="closeModal('helpModal')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold w-8 h-8 rounded-full cursor-pointer">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 mb-3">
+        Gunakan tombol-tombol navigasi berikut untuk menjelajahi petualangan <strong>The Treasure</strong>:
+      </p>
+      <ul class="space-y-2 text-sm text-slate-700 bg-sky-50 p-4 rounded-2xl border border-sky-200">
+        <li>🏠 <strong>Peta Utama:</strong> Kembali ke peta pilihan 4 pulau kapan saja.</li>
+        <li>🪙 <strong>Koin Emas:</strong> Kumpulkan hingga 100 koin dari kunjungan pulau, membuka peti harta karun, dan kuis akhir.</li>
+        <li>🔊 <strong>Dual-Voice Audio:</strong> Membacakan cerita &amp; kosakata dalam <strong>Bahasa Inggris (EN)</strong> serta panduan &amp; umpan balik dalam <strong>Bahasa Indonesia (ID)</strong>.</li>
+        <li>🚪 <strong>Exit:</strong> Kembali ke halaman sampul pembuka (<em>Splash Screen</em>).</li>
+      </ul>
+      <div class="text-right mt-5">
+        <button onclick="closeModal('helpModal')" class="btn-push bg-sky-800 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Saya Mengerti! 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KELUAR -->
+  <div id="exitModal" onclick="if(event.target===this) closeModal('exitModal')" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-amber-300 text-center">
+      <div class="text-5xl mb-2">⛵</div>
+      <h3 class="text-xl font-bold text-slate-900 mb-2">Kembali ke Halaman Awal?</h3>
+      <p class="text-sm text-slate-600 mb-6">
+        Kamu akan kembali ke tampilan sampul depan (<em>Splash Screen</em>). Koin emas yang sudah kamu kumpulkan tetap tersimpan!
+      </p>
+      <div class="flex justify-center gap-3">
+        <button onclick="closeModal('exitModal')" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Batal
+        </button>
+        <button onclick="confirmExit()" class="btn-push bg-rose-600 hover:bg-rose-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DUAL-VOICE TEXT-TO-SPEECH (EN-US untuk Cerita/Kosakata & ID-ID Panduan)
+    // =========================================================================
+    let audioEnabled = true;
+    let voiceEN = null;
+    let voiceID = null;
+
+    function initDualVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      voiceEN =
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('en')) ||
+        null;
+      voiceID =
+        voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      initDualVoices();
+      window.speechSynthesis.onvoiceschanged = initDualVoices;
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const iconEl = document.getElementById('audioIcon');
+      const labelEl = document.getElementById('audioLabel');
+      if (audioEnabled) {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'Suara ON';
+        speakID('Suara pemandu diaktifkan.');
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = 'Suara OFF';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakID(text) {
+      if (!audioEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!voiceID) initDualVoices();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      if (voiceID) u.voice = voiceID;
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakEN(text) {
+      if (!audioEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!voiceEN) initDualVoices();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      if (voiceEN) u.voice = voiceEN;
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =========================================================================
+    // 2. NAVIGASI, KOIN EMAS & PROGRES PULAU
+    // =========================================================================
+    let goldCoins = 0;
+    const visitedSet = new Set();
+
+    function addCoins(amount) {
+      goldCoins = Math.min(100, goldCoins + amount);
+      document.getElementById('coinDisplay').textContent = goldCoins;
+    }
+
+    function showScreen(id) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startAdventure() {
+      speakID('Selamat datang di petualangan The Treasure bersama Ben dan Lucy! Pilih pulau tujuanmu di peta utama.');
+      openMap();
+    }
+
+    function openMap() {
+      showScreen('mapScreen');
+    }
+
+    function visitIsland(num, screenId) {
+      if (!visitedSet.has(num)) {
+        visitedSet.add(num);
+        addCoins(10); // +10 koin setiap kunjungan pertama pulau (Total 40 koin)
+        const badge = document.getElementById('badge-' + num);
+        const labels = {
+          1: 'Pos 1 • Island 1 ✓ Dikunjungi',
+          2: 'Pos 2 • Island 2 ✓ Dipelajari',
+          3: 'Pos 3 • Island 3 ✓ Selesai',
+          4: 'Pos 4 • Island 4 ✓ Lulus'
+        };
+        badge.textContent = labels[num];
+        badge.className = 'inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2';
+      }
+      showScreen(screenId);
+      if (num === 3) initSortGame();
+      if (num === 4) switchIsland4Tab(1);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function confirmExit() {
+      closeModal('exitModal');
+      showScreen('splashScreen');
+    }
+
+    // =========================================================================
+    // 3. ISLAND 2: READING TEXT, DETEKTIF KATA KERJA & SIMULATOR GRAMMAR
+    // =========================================================================
+    function switchIsland2Tab(tab) {
+      const t1 = document.getElementById('i2Tab1');
+      const t2 = document.getElementById('i2Tab2');
+      t1.className = tab === 1
+        ? 'btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer'
+        : 'btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer';
+      t2.className = tab === 2
+        ? 'btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer'
+        : 'btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer';
+
+      document.getElementById('i2Panel1').classList.toggle('active', tab === 1);
+      document.getElementById('i2Panel2').classList.toggle('active', tab === 2);
+    }
+
+    function readEnglishStory() {
+      const story = "Yesterday, Ben and Lucy found an old map inside a dusty bottle on the beach. They looked at the map carefully. A red cross marked a cave near the big waterfall. They walked through the dark jungle for two hours. Suddenly, Buster the dog barked loudly! Behind a giant rock, they saw a wooden chest. Ben opened the heavy lid, and they discovered golden coins and a silver compass inside. They were very happy!";
+      speakEN(story);
+    }
+
+    const verbDictionary = {
+      found: { v1: 'Find', v2: 'Found', type: 'Irregular Verb (Tidak Beraturan)', meaning: 'Menemukan' },
+      looked: { v1: 'Look', v2: 'Looked', type: 'Regular Verb (-ed)', meaning: 'Melihat / Memeriksa' },
+      marked: { v1: 'Mark', v2: 'Marked', type: 'Regular Verb (-ed)', meaning: 'Menandai' },
+      walked: { v1: 'Walk', v2: 'Walked', type: 'Regular Verb (-ed)', meaning: 'Berjalan' },
+      barked: { v1: 'Bark', v2: 'Barked', type: 'Regular Verb (-ed)', meaning: 'Menyalak' },
+      saw: { v1: 'See', v2: 'Saw', type: 'Irregular Verb (Tidak Beraturan)', meaning: 'Melihat' },
+      opened: { v1: 'Open', v2: 'Opened', type: 'Regular Verb (-ed)', meaning: 'Membuka' },
+      discovered: { v1: 'Discover', v2: 'Discovered', type: 'Regular Verb (-ed)', meaning: 'Menemukan / Menyingkap' },
+      were: { v1: 'Be (are)', v2: 'Were', type: 'Irregular Verb (Tidak Beraturan)', meaning: 'Adalah / Berada (bentuk lampau jamak)' }
+    };
+
+    function inspectVerb(key, el) {
+      document.querySelectorAll('.verb-highlight').forEach(v => v.classList.remove('active-verb'));
+      if (el) el.classList.add('active-verb');
+
+      const info = verbDictionary[key];
+      const panel = document.getElementById('detectivePanel');
+      panel.innerHTML = `
+        <h4 class="font-bold text-sky-950 text-base flex items-center gap-2">
+          <span>🔍</span>
+          <span>Hasil Bedah Kata Kerja</span>
+        </h4>
+        <div class="bg-white p-4 rounded-xl mt-3 border-2 border-sky-400 shadow-xs">
+          <p class="text-lg font-extrabold text-sky-900">${info.v1} ➔ ${info.v2}</p>
+          <p class="text-sm text-slate-700 mt-1"><strong>Jenis:</strong> ${info.type}</p>
+          <p class="text-sm text-slate-700"><strong>Arti:</strong> ${info.meaning}</p>
+        </div>
+      `;
+      speakEN(`${info.v1}. ${info.v2}.`);
+    }
+
+    function showFormula(type) {
+      const out = document.getElementById('formulaOutput');
+      if (type === 'pos') {
+        out.innerHTML = `
+          <p class="text-emerald-400 font-extrabold text-sm sm:text-base">Pola (+) Positif: Subject + Verb 2 + Object</p>
+          <p class="text-lg sm:text-xl font-bold text-white my-1.5">"Ben <span class="text-amber-300 underline">opened</span> the wooden chest."</p>
+          <p class="text-xs sm:text-sm text-slate-300">Artinya: Ben membuka peti kayu itu. (Menggunakan Verb 2: <em>opened</em>)</p>`;
+        speakEN('Ben opened the wooden chest.');
+      } else if (type === 'neg') {
+        out.innerHTML = `
+          <p class="text-rose-400 font-extrabold text-sm sm:text-base">Pola (-) Negatif: Subject + didn't + Verb 1 + Object</p>
+          <p class="text-lg sm:text-xl font-bold text-white my-1.5">"Ben <span class="text-rose-300 underline">didn't open</span> the wooden chest."</p>
+          <p class="text-xs sm:text-sm text-slate-300">Artinya: Ben tidak membuka peti kayu itu. (Kata kerja kembali ke Verb 1: <em>open</em>)</p>`;
+        speakEN("Ben didn't open the wooden chest.");
+      } else {
+        out.innerHTML = `
+          <p class="text-amber-400 font-extrabold text-sm sm:text-base">Pola (?) Tanya: Did + Subject + Verb 1 + Object?</p>
+          <p class="text-lg sm:text-xl font-bold text-white my-1.5">"<span class="text-amber-300 underline">Did</span> Ben <span class="text-amber-300 underline">open</span> the wooden chest?"</p>
+          <p class="text-xs sm:text-sm text-slate-300">Artinya: Apakah Ben membuka peti kayu itu? (Kata kerja kembali ke Verb 1: <em>open</em>)</p>`;
+        speakEN('Did Ben open the wooden chest?');
+      }
+    }
+
+    // =========================================================================
+    // 4. ISLAND 3: TREASURE HUNT GAMES (SORT VERBS & UNLOCK CHEST)
+    // =========================================================================
+    function switchGameTab(tab) {
+      const g1 = document.getElementById('gTab1');
+      const g2 = document.getElementById('gTab2');
+      g1.className = tab === 1
+        ? 'btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer'
+        : 'btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer';
+      g2.className = tab === 2
+        ? 'btn-push bg-sky-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer'
+        : 'btn-push bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer';
+
+      document.getElementById('gPanel1').classList.toggle('active', tab === 1);
+      document.getElementById('gPanel2').classList.toggle('active', tab === 2);
+      if (tab === 2) initUnlockGame();
+    }
+
+    // Game 1: Sort the Verbs
+    const verbCoinsData = [
+      { word: 'Walked', type: 'regular' },
+      { word: 'Found', type: 'irregular' },
+      { word: 'Opened', type: 'regular' },
+      { word: 'Saw', type: 'irregular' },
+      { word: 'Barked', type: 'regular' },
+      { word: 'Were', type: 'irregular' }
+    ];
+    let selectedCoinIdx = null;
+    let sortedCount = 0;
+
+    function initSortGame() {
+      selectedCoinIdx = null;
+      sortedCount = 0;
+      document.getElementById('regularSortedList').textContent = '';
+      document.getElementById('irregularSortedList').textContent = '';
+      document.getElementById('sortFeedback').textContent = 'Klik salah satu koin emas di atas!';
+
+      const tray = document.getElementById('coinsTray');
+      tray.innerHTML = '';
+      verbCoinsData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'gold-coin rounded-full px-4 py-2.5 font-extrabold text-sm sm:text-base cursor-pointer';
+        btn.id = 'coin-' + idx;
+        btn.textContent = '🪙 ' + item.word;
+        btn.onclick = () => selectCoin(idx);
+        tray.appendChild(btn);
+      });
+    }
+
+    function selectCoin(idx) {
+      document.querySelectorAll('.gold-coin').forEach(c => c.classList.remove('selected'));
+      document.getElementById('coin-' + idx).classList.add('selected');
+      selectedCoinIdx = idx;
+      speakEN(verbCoinsData[idx].word);
+    }
+
+    function dropCoinToChest(chestType) {
+      if (selectedCoinIdx === null) {
+        speakID('Pilih koin emas terlebih dahulu!');
+        return;
+      }
+      const coin = verbCoinsData[selectedCoinIdx];
+      const fb = document.getElementById('sortFeedback');
+
+      if (coin.type === chestType) {
+        document.getElementById('coin-' + selectedCoinIdx).classList.remove('selected');
+        document.getElementById('coin-' + selectedCoinIdx).classList.add('sorted');
+        const listEl = document.getElementById(chestType + 'SortedList');
+        listEl.textContent += (listEl.textContent ? ', ' : '') + coin.word;
+        sortedCount++;
+        selectedCoinIdx = null;
+
+        if (sortedCount === verbCoinsData.length) {
+          fb.className = 'text-center font-extrabold text-sm sm:text-base mt-4 text-emerald-700';
+          fb.textContent = '🎉 Hebat! Semua koin kata kerja berhasil dipilah ke peti yang tepat!';
+          speakID('Hebat! Semua koin kata kerja berhasil dipilah dengan benar!');
+        } else {
+          fb.className = 'text-center font-extrabold text-sm sm:text-base mt-4 text-sky-800';
+          fb.textContent = `✅ Tepat! "${coin.word}" masuk ke peti ${chestType.toUpperCase()}.`;
+        }
+      } else {
+        fb.className = 'text-center font-extrabold text-sm sm:text-base mt-4 text-rose-600';
+        fb.textContent = `❌ Ups, "${coin.word}" bukan kelompok ${chestType}. Coba klik peti satunya!`;
+        speakID('Ups, belum tepat. Coba perhatikan akhiran kata kerjanya.');
+      }
+    }
+
+    // Game 2: Unlock Chest (3 Locks)
+    const lockChallenges = [
+      {
+        title: 'Tantangan Gembok 1 dari 3 (Kalimat Positif)',
+        words: ['Lucy', 'found', 'an', 'old', 'map'],
+        target: 'Lucy found an old map'
+      },
+      {
+        title: 'Tantangan Gembok 2 dari 3 (Kalimat Negatif)',
+        words: ['They', "didn't", 'see', 'a', 'pirate'],
+        target: "They didn't see a pirate"
+      },
+      {
+        title: 'Tantangan Gembok 3 dari 3 (Kalimat Tanya)',
+        words: ['Did', 'Ben', 'open', 'the', 'chest?'],
+        target: 'Did Ben open the chest?'
+      }
+    ];
+    let currentLockIdx = 0;
+    let builtWords = [];
+    let chestRewardClaimed = false;
+
+    function initUnlockGame() {
+      currentLockIdx = 0;
+      document.getElementById('chestVictoryBox').classList.add('hidden');
+      document.getElementById('lockActiveArea').classList.remove('hidden');
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('lock' + i);
+        el.textContent = `🔒 Gembok ${i}`;
+        el.className = 'px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-sm';
+      }
+      loadLockStage();
+    }
+
+    function loadLockStage() {
+      builtWords = [];
+      const ch = lockChallenges[currentLockIdx];
+      document.getElementById('lockChallengeTitle').textContent = ch.title;
+      document.getElementById('sentenceSlot').textContent = 'Klik potongan kata di bawah untuk menyusun kalimat...';
+      document.getElementById('lockFeedback').textContent = '';
+
+      const bank = document.getElementById('wordBank');
+      bank.innerHTML = '';
+      const shuffled = [...ch.words].sort(() => Math.random() - 0.5);
+      shuffled.forEach(w => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-push bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-sm sm:text-base cursor-pointer';
+        btn.textContent = w;
+        btn.onclick = () => {
+          builtWords.push(w);
+          btn.disabled = true;
+          btn.classList.add('opacity-40', 'cursor-not-allowed');
+          document.getElementById('sentenceSlot').textContent = builtWords.join(' ');
+        };
+        bank.appendChild(btn);
+      });
+    }
+
+    function clearSentenceSlot() {
+      loadLockStage();
+    }
+
+    function checkLockSentence() {
+      const ch = lockChallenges[currentLockIdx];
+      const attempt = builtWords.join(' ');
+      const fb = document.getElementById('lockFeedback');
+
+      if (attempt === ch.target) {
+        const lockBadge = document.getElementById('lock' + (currentLockIdx + 1));
+        lockBadge.textContent = `🔓 Gembok ${currentLockIdx + 1}`;
+        lockBadge.className = 'px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-400 font-extrabold text-sm';
+        fb.className = 'font-extrabold text-sm sm:text-base mt-3 text-emerald-700';
+        fb.textContent = '🔓 Gembok terbuka! Kalimatmu benar!';
+        speakEN(attempt);
+
+        currentLockIdx++;
+        if (currentLockIdx < lockChallenges.length) {
+          setTimeout(loadLockStage, 1400);
+        } else {
+          setTimeout(() => {
+            document.getElementById('lockActiveArea').classList.add('hidden');
+            document.getElementById('chestVictoryBox').classList.remove('hidden');
+            if (!chestRewardClaimed) {
+              chestRewardClaimed = true;
+              addCoins(30); // +30 koin bonus peti harta karun
+            }
+            speakID('Selamat! Peti harta karun terbuka! Kamu mendapatkan bonus tiga puluh koin emas!');
+          }, 1200);
+        }
+      } else {
+        fb.className = 'font-extrabold text-sm sm:text-base mt-3 text-rose-600';
+        fb.textContent = '❌ Susunan kata belum tepat. Tekan Hapus Susunan dan coba lagi!';
+        speakID('Susunan kata belum tepat, silakan coba lagi.');
+      }
+    }
+
+    // =========================================================================
+    // 5. ISLAND 4: SUMMARY, QUIZ (5 SOAL) & CREDITS
+    // =========================================================================
+    function switchIsland4Tab(tab) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById('i4Tab' + i);
+        btn.className = i === tab
+          ? 'btn-push bg-sky-900 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer'
+          : 'btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer';
+        document.getElementById('i4Panel' + i).classList.toggle('active', i === tab);
+      }
+      if (tab === 2) startQuiz();
+    }
+
+    const quizQuestions = [
+      {
+        q: '1. Where did Ben and Lucy find the old map?',
+        options: ['Inside a wooden chest', 'Inside a dusty bottle on the beach', 'Behind a giant rock'],
+        ans: 1
+      },
+      {
+        q: '2. What is the past form (Verb 2) of the irregular verb "find"?',
+        options: ['Finded', 'Found', 'Finds'],
+        ans: 1
+      },
+      {
+        q: '3. Choose the correct negative sentence in Simple Past Tense:',
+        options: ["Ben didn't opened the chest.", "Ben didn't open the chest.", "Ben not opened the chest."],
+        ans: 1
+      },
+      {
+        q: '4. "They _____ through the dark jungle for two hours."',
+        options: ['walk', 'walked', 'walking'],
+        ans: 1
+      },
+      {
+        q: '5. "_____ Ben and Lucy discover golden coins inside the chest?"',
+        options: ['Do', 'Was', 'Did'],
+        ans: 2
+      }
+    ];
+
+    let qIdx = 0;
+    let qScore = 0;
+    let qLocked = false;
+    let quizBonusClaimed = false;
+
+    function startQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('qScore').textContent = '0';
+      document.getElementById('quizFinishBox').classList.add('hidden');
+      document.getElementById('quizPlayBox').classList.remove('hidden');
+      renderQuizItem();
+    }
+
+    function renderQuizItem() {
+      qLocked = false;
+      const item = quizQuestions[qIdx];
+      document.getElementById('qCounter').textContent = `Soal ${qIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('qPrompt').textContent = item.q;
+      document.getElementById('qFeedback').textContent = '';
+      document.getElementById('qNextBtn').classList.add('hidden');
+
+      const wrap = document.getElementById('qOptions');
+      wrap.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'w-full text-left bg-white hover:bg-sky-50 border-2 border-slate-300 hover:border-sky-500 rounded-xl px-4 py-3 font-semibold text-sm sm:text-base transition-colors cursor-pointer';
+        b.textContent = `${['A', 'B', 'C'][i]}. ${opt}`;
+        b.onclick = () => checkQuizAnswer(i, b);
+        wrap.appendChild(b);
+      });
+    }
+
+    function checkQuizAnswer(choice, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = quizQuestions[qIdx];
+      const all = document.querySelectorAll('#qOptions button');
+      all.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('qFeedback');
+      if (choice === item.ans) {
+        btn.className = 'w-full text-left bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        qScore += 20;
+        document.getElementById('qScore').textContent = qScore;
+        fb.className = 'font-bold text-sm sm:text-base mt-4 text-emerald-700';
+        fb.textContent = '✅ Excellent! Jawabanmu tepat!';
+        speakID('Bagus sekali! Jawabanmu tepat.');
+      } else {
+        btn.className = 'w-full text-left bg-rose-100 border-2 border-rose-500 text-rose-900 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        all[item.ans].className = 'w-full text-left bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        fb.className = 'font-bold text-sm sm:text-base mt-4 text-rose-600';
+        fb.textContent = '❌ Kurang tepat. Perhatikan kembali pola Simple Past Tense.';
+        speakID('Kurang tepat, perhatikan jawaban yang berwarna hijau.');
+      }
+
+      const nextBtn = document.getElementById('qNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = (qIdx === quizQuestions.length - 1) ? 'Lihat Skor Akhir 🏆' : 'Soal Berikutnya ▶';
+    }
+
+    function nextQuizItem() {
+      qIdx++;
+      if (qIdx < quizQuestions.length) {
+        renderQuizItem();
+      } else {
+        document.getElementById('quizPlayBox').classList.add('hidden');
+        document.getElementById('quizFinishBox').classList.remove('hidden');
+        document.getElementById('finalScoreVal').textContent = qScore;
+        if (!quizBonusClaimed) {
+          quizBonusClaimed = true;
+          addCoins(30); // +30 koin bonus kuis akhir (Total maksimal = 100 koin)
+        }
+        speakID(`Kuis selesai! Skor akhir kamu adalah ${qScore}. Selamat menjadi Master Explorer!`);
+      }
+    }
+  </script>
+</body>
+</html>
