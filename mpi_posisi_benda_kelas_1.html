@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Matematika Kelas 1 - Mengenal Posisi Benda | SD Global Mandiri Patrol</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --bg: #eff6ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dbeafe 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Bar */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn-light { background: #ffffff; color: var(--primary); }
+    .btn-light:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1020px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 3px solid #bfdbfe;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cover Screen */
+    .cover {
+      text-align: center;
+      padding: 36px 20px;
+      background: radial-gradient(circle at top, #eff6ff, #ffffff);
+    }
+
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .cover h2 {
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .cover .subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--secondary-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero-illustration {
+      max-width: 460px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-start {
+      font-size: 1.25rem;
+      padding: 15px 34px;
+      border-radius: 18px;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+
+    .pos-card {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pos-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    }
+
+    .pos-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    /* Interactive Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .visual-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .info-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .info-box h3 {
+      color: #b45309;
+      margin-bottom: 10px;
+    }
+
+    .info-box p, .info-box li {
+      line-height: 1.6;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .highlight-pulse {
+      animation: pulse 0.8s ease infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    /* Game Mission 1: Desk Organizer */
+    .desk-arena {
+      background: #fefce8;
+      border: 2px solid #fef08a;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .items-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .draggable-item {
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    .draggable-item.selected {
+      background: #dbeafe;
+      border-color: var(--secondary);
+      transform: scale(1.05);
+    }
+
+    .draggable-item.placed {
+      opacity: 0.4;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .desk-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .drop-zone {
+      min-height: 95px;
+      border: 3px dashed #94a3b8;
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .drop-zone:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: var(--success);
+      background: #ecfdf5;
+    }
+
+    .desk-center {
+      background: #d97706;
+      color: white;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2);
+    }
+
+    .front-slot {
+      grid-column: 2 / 3;
+    }
+
+    /* Game Mission 2: Park Exploration */
+    .park-scene {
+      position: relative;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 60%, #86efac 60%, #4ade80 100%);
+      border-radius: 20px;
+      height: 290px;
+      border: 3px solid #38bdf8;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .park-obj {
+      position: absolute;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s;
+      background: rgba(255,255,255,0.85);
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .park-obj:hover {
+      transform: scale(1.1);
+      border-color: var(--primary);
+    }
+
+    .park-tree {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-weight: 800;
+      color: #14532d;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .sum-card {
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    /* Quiz Styling */
+    .quiz-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="brand">
+      <div class="brand-badge">Matematika • Kelas 1</div>
+      <div class="brand-title">
+        <h1>SD GLOBAL MANDIRI PATROL</h1>
+        <p>Media Pembelajaran Interaktif • Kurikulum Merdeka</p>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <button class="btn btn-light" onclick="goToScreen('menuScreen')">🏠 Menu Utama</button>
+      <button class="btn btn-light" onclick="openModal('tujuanModal')">🎯 Tujuan</button>
+      <button class="btn btn-light" onclick="openModal('petunjukModal')">❓ Petunjuk</button>
+      <button class="btn btn-secondary" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Suara ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. COVER SCREEN -->
+    <section id="coverScreen" class="screen active cover">
+      <div class="pill">🏫 SD GLOBAL MANDIRI PATROL • KURIKULUM MERDEKA</div>
+      <h2>Petualangan Mengenal Posisi Benda</h2>
+      <div class="subtitle">Kiri • Kanan • Depan • Belakang</div>
+
+      <div class="hero-illustration">
+        <svg viewBox="0 0 420 200" width="100%" height="auto">
+          <rect x="10" y="10" width="400" height="180" rx="22" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>
+          <!-- Left Sign -->
+          <rect x="30" y="75" width="90" height="44" rx="12" fill="#f59e0b"/>
+          <text x="75" y="102" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">⬅️ KIRI</text>
+          <!-- Center Character Gema -->
+          <circle cx="210" cy="68" r="28" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+          <circle cx="201" cy="64" r="3" fill="#1e293b"/>
+          <circle cx="219" cy="64" r="3" fill="#1e293b"/>
+          <path d="M 201 76 Q 210 85 219 76" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="182" y="98" width="56" height="62" rx="14" fill="#2563eb"/>
+          <text x="210" y="134" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">GEMA</text>
+          <!-- Right Sign -->
+          <rect x="300" y="75" width="90" height="44" rx="12" fill="#10b981"/>
+          <text x="345" y="102" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">KANAN ➡️</text>
+        </svg>
+      </div>
+
+      <button class="btn btn-primary btn-start" onclick="startAdventure()">▶️ MULAI BELAJAR</button>
+      <p style="margin-top:14px; color:var(--muted); font-size:0.95rem;">
+        💡 Klik tombol di atas untuk memulai petualangan dan mengaktifkan suara pemandu!
+      </p>
+    </section>
+
+    <!-- 2. MENU UTAMA (PETA BELAJAR) -->
+    <section id="menuScreen" class="screen">
+      <div class="section-header">
+        <div>
+          <span class="pill" style="margin-bottom:4px;">🗺️ PETA BELAJAR MATEMATIKA KELAS 1</span>
+          <h2>Pilih Pos Petualanganmu!</h2>
+        </div>
+        <button class="btn btn-light" onclick="openModal('profilModal')">👩‍🏫 Profil & Referensi</button>
+      </div>
+      <p style="color:var(--muted);">Halo anak hebat SD Global Mandiri Patrol! Ayo jelajahi semua pos di bawah ini:</p>
+
+      <div class="menu-grid">
+        <div class="pos-card" onclick="goToScreen('materiScreen')">
+          <div class="pos-icon">📖</div>
+          <div class="pos-badge">Pos 1</div>
+          <h3>Ayo Mengamati</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">Mengenal Kiri, Kanan, Depan, dan Belakang</p>
+        </div>
+
+        <div class="pos-card" onclick="goToScreen('bermainScreen')">
+          <div class="pos-icon">🎮</div>
+          <div class="pos-badge" style="background:var(--secondary);">Pos 2</div>
+          <h3>Ayo Bermain</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">Simulasi Rapikan Meja & Tebak Benda</p>
+        </div>
+
+        <div class="pos-card" onclick="goToScreen('rangkumanScreen')">
+          <div class="pos-icon">💡</div>
+          <div class="pos-badge" style="background:var(--purple);">Pos 3</div>
+          <h3>Rangkuman</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">Ingat Kembali Poin Penting Pelajaran</p>
+        </div>
+
+        <div class="pos-card" onclick="startQuiz()">
+          <div class="pos-icon">🏆</div>
+          <div class="pos-badge" style="background:var(--success);">Pos 4</div>
+          <h3>Ayo Berlatih (Kuis)</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">5 Soal Seru Menguji Kemampuanmu!</p>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goToScreen('coverScreen')">⬅️ Halaman Pembuka</button>
+        <button class="btn btn-light" onclick="openModal('petunjukModal')">❓ Petunjuk Media</button>
+      </div>
+    </section>
+
+    <!-- 3. POS 1: PENYAJIAN MATERI -->
+    <section id="materiScreen" class="screen">
+      <div class="section-header">
+        <div>
+          <span class="pill" style="margin-bottom:4px;">POS 1 • PENYAJIAN MATERI</span>
+          <h2>Ayo Mengamati Posisi Benda</h2>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtn1" onclick="switchMateriTab(1)">1. Kiri & Kanan</button>
+        <button class="tab-btn" id="tabBtn2" onclick="switchMateriTab(2)">2. Depan & Belakang</button>
+        <button class="tab-btn" id="tabBtn3" onclick="switchMateriTab(3)">3. Benda di Kelas</button>
+      </div>
+
+      <!-- SUB-MATERI 1: KIRI & KANAN -->
+      <div id="materiSub1" class="sub-panel active">
+        <div class="stage-grid">
+          <div class="visual-box">
+            <p style="font-weight:700; margin-bottom:10px;">👆 Klik tombol di bawah untuk menyorot tangan Gema!</p>
+            <svg viewBox="0 0 360 220" width="100%" height="auto">
+              <!-- Gema facing forward (Viewer's left is Gema's Right!) -->
+              <circle cx="180" cy="55" r="26" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+              <circle cx="172" cy="52" r="3" fill="#1e293b"/>
+              <circle cx="188" cy="52" r="3" fill="#1e293b"/>
+              <path d="M 172 63 Q 180 71 188 63" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+              <rect x="150" y="85" width="60" height="75" rx="14" fill="#3b82f6"/>
+              <!-- Gema's Right Arm (Left side of screen) -->
+              <g id="gemaRightHand">
+                <rect x="85" y="95" width="65" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                <rect x="65" y="75" width="14" height="45" rx="4" fill="#f59e0b"/>
+                <text x="72" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">✏️ Pensil</text>
+              </g>
+              <!-- Gema's Left Arm (Right side of screen) -->
+              <g id="gemaLeftHand">
+                <rect x="210" y="95" width="65" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                <rect x="272" y="80" width="28" height="36" rx="4" fill="#10b981"/>
+                <text x="286" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">📘 Buku</text>
+              </g>
+            </svg>
+            <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+              <button class="btn btn-primary" onclick="highlightHand('right')">✏️ Tangan Kanan Gema</button>
+              <button class="btn btn-success" onclick="highlightHand('left')">📘 Tangan Kiri Gema</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h3>Mengenal Kanan dan Kiri</h3>
+            <p>Perhatikan Gema! Tangan <strong>kanan</strong> Gema memegang pensil, sedangkan tangan <strong>kiri</strong> Gema memegang buku.</p>
+            <ul style="padding-left:18px;">
+              <li>✅ <strong>Sisi KANAN:</strong> Sisi tubuh yang biasa kita gunakan untuk menulis, makan, dan bersalaman.</li>
+              <li>✅ <strong>Sisi KIRI:</strong> Sisi tubuh yang berlawanan arah dengan tangan kanan kita.</li>
+            </ul>
+            <div style="background:#fff; padding:12px; border-radius:12px; margin-top:12px; border:1px solid #fcd34d;">
+              <strong>🎵 Ayo Bernyanyi:</strong>
+              <p style="font-style:italic; margin:6px 0;">"Tangan kanan, tangan kiri, mempunyai jari... Direntangkan, dibengkokkan, putar pergelangan!"</p>
+              <button class="btn btn-secondary" onclick="speak('Tangan kanan, tangan kiri, mempunyai jari. Direntangkan, dibengkokkan, putar pergelangan!')">🔊 Dengarkan Syair</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MATERI 2: DEPAN & BELAKANG -->
+      <div id="materiSub2" class="sub-panel">
+        <div class="stage-grid">
+          <div class="visual-box">
+            <p style="font-weight:700; margin-bottom:10px;">👆 Klik tombol untuk melihat arah Depan dan Belakang Manda!</p>
+            <svg viewBox="0 0 380 210" width="100%" height="auto">
+              <!-- Bookshelf (Behind Manda - Left) -->
+              <g id="objBelakang">
+                <rect x="20" y="45" width="65" height="125" rx="8" fill="#a855f7"/>
+                <line x1="20" y1="85" x2="85" y2="85" stroke="#fff" stroke-width="3"/>
+                <line x1="20" y1="125" x2="85" y2="125" stroke="#fff" stroke-width="3"/>
+                <text x="52" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#6b21a8">Rak Buku</text>
+              </g>
+              <!-- Manda facing Right (towards whiteboard) -->
+              <circle cx="185" cy="70" r="22" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+              <circle cx="195" cy="67" r="3" fill="#1e293b"/>
+              <rect x="168" y="95" width="34" height="68" rx="10" fill="#ec4899"/>
+              <text x="185" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#be185d">Manda 👀➡️</text>
+              <!-- Whiteboard (In front of Manda - Right) -->
+              <g id="objDepan">
+                <rect x="275" y="45" width="85" height="110" rx="8" fill="#15803d" stroke="#854d0e" stroke-width="5"/>
+                <text x="317" y="95" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">1 + 1 = 2</text>
+                <text x="317" y="115" text-anchor="middle" fill="#bbf7d0" font-size="10">MATEMATIKA</text>
+                <text x="317" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Papan Tulis</text>
+              </g>
+            </svg>
+            <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+              <button class="btn btn-purple" onclick="highlightFrontBack('back')">⬅️ Arah BELAKANG</button>
+              <button class="btn btn-success" onclick="highlightFrontBack('front')">Arah DEPAN ➡️</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h3>Mengenal Depan dan Belakang</h3>
+            <p>Manda berdiri menghadap ke papan tulis. Jadi, papan tulis ada di <strong>depan</strong> Manda, dan rak buku ada di <strong>belakang</strong> Manda.</p>
+            <ul style="padding-left:18px;">
+              <li>👀 <strong>Arah DEPAN:</strong> Arah yang menghadap langsung ke wajah dan pandangan mata kita.</li>
+              <li>🎒 <strong>Arah BELAKANG:</strong> Arah yang berada di sisi punggung kita (tempat kita menggendong tas sekolah).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MATERI 3: BENDA DI KELAS -->
+      <div id="materiSub3" class="sub-panel">
+        <div class="stage-grid">
+          <div class="visual-box">
+            <p style="font-weight:700; margin-bottom:10px;">👆 Klik setiap tombol benda di sekitar Meja Guru!</p>
+            <div style="background:#fff; border-radius:16px; padding:16px; border:2px solid #cbd5e1;">
+              <div style="background:#166534; color:white; padding:10px; border-radius:10px; font-weight:bold; margin-bottom:14px;">
+                🟩 PAPAN TULIS (Di Belakang Meja Guru)
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:10px; align-items:center;">
+                <div style="background:#fce7f3; padding:12px; border-radius:12px; font-weight:bold;">🌸 Vas Bunga<br><small>(Kiri Meja)</small></div>
+                <div style="background:#d97706; color:white; padding:18px 10px; border-radius:12px; font-weight:bold;">🪑 MEJA GURU</div>
+                <div style="background:#dbeafe; padding:12px; border-radius:12px; font-weight:bold;">✏️ Tempat Pensil<br><small>(Kanan Meja)</small></div>
+              </div>
+              <div style="background:#fef3c7; padding:10px; border-radius:10px; font-weight:bold; margin-top:14px;">
+                🪑 KURSI MURID (Di Depan Meja Guru)
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h3>🏫 Ayo Klik Benda!</h3>
+            <p>Pilih salah satu benda di bawah ini untuk mendengar penjelasan posisinya terhadap Meja Guru:</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0;">
+              <button class="btn btn-light" onclick="explainClassObj('vas')">🌸 Vas Bunga</button>
+              <button class="btn btn-light" onclick="explainClassObj('pensil')">✏️ Tempat Pensil</button>
+              <button class="btn btn-light" onclick="explainClassObj('kursi')">🪑 Kursi Murid</button>
+              <button class="btn btn-light" onclick="explainClassObj('papan')">🟩 Papan Tulis</button>
+            </div>
+            <div id="classObjResult" style="background:white; padding:12px; border-radius:12px; font-weight:600; color:var(--primary-dark);">
+              Klik salah satu tombol benda di atas!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="prevMateriTab()">◀️ Sebelumnya</button>
+        <span id="materiPageIndicator" style="font-weight:700; align-self:center;">Halaman 1 dari 3</span>
+        <button class="btn btn-primary" onclick="nextMateriTab()">Selanjutnya ▶️</button>
+      </div>
+    </section>
+
+    <!-- 4. POS 2: AKTIVITAS INTERAKTIF (BERMAIN) -->
+    <section id="bermainScreen" class="screen">
+      <div class="section-header">
+        <div>
+          <span class="pill" style="margin-bottom:4px;">POS 2 • AKTIVITAS INTERAKTIF</span>
+          <h2>Ayo Bermain & Berlatih!</h2>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="gameTab1" onclick="switchGameTab(1)">1. Rapikan Meja Belajar</button>
+        <button class="tab-btn" id="gameTab2" onclick="switchGameTab(2)">2. Tebak Benda di Taman</button>
+      </div>
+
+      <!-- MISI 1: RAPIKAN MEJA BELAJAR -->
+      <div id="gameSub1" class="sub-panel active">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3>🧸 Misi 1: Bantu Manda Merapikan Meja Belajar!</h3>
+            <p style="color:var(--muted);">Klik benda di bawah, lalu klik kotak posisi yang sesuai!</p>
+          </div>
+          <button class="btn btn-secondary" onclick="resetDeskGame()">🔄 Ulangi Misi</button>
+        </div>
+
+        <div class="desk-arena">
+          <div class="items-tray">
+            <div class="draggable-item" id="item-lampu" onclick="selectDeskItem('lampu', 'left')">
+              🛋️ Lampu Belajar <small>(Taruh di KIRI meja)</small>
+            </div>
+            <div class="draggable-item" id="item-buku" onclick="selectDeskItem('buku', 'right')">
+              📗 Buku Tulis <small>(Taruh di KANAN meja)</small>
+            </div>
+            <div class="draggable-item" id="item-penghapus" onclick="selectDeskItem('penghapus', 'front')">
+              🧼 Penghapus <small>(Taruh di DEPAN meja)</small>
+            </div>
+          </div>
+
+          <div class="desk-layout">
+            <div class="drop-zone" id="zone-left" onclick="placeDeskItem('left')">
+              <strong>⬅️ KIRI MEJA</strong>
+              <small>Letakkan Lampu Belajar di sini</small>
+            </div>
+            <div class="desk-center">
+              👧 MEJA BELAJAR<br><small>(Titik Tengah)</small>
+            </div>
+            <div class="drop-zone" id="zone-right" onclick="placeDeskItem('right')">
+              <strong>KANAN MEJA ➡️</strong>
+              <small>Letakkan Buku Tulis di sini</small>
+            </div>
+            <div class="drop-zone front-slot" id="zone-front" onclick="placeDeskItem('front')">
+              <strong>⬇️ DEPAN MEJA</strong>
+              <small>Letakkan Penghapus di sini</small>
+            </div>
+          </div>
+
+          <p id="deskStatus" style="text-align:center; font-weight:700; margin-top:16px; color:var(--primary-dark);">
+            Ayo mulai merapikan mejanya! (0 / 3 Benda Terpasang)
+          </p>
+        </div>
+      </div>
+
+      <!-- MISI 2: TEBAK BENDA DI TAMAN -->
+      <div id="gameSub2" class="sub-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3>🔍 Misi 2: Eksplorasi Posisi Benda di Taman</h3>
+            <p id="parkPrompt" style="font-size:1.1rem; font-weight:800; color:var(--primary-dark); margin-top:4px;">
+              Klik benda yang berada di SEBELAH KIRI pohon!
+            </p>
+          </div>
+          <button class="btn btn-secondary" onclick="repeatParkPrompt()">🔊 Ulangi Perintah</button>
+        </div>
+
+        <div class="park-scene">
+          <!-- Left of tree -->
+          <div class="park-obj" style="left:12%; top:24%;" onclick="checkParkAnswer('kupu')">🦋 Kupu-kupu</div>
+          <div class="park-obj" style="left:16%; bottom:16%;" onclick="checkParkAnswer('tas')">🎒 Tas Sekolah</div>
+
+          <!-- Center Tree -->
+          <div class="park-tree">
+            <div style="font-size:4.2rem; line-height:1;">🌳</div>
+            <div style="background:white; padding:2px 10px; border-radius:8px; margin-top:4px;">POHON</div>
+          </div>
+
+          <!-- Right of tree -->
+          <div class="park-obj" style="right:14%; top:32%;" onclick="checkParkAnswer('kucing')">🐈 Kucing</div>
+          <div class="park-obj" style="right:18%; bottom:16%;" onclick="checkParkAnswer('bola')">⚽ Bola</div>
+        </div>
+
+        <p id="parkFeedback" style="text-align:center; font-weight:700; margin-top:12px; font-size:1.05rem;">
+          Sentuh gambar pada taman sesuai perintah di atas!
+        </p>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goToScreen('materiScreen')">◀️ Kembali ke Materi</button>
+        <button class="btn btn-primary" onclick="goToScreen('rangkumanScreen')">Lanjut ke Rangkuman ▶️</button>
+      </div>
+    </section>
+
+    <!-- 5. POS 3: RANGKUMAN -->
+    <section id="rangkumanScreen" class="screen">
+      <div class="section-header">
+        <div>
+          <span class="pill" style="margin-bottom:4px;">POS 3 • KESIMPULAN BELAJAR</span>
+          <h2>Rangkuman Pelajaran</h2>
+        </div>
+        <button class="btn btn-secondary" onclick="readSummary()">🔊 Bacakan Rangkuman</button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="sum-card" style="border-color:#93c5fd; background:#eff6ff;">
+          <h3>➡️ 1. Arah KANAN</h3>
+          <p style="margin-top:8px;">Sisi tubuh tempat tangan kanan kita berada (biasa dipakai untuk menulis dan makan).</p>
+        </div>
+        <div class="sum-card" style="border-color:#fde047; background:#fefce8;">
+          <h3>⬅️ 2. Arah KIRI</h3>
+          <p style="margin-top:8px;">Sisi tubuh yang berlawanan arah dengan tangan kanan kita.</p>
+        </div>
+        <div class="sum-card" style="border-color:#6ee7b7; background:#ecfdf5;">
+          <h3>👀 3. Arah DEPAN</h3>
+          <p style="margin-top:8px;">Arah yang menghadap langsung ke wajah dan pandangan mata kita.</p>
+        </div>
+        <div class="sum-card" style="border-color:#d8b4fe; background:#faf5ff;">
+          <h3>🎒 4. Arah BELAKANG</h3>
+          <p style="margin-top:8px;">Arah yang berada di sisi punggung kita (lawan dari arah depan).</p>
+        </div>
+      </div>
+
+      <div style="background:#fef3c7; padding:16px; border-radius:14px; text-align:center; font-weight:700; color:#92400e;">
+        🌟 Dengan kata kiri, kanan, depan, dan belakang, kita dapat menunjukkan letak suatu benda dengan tepat!
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goToScreen('bermainScreen')">◀️ Kembali ke Simulasi</button>
+        <button class="btn btn-success" onclick="startQuiz()">🏆 Mulai Kuis Evaluasi!</button>
+      </div>
+    </section>
+
+    <!-- 6. POS 4: KUIS EVALUASI -->
+    <section id="kuisScreen" class="screen">
+      <div class="section-header">
+        <div>
+          <span class="pill" id="quizProgressBadge" style="margin-bottom:4px;">SOAL 1 DARI 5</span>
+          <h2>Ayo Berlatih (Kuis Evaluasi)</h2>
+        </div>
+        <div style="font-weight:800; font-size:1.1rem; color:var(--primary-dark);">
+          Skor Sementara: <span id="liveScore">0</span>
+        </div>
+      </div>
+
+      <div id="quizBody" class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <h3 id="questionText" style="font-size:1.25rem; line-height:1.5;">Pertanyaan...</h3>
+          <button class="btn btn-secondary" onclick="speakCurrentQuestion()">🔊</button>
+        </div>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="quizFeedback" class="feedback-banner"></div>
+
+        <div style="text-align:right; margin-top:16px;">
+          <button class="btn btn-primary" id="nextQuestionBtn" style="display:none;" onclick="nextQuestion()">Soal Berikutnya ▶️</button>
+        </div>
+      </div>
+
+      <!-- HASIL AKHIR KUIS -->
+      <div id="quizResult" style="display:none; text-align:center; padding:24px;">
+        <div class="pill">🏅 HASIL EVALUASI MATEMATIKA KELAS 1</div>
+        <h2>Kuis Selesai!</h2>
+        <div id="starRating" style="font-size:2.4rem; margin:12px 0;">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:1.2rem; color:var(--muted);">Nilai Kamu</div>
+        <div id="finalScoreText" style="font-size:3.5rem; font-weight:900; color:var(--primary);">100</div>
+        <p id="finalCorrectCount" style="font-weight:700; margin-bottom:10px;">Benar 5 dari 5 soal</p>
+        <p id="finalMessage" style="font-size:1.1rem; color:#047857; font-weight:700; margin-bottom:24px;"></p>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn btn-primary" onclick="goToScreen('menuScreen')">🏠 Kembali ke Menu Utama</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Media Pembelajaran Interaktif Matematika Kelas 1 • SD GLOBAL MANDIRI PATROL
+  </footer>
+
+  <!-- MODALS -->
+  <div id="petunjukModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'petunjukModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>❓ Petunjuk Penggunaan</h3>
+        <button class="btn btn-light" onclick="closeModal('petunjukModal')">✖</button>
+      </div>
+      <ul style="padding-left:18px; line-height:1.7;">
+        <li>🏠 <strong>Tombol Menu Utama:</strong> Kembali ke peta pilihan pos belajar kapan saja.</li>
+        <li>🎯 <strong>Tombol Tujuan:</strong> Melihat Capaian dan Tujuan Pembelajaran hari ini.</li>
+        <li>🔊 <strong>Tombol Suara / Narasi:</strong> Menghidupkan atau mematikan suara pemandu otomatis.</li>
+        <li>👆 <strong>Sentuh / Klik Gambar:</strong> Klik gambar atau tombol berwarna untuk melihat animasi dan mendengar penjelasan.</li>
+      </ul>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-primary" onclick="closeModal('petunjukModal')">Saya Mengerti! 👍</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tujuanModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'tujuanModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎯 Tujuan Pembelajaran</h3>
+        <button class="btn btn-light" onclick="closeModal('tujuanModal')">✖</button>
+      </div>
+      <p><strong>Capaian Pembelajaran (Fase A):</strong><br>Peserta didik dapat mendeskripsikan posisi benda terhadap benda lain (kanan, kiri, depan, belakang).</p>
+      <p style="margin-top:10px;"><strong>Tujuan Pembelajaran (TP):</strong><br>Peserta didik mampu menggunakan istilah kiri, kanan, depan, dan belakang dalam menentukan posisi benda dengan tepat.</p>
+      <p style="margin-top:10px;"><strong>Indikator Keberhasilan:</strong></p>
+      <ul style="padding-left:18px; line-height:1.6;">
+        <li>Menunjukkan arah kiri dan kanan menggunakan anggota tubuh.</li>
+        <li>Menentukan letak benda di depan dan belakang suatu objek.</li>
+      </ul>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-success" onclick="closeModal('tujuanModal')">Siap Belajar! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profilModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'profilModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👩‍🏫 Profil & Referensi</h3>
+        <button class="btn btn-light" onclick="closeModal('profilModal')">✖</button>
+      </div>
+      <p><strong>Penyusun:</strong> Guru Matematika Kelas 1<br>
+      <strong>Instansi:</strong> SD GLOBAL MANDIRI PATROL<br>
+      <strong>Mata Pelajaran:</strong> Matematika (Fase A / Kelas 1)<br>
+      <strong>Tahun:</strong> 2026</p>
+      <hr style="margin:12px 0; border:none; border-top:1px solid #e2e8f0;">
+      <p><strong>Referensi Materi & Aset:</strong></p>
+      <ul style="padding-left:18px; line-height:1.6; font-size:0.92rem;">
+        <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Buku Panduan Guru & Siswa Matematika untuk SD/MI Kelas I</em>. Jakarta: Pusat Perbukuan.</li>
+        <li>Ilustrasi Vektor SVG & Audio Sintesis Web Speech API (Lisensi Edukasi Mandiri).</li>
+      </ul>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-primary" onclick="closeModal('profilModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- VOICE NARRATION (WEB SPEECH API) ---
+    let voiceEnabled = true;
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      if (voiceEnabled) {
+        btn.textContent = '🔊 Suara ON';
+        btn.className = 'btn btn-secondary';
+        speak('Suara pemandu diaktifkan.');
+      } else {
+        btn.textContent = '🔇 Suara OFF';
+        btn.className = 'btn btn-light';
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // --- NAVIGATION & MODALS ---
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (screenId === 'menuScreen') {
+        speak('Selamat datang di Peta Belajar! Silakan pilih pos petualanganmu.');
+      } else if (screenId === 'materiScreen') {
+        switchMateriTab(1);
+      } else if (screenId === 'bermainScreen') {
+        switchGameTab(1);
+      } else if (screenId === 'rangkumanScreen') {
+        speak('Mari kita baca rangkuman pelajaran hari ini.');
+      }
+    }
+
+    function startAdventure() {
+      speak('Halo anak hebat SD Global Mandiri Patrol! Selamat datang di Petualangan Mengenal Posisi Benda.');
+      goToScreen('menuScreen');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // --- POS 1: MATERI LOGIC ---
+    let currentMateriTab = 1;
+
+    function switchMateriTab(tabNum) {
+      currentMateriTab = tabNum;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('tabBtn' + i).classList.toggle('active', i === tabNum);
+        document.getElementById('materiSub' + i).classList.toggle('active', i === tabNum);
+      }
+      document.getElementById('materiPageIndicator').textContent = `Halaman ${tabNum} dari 3`;
+
+      if (tabNum === 1) {
+        speak('Mengenal kanan dan kiri. Tangan kanan Gema memegang pensil, tangan kiri Gema memegang buku.');
+      } else if (tabNum === 2) {
+        speak('Mengenal depan dan belakang. Papan tulis ada di depan Manda, sedangkan rak buku ada di belakang Manda.');
+      } else if (tabNum === 3) {
+        speak('Ayo klik benda di sekitar meja guru untuk mengetahui posisinya.');
+      }
+    }
+
+    function prevMateriTab() {
+      if (currentMateriTab > 1) switchMateriTab(currentMateriTab - 1);
+      else goToScreen('menuScreen');
+    }
+
+    function nextMateriTab() {
+      if (currentMateriTab < 3) switchMateriTab(currentMateriTab + 1);
+      else goToScreen('bermainScreen');
+    }
+
+    function highlightHand(side) {
+      const rightEl = document.getElementById('gemaRightHand');
+      const leftEl = document.getElementById('gemaLeftHand');
+      rightEl.classList.remove('highlight-pulse');
+      leftEl.classList.remove('highlight-pulse');
+
+      if (side === 'right') {
+        rightEl.classList.add('highlight-pulse');
+        speak('Ini adalah tangan kanan Gema, memegang pensil.');
+      } else {
+        leftEl.classList.add('highlight-pulse');
+        speak('Ini adalah tangan kiri Gema, memegang buku.');
+      }
+    }
+
+    function highlightFrontBack(dir) {
+      const frontEl = document.getElementById('objDepan');
+      const backEl = document.getElementById('objBelakang');
+      frontEl.classList.remove('highlight-pulse');
+      backEl.classList.remove('highlight-pulse');
+
+      if (dir === 'front') {
+        frontEl.classList.add('highlight-pulse');
+        speak('Papan tulis berada di depan Manda, searah pandangan matanya.');
+      } else {
+        backEl.classList.add('highlight-pulse');
+        speak('Rak buku berada di belakang Manda, di sisi punggungnya.');
+      }
+    }
+
+    function explainClassObj(obj) {
+      const box = document.getElementById('classObjResult');
+      const explanations = {
+        vas: '🌸 Vas Bunga berada di SEBELAH KIRI Meja Guru.',
+        pensil: '✏️ Tempat Pensil berada di SEBELAH KANAN Meja Guru.',
+        kursi: '🪑 Kursi Murid berada di DEPAN Meja Guru.',
+        papan: '🟩 Papan Tulis berada di BELAKANG Meja Guru.'
+      };
+      box.textContent = explanations[obj];
+      speak(explanations[obj]);
+    }
+
+    // --- POS 2: BERMAIN LOGIC ---
+    function switchGameTab(tabNum) {
+      for (let i = 1; i <= 2; i++) {
+        document.getElementById('gameTab' + i).classList.toggle('active', i === tabNum);
+        document.getElementById('gameSub' + i).classList.toggle('active', i === tabNum);
+      }
+      if (tabNum === 1) {
+        speak('Misi satu. Bantu Manda merapikan meja belajar! Klik benda lalu klik kotak posisi yang tepat.');
+      } else {
+        loadParkMission();
+      }
+    }
+
+    // Mission 1: Desk
+    let selectedDeskItem = null;
+    let selectedDeskTarget = null;
+    let placedCount = 0;
+
+    function selectDeskItem(itemKey, targetZone) {
+      document.querySelectorAll('.draggable-item').forEach(el => el.classList.remove('selected'));
+      document.getElementById('item-' + itemKey).classList.add('selected');
+      selectedDeskItem = itemKey;
+      selectedDeskTarget = targetZone;
+      speak('Kamu memilih ' + itemKey + '. Sekarang klik kotak posisi yang tepat!');
+    }
+
+    function placeDeskItem(zoneKey) {
+      if (!selectedDeskItem) {
+        speak('Pilih dulu salah satu benda di atas!');
+        return;
+      }
+      if (selectedDeskTarget === zoneKey) {
+        const zoneEl = document.getElementById('zone-' + zoneKey);
+        const itemEl = document.getElementById('item-' + selectedDeskItem);
+        const labels = {
+          lampu: '🛋️ Lampu Belajar (Kiri)',
+          buku: '📗 Buku Tulis (Kanan)',
+          penghapus: '🧼 Penghapus (Depan)'
+        };
+        zoneEl.innerHTML = `<strong>✅ ${labels[selectedDeskItem]}</strong>`;
+        zoneEl.classList.add('filled');
+        itemEl.classList.remove('selected');
+        itemEl.classList.add('placed');
+
+        placedCount++;
+        selectedDeskItem = null;
+        selectedDeskTarget = null;
+
+        if (placedCount === 3) {
+          document.getElementById('deskStatus').textContent = '🎉 Hebat! Semua benda sudah rapi di tempatnya! (3 / 3)';
+          speak('Hebat sekali! Semua benda sudah rapi di meja belajar Manda!');
+        } else {
+          document.getElementById('deskStatus').textContent = `Bagus! Lanjutkan! (${placedCount} / 3 Benda Terpasang)`;
+          speak('Tepat sekali! Ayo lanjutkan.');
+        }
+      } else {
+        speak('Ups, belum tepat! Perhatikan lagi petunjuk arah kiri, kanan, atau depan.');
+      }
+    }
+
+    function resetDeskGame() {
+      selectedDeskItem = null;
+      selectedDeskTarget = null;
+      placedCount = 0;
+      document.querySelectorAll('.draggable-item').forEach(el => el.classList.remove('selected', 'placed'));
+
+      const zLeft = document.getElementById('zone-left');
+      zLeft.classList.remove('filled');
+      zLeft.innerHTML = '<strong>⬅️ KIRI MEJA</strong><small>Letakkan Lampu Belajar di sini</small>';
+
+      const zRight = document.getElementById('zone-right');
+      zRight.classList.remove('filled');
+      zRight.innerHTML = '<strong>KANAN MEJA ➡️</strong><small>Letakkan Buku Tulis di sini</small>';
+
+      const zFront = document.getElementById('zone-front');
+      zFront.classList.remove('filled');
+      zFront.innerHTML = '<strong>⬇️ DEPAN MEJA</strong><small>Letakkan Penghapus di sini</small>';
+
+      document.getElementById('deskStatus').textContent = 'Ayo mulai merapikan mejanya! (0 / 3 Benda Terpasang)';
+    }
+
+    // Mission 2: Park
+    const parkMissions = [
+      { prompt: 'Klik benda yang berada di SEBELAH KIRI pohon!', valid: ['kupu', 'tas'] },
+      { prompt: 'Klik hewan atau benda yang berada di SEBELAH KANAN pohon!', valid: ['kucing', 'bola'] }
+    ];
+    let currentParkIdx = 0;
+
+    function loadParkMission() {
+      const m = parkMissions[currentParkIdx];
+      document.getElementById('parkPrompt').textContent = m.prompt;
+      document.getElementById('parkFeedback').textContent = 'Sentuh gambar pada taman sesuai perintah di atas!';
+      speak(m.prompt);
+    }
+
+    function repeatParkPrompt() {
+      speak(parkMissions[currentParkIdx].prompt);
+    }
+
+    function checkParkAnswer(choice) {
+      const m = parkMissions[currentParkIdx];
+      const fb = document.getElementById('parkFeedback');
+      if (m.valid.includes(choice)) {
+        fb.style.color = '#047857';
+        fb.textContent = '🎉 Benar sekali! Kamu jeli melihat posisi benda di taman!';
+        speak('Benar sekali! Hebat!');
+        currentParkIdx = (currentParkIdx + 1) % parkMissions.length;
+        setTimeout(loadParkMission, 2200);
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = '❌ Kurang tepat, coba perhatikan lagi sisi kiri dan kanan pohon ya!';
+        speak('Kurang tepat, coba perhatikan lagi sisi kiri dan kanan pohon.');
+      }
+    }
+
+    // --- POS 3: SUMMARY ---
+    function readSummary() {
+      speak('Rangkuman pelajaran. Satu, arah kanan adalah sisi tubuh tempat tangan kanan berada. Dua, arah kiri berlawanan dengan tangan kanan. Tiga, arah depan menghadap ke wajah kita. Empat, arah belakang berada di sisi punggung kita.');
+    }
+
+    // --- POS 4: QUIZ LOGIC ---
+    const quizData = [
+      {
+        q: '1. Tangan yang biasa kita gunakan untuk menulis dan bersalaman adalah tangan ...',
+        options: ['Kiri', 'Kanan', 'Belakang'],
+        answer: 1,
+        explanation: 'Tangan kanan adalah sisi tubuh yang biasa kita gunakan untuk menulis, makan, dan bersalaman.'
+      },
+      {
+        q: '2. Manda berdiri menghadap ke papan tulis. Papan tulis berada di ... Manda.',
+        options: ['Depan', 'Belakang', 'Samping kiri'],
+        answer: 0,
+        explanation: 'Karena wajah Manda menghadap ke papan tulis, maka papan tulis berada di depan Manda.'
+      },
+      {
+        q: '3. Kita menggendong tas ransel sekolah di bagian ... tubuh kita.',
+        options: ['Depan', 'Kanan', 'Belakang'],
+        answer: 2,
+        explanation: 'Tas ransel digendong di punggung, yaitu bagian belakang tubuh kita.'
+      },
+      {
+        q: '4. Sisi tubuh yang berlawanan arah dengan tangan kanan adalah sisi ...',
+        options: ['Depan', 'Kiri', 'Atas'],
+        answer: 1,
+        explanation: 'Sisi kiri selalu berlawanan arah dengan sisi kanan.'
+      },
+      {
+        q: '5. Di meja belajar, buku tulis diletakkan di sebelah kanan meja dan lampu di sebelah kiri meja. Benda yang berada di sebelah kanan meja adalah ...',
+        options: ['Lampu belajar', 'Buku tulis', 'Kursi'],
+        answer: 1,
+        explanation: 'Sesuai keterangan, buku tulis berada di sebelah kanan meja.'
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+
+    function startQuiz() {
+      qIndex = 0;
+      score = 0;
+      goToScreen('kuisScreen');
+      document.getElementById('quizBody').style.display = 'block';
+      document.getElementById('quizResult').style.display = 'none';
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const item = quizData[qIndex];
+      document.getElementById('quizProgressBadge').textContent = `SOAL ${qIndex + 1} DARI ${quizData.length}`;
+      document.getElementById('liveScore').textContent = score;
+      document.getElementById('questionText').textContent = item.q;
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('nextQuestionBtn').style.display = 'none';
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = `${['A', 'B', 'C'][idx]}. ${optText}`;
+        btn.onclick = () => selectAnswer(idx, btn);
+        container.appendChild(btn);
+      });
+
+      speak(item.q);
+    }
+
+    function speakCurrentQuestion() {
+      speak(quizData[qIndex].q);
+    }
+
+    function selectAnswer(selectedIdx, btnEl) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = quizData[qIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedback');
+      fb.style.display = 'block';
+
+      if (selectedIdx === item.answer) {
+        btnEl.classList.add('correct');
+        score += 20;
+        document.getElementById('liveScore').textContent = score;
+        fb.style.background = '#d1fae5';
+        fb.style.color = '#065f46';
+        fb.textContent = `🎉 Hebat! Jawabanmu benar. ${item.explanation}`;
+        speak('Hebat! Jawabanmu benar. ' + item.explanation);
+      } else {
+        btnEl.classList.add('wrong');
+        allBtns[item.answer].classList.add('correct');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `💡 Belum tepat. ${item.explanation}`;
+        speak('Belum tepat. ' + item.explanation);
+      }
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (qIndex === quizData.length - 1) ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ▶️';
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < quizData.length) {
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizBody').style.display = 'none';
+      const resBox = document.getElementById('quizResult');
+      resBox.style.display = 'block';
+
+      const correctTotal = score / 20;
+      document.getElementById('finalScoreText').textContent = score;
+      document.getElementById('finalCorrectCount').textContent = `Benar ${correctTotal} dari ${quizData.length} soal`;
+
+      let msg = '';
+      if (score === 100) {
+        msg = 'Luar biasa! Kamu Juara Posisi Benda SD Global Mandiri Patrol!';
+        document.getElementById('starRating').textContent = '⭐⭐⭐⭐⭐';
+      } else if (score >= 60) {
+        msg = 'Bagus sekali! Terus berlatih agar semakin mahir!';
+        document.getElementById('starRating').textContent = '⭐⭐⭐⭐';
+      } else {
+        msg = 'Tetap semangat! Ayo pelajari kembali Pos 1 lalu coba kuisnya lagi!';
+        document.getElementById('starRating').textContent = '⭐⭐⭐';
+      }
+      document.getElementById('finalMessage').textContent = msg;
+      speak(`Kuis selesai! Nilai kamu ${score}. ${msg}`);
+    }
+  </script>
+</body>
+</html>
