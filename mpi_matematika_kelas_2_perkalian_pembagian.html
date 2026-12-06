@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Matematika Kelas 2 - SD Global Mandiri Patrol</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --secondary: #0284c7;
+      --secondary-dark: #0369a1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --amber: #f59e0b;
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffedd5 0%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #ea580c, #f97316);
+      color: #ffffff;
+      padding: 14px 22px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-info h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-info p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn-white { background: #ffffff; color: var(--primary-dark); }
+    .btn-white:hover { background: #fff7ed; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #ffffff; }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border: 3px solid #fed7aa;
+      animation: popIn 0.3s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      text-align: center;
+      padding: 28px 16px;
+      background: radial-gradient(circle at top, #fff7ed, #ffffff);
+      border-radius: 20px;
+      border: 2px dashed #fdba74;
+    }
+
+    .hero h2 {
+      font-size: 2.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 600px;
+      margin: 0 auto 18px;
+      line-height: 1.5;
+    }
+
+    .emoji-banner {
+      font-size: 2.8rem;
+      letter-spacing: 12px;
+      margin: 14px 0 22px;
+    }
+
+    /* 8-Card Main Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      background: #fff7ed;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14);
+    }
+
+    .menu-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .menu-card strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .menu-card span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Petunjuk List */
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .guide-list li {
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--secondary);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .tip-box {
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-weight: 600;
+      color: #92400e;
+      margin-top: 14px;
+    }
+
+    /* Tujuan List */
+    .goal-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .goal-list li {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    /* Visual Concept Cards (Materi 1 & 2) */
+    .visual-stage {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .groups-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 16px 0;
+    }
+
+    .group-box {
+      background: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .math-equation {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 14px;
+      margin: 10px 0;
+    }
+
+    .story-card {
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .story-card h3 {
+      color: var(--secondary-dark);
+      margin-bottom: 8px;
+    }
+
+    /* Tantangan Berhitung (Game) */
+    .game-box {
+      background: #f8fafc;
+      border: 3px solid #bae6fd;
+      border-radius: 22px;
+      padding: 24px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .game-visual {
+      font-size: 2rem;
+      margin: 14px 0;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px dashed #7dd3fc;
+    }
+
+    .game-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .choice-pill {
+      background: #ffffff;
+      border: 3px solid var(--secondary);
+      color: var(--secondary-dark);
+      border-radius: 16px;
+      padding: 12px 24px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .choice-pill:hover {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    /* Rangkuman Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .summary-card {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    /* Kuis Evaluasi */
+    .quiz-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fff7ed;
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px dashed #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-info">
+        <h1>🌟 MPI MATEMATIKA</h1>
+        <p>SD GLOBAL MANDIRI PATROL · KELAS II</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white" onclick="goScreen('menuScreen')">⌂ Beranda</button>
+        <button class="btn btn-amber" id="soundBtn" onclick="toggleVoice()">🔊 Suara ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0. COVER SCREEN -->
+    <section id="coverScreen" class="screen active">
+      <div class="hero">
+        <span class="tag">🧮 MEDIA PEMBELAJARAN INTERAKTIF</span>
+        <h2>Petualangan Perkalian & Pembagian</h2>
+        <p>Belajar berhitung jadi seru! Ayo pecahkan masalah sehari-hari bersama.</p>
+        <div class="emoji-banner">🍎 🍬 ✏️ 🧺</div>
+        <p style="font-weight:700; color:var(--primary-dark); margin-bottom:20px;">
+          SD GLOBAL MANDIRI PATROL<br>Kelas II · Mata Pelajaran Matematika
+        </p>
+        <button class="btn btn-primary" style="font-size:1.2rem; padding:15px 34px;" onclick="startApp()">
+          MULAI BELAJAR 🚀
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. MENU UTAMA -->
+    <section id="menuScreen" class="screen">
+      <span class="tag">HALO, TEMAN MATEMATIKA!</span>
+      <h2>Mau belajar apa hari ini? 😊</h2>
+      <p style="color:var(--muted); margin-top:4px;">Pilih salah satu menu di bawah ini.</p>
+
+      <div class="menu-grid">
+        <div class="menu-card" onclick="goScreen('petunjukScreen')">
+          <div class="icon">🧭</div>
+          <strong>Petunjuk</strong>
+          <span>Cara menggunakan aplikasi</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('tujuanScreen')">
+          <div class="icon">🎯</div>
+          <strong>Tujuan Belajar</strong>
+          <span>Apa yang akan kita kuasai?</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('materi1Screen')">
+          <div class="icon">🍎</div>
+          <strong>Materi Perkalian</strong>
+          <span>Penjumlahan berulang</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('materi2Screen')">
+          <div class="icon">🍬</div>
+          <strong>Materi Pembagian</strong>
+          <span>Membagi sama banyak</span>
+        </div>
+        <div class="menu-card" onclick="openGameScreen()">
+          <div class="icon">🎮</div>
+          <strong>Permainan</strong>
+          <span>Berlatih sambil bermain</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('rangkumanScreen')">
+          <div class="icon">📚</div>
+          <strong>Rangkuman</strong>
+          <span>Ingat kembali pelajaran</span>
+        </div>
+        <div class="menu-card" onclick="startQuiz()">
+          <div class="icon">🏆</div>
+          <strong>Kuis Evaluasi</strong>
+          <span>Uji kemampuanmu</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('profilScreen')">
+          <div class="icon">👩‍🏫</div>
+          <strong>Profil & Referensi</strong>
+          <span>Tentang media ini</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PETUNJUK PENGGUNAAN -->
+    <section id="petunjukScreen" class="screen">
+      <h2>🧭 Petunjuk Penggunaan</h2>
+      <ul class="guide-list">
+        <li><strong>1.</strong> Tekan tombol <strong>Beranda</strong> untuk kembali ke menu utama.</li>
+        <li><strong>2.</strong> Pilih materi untuk membaca dan melihat contoh.</li>
+        <li><strong>3.</strong> Ikuti permainan dengan memilih jawaban atau mengisi hasil hitungan.</li>
+        <li><strong>4.</strong> Kerjakan semua soal kuis sampai selesai.</li>
+        <li><strong>5.</strong> Lihat skor dan baca umpan balik jawabanmu.</li>
+      </ul>
+      <div class="tip-box">
+        💡 Bacalah soal dengan teliti. Kamu boleh mengulang materi dan kuis kapan saja.
+      </div>
+      <div class="footer-bar">
+        <button class="btn btn-primary" onclick="goScreen('menuScreen')">Mengerti 👍</button>
+      </div>
+    </section>
+
+    <!-- 3. TUJUAN PEMBELAJARAN -->
+    <section id="tujuanScreen" class="screen">
+      <h2>🎯 Tujuan Pembelajaran</h2>
+      <p style="margin-top:10px; font-size:1.05rem;">
+        <strong>Tujuan:</strong> Murid dapat menyelesaikan masalah sehari-hari yang berkaitan dengan perkalian dan pembagian.
+      </p>
+      <h3 style="margin-top:18px; color:var(--primary-dark);">Setelah belajar, aku dapat:</h3>
+      <ul class="goal-list">
+        <li>✅ Menjelaskan perkalian sebagai penjumlahan berulang.</li>
+        <li>✅ Memahami pembagian sebagai kegiatan membagi sama banyak.</li>
+        <li>✅ Memilih operasi hitung yang sesuai dengan soal cerita.</li>
+        <li>✅ Menyelesaikan masalah perkalian dan pembagian dalam kehidupan sehari-hari.</li>
+      </ul>
+      <p style="font-weight:700; color:var(--secondary-dark);">Ayo belajar dengan semangat. Kamu pasti bisa!</p>
+      <div class="footer-bar">
+        <button class="btn btn-white" onclick="goScreen('menuScreen')">Kembali ke Menu</button>
+        <button class="btn btn-primary" onclick="goScreen('materi1Screen')">Mulai Materi Perkalian →</button>
+      </div>
+    </section>
+
+    <!-- 4. MATERI 1: PERKALIAN -->
+    <section id="materi1Screen" class="screen">
+      <span class="tag">MATERI 1</span>
+      <h2>🍎 Mengenal Perkalian</h2>
+      <p style="margin-top:8px; font-size:1.08rem;">
+        Perkalian adalah <strong>penjumlahan berulang</strong> dari bilangan yang sama.
+      </p>
+
+      <div class="visual-stage">
+        <div class="groups-row">
+          <div class="group-box">🍎 🍎 🍎</div>
+          <div class="group-box">🍎 🍎 🍎</div>
+          <div class="group-box">🍎 🍎 🍎</div>
+        </div>
+        <p style="font-size:1.05rem; margin-bottom:8px;">
+          Ada <strong>3 kelompok</strong>. Setiap kelompok berisi <strong>3 apel</strong>.
+        </p>
+        <div class="math-equation">
+          3 + 3 + 3 = 9 &nbsp;|&nbsp; 3 × 3 = 9
+        </div>
+        <p style="color:#92400e; font-weight:600; margin-top:8px;">
+          Ingat: perkalian membantu kita menghitung beberapa kelompok yang jumlah anggotanya sama.
+        </p>
+      </div>
+
+      <div class="story-card">
+        <h3>📖 Contoh dalam kehidupan sehari-hari</h3>
+        <p style="line-height:1.6; font-size:1.03rem;">
+          Rani memiliki <strong>4 kantong</strong>. Setiap kantong berisi <strong>5 kelereng</strong>.<br>
+          Jumlah kelereng Rani adalah 4 × 5 = <strong>20 kelereng</strong>.
+        </p>
+      </div>
+
+      <div class="footer-bar">
+        <button class="btn btn-white" onclick="goScreen('menuScreen')">⌂ Menu Utama</button>
+        <button class="btn btn-primary" onclick="goScreen('materi2Screen')">Lanjut ke Pembagian →</button>
+      </div>
+    </section>
+
+    <!-- 5. MATERI 2: PEMBAGIAN -->
+    <section id="materi2Screen" class="screen">
+      <span class="tag">MATERI 2</span>
+      <h2>🍬 Mengenal Pembagian</h2>
+      <p style="margin-top:8px; font-size:1.08rem;">
+        Pembagian adalah kegiatan <strong>membagi benda menjadi beberapa kelompok sama banyak</strong>.
+      </p>
+
+      <div class="visual-stage">
+        <div class="groups-row">
+          <div class="group-box">👧<br>🍬🍬🍬</div>
+          <div class="group-box">👦<br>🍬🍬🍬</div>
+          <div class="group-box">👧<br>🍬🍬🍬</div>
+        </div>
+        <p style="font-size:1.05rem; margin-bottom:8px;">
+          Ada <strong>9 permen</strong> dibagikan kepada <strong>3 anak</strong> sama banyak.
+        </p>
+        <div class="math-equation" style="background:var(--secondary);">
+          9 ÷ 3 = 3
+        </div>
+        <p style="font-size:1.05rem; font-weight:700; margin-top:6px;">
+          Setiap anak mendapat <strong>3 permen</strong>.
+        </p>
+        <p style="color:#92400e; font-weight:600; margin-top:6px;">
+          Ingat: pembagian digunakan saat kita membagikan benda secara adil atau sama banyak.
+        </p>
+      </div>
+
+      <div class="story-card">
+        <h3>📖 Contoh dalam kehidupan sehari-hari</h3>
+        <p style="line-height:1.6; font-size:1.03rem;">
+          Pak Guru memiliki <strong>20 pensil</strong>. Pensil dibagikan kepada <strong>5 murid</strong> sama banyak.<br>
+          Setiap murid mendapat 20 ÷ 5 = <strong>4 pensil</strong>.
+        </p>
+      </div>
+
+      <div class="footer-bar">
+        <button class="btn btn-white" onclick="goScreen('materi1Screen')">← Materi Perkalian</button>
+        <button class="btn btn-success" onclick="openGameScreen()">Ayo Bermain! 🎮</button>
+      </div>
+    </section>
+
+    <!-- 6. AKTIVITAS INTERAKTIF: TANTANGAN BERHITUNG -->
+    <section id="gameScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="tag">AKTIVITAS INTERAKTIF</span>
+          <h2>🎮 Tantangan Berhitung</h2>
+        </div>
+        <div style="font-weight:800; color:var(--primary-dark);">
+          Bintang Terkumpul: <span id="gameStars">0</span> ⭐
+        </div>
+      </div>
+
+      <div class="game-box">
+        <p id="gameQuestion" style="font-size:1.2rem; font-weight:700; line-height:1.5;">
+          Soal cerita akan muncul di sini...
+        </p>
+        <div id="gameVisual" class="game-visual">🍎🍎🍎 &nbsp; 🍎🍎🍎</div>
+        <div id="gameOptions" class="game-options"></div>
+        <p id="gameFeedback" style="font-weight:800; font-size:1.08rem; margin-top:16px;"></p>
+
+        <div style="margin-top:18px;">
+          <button class="btn btn-secondary" onclick="nextGameChallenge()">Soal Berikutnya ↻</button>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <button class="btn btn-white" onclick="goScreen('menuScreen')">⌂ Menu Utama</button>
+        <button class="btn btn-primary" onclick="goScreen('rangkumanScreen')">Lihat Rangkuman 📚</button>
+      </div>
+    </section>
+
+    <!-- 7. RANGKUMAN -->
+    <section id="rangkumanScreen" class="screen">
+      <h2>📚 Rangkuman</h2>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Perkalian ✖️</h3>
+          <p style="margin-top:8px; line-height:1.6;">
+            Perkalian adalah penjumlahan berulang.<br>
+            <strong>Contoh:</strong> 3 × 4 = 4 + 4 + 4 = <strong>12</strong>.
+          </p>
+        </div>
+        <div class="summary-card" style="background:#f0f9ff; border-color:#7dd3fc;">
+          <h3>Pembagian ➗</h3>
+          <p style="margin-top:8px; line-height:1.6;">
+            Pembagian adalah membagi benda sama banyak.<br>
+            <strong>Contoh:</strong> 12 ÷ 4 = <strong>3</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <h3>🌟 Dalam kehidupan sehari-hari</h3>
+        <ul style="padding-left:20px; margin-top:8px; line-height:1.7;">
+          <li><strong>Perkalian:</strong> menghitung jumlah benda dalam beberapa kelompok.</li>
+          <li><strong>Pembagian:</strong> membagikan benda kepada beberapa orang sama banyak.</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        Baca soal dengan teliti, tentukan apakah menggunakan perkalian atau pembagian, lalu hitung jawabannya.
+      </div>
+
+      <div class="footer-bar">
+        <button class="btn btn-white" onclick="goScreen('menuScreen')">⌂ Menu Utama</button>
+        <button class="btn btn-success" onclick="startQuiz()">Siap mengerjakan kuis? 🏆</button>
+      </div>
+    </section>
+
+    <!-- 8. KUIS EVALUASI -->
+    <section id="kuisScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="tag">EVALUASI PEMBELAJARAN</span>
+          <h2>🏆 Kuis Matematika</h2>
+        </div>
+        <div style="font-weight:800; font-size:1.1rem; color:var(--primary-dark);">
+          Skor: <span id="quizScore">0</span>
+        </div>
+      </div>
+
+      <div id="quizPlayArea" class="quiz-box">
+        <p id="quizNumber" style="font-weight:700; color:var(--muted); margin-bottom:8px;">Soal 1 dari 5</p>
+        <h3 id="quizText" style="font-size:1.22rem; line-height:1.5; margin-bottom:12px;">Pertanyaan kuis...</h3>
+        <div id="quizChoices"></div>
+        <div id="quizFeedback" style="margin-top:16px; padding:14px; border-radius:12px; font-weight:700; display:none;"></div>
+        <div style="text-align:right; margin-top:16px;">
+          <button class="btn btn-primary" id="quizNextBtn" style="display:none;" onclick="nextQuiz()">Lanjut →</button>
+        </div>
+      </div>
+
+      <div id="quizFinishArea" class="quiz-box" style="display:none; text-align:center;">
+        <span class="tag">HASIL EVALUASI</span>
+        <h2>Kuis Matematika Selesai! 🎉</h2>
+        <div id="finalScoreBig" style="font-size:3.5rem; font-weight:900; color:var(--primary); margin:12px 0;">100</div>
+        <p id="finalFeedbackMsg" style="font-size:1.1rem; font-weight:700; color:var(--success); margin-bottom:20px;"></p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn btn-primary" onclick="goScreen('menuScreen')">⌂ Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PROFIL & REFERENSI -->
+    <section id="profilScreen" class="screen">
+      <h2>👩‍🏫 Referensi & Profil Pengembang</h2>
+
+      <div style="background:#fff7ed; border:2px solid #fdba74; border-radius:18px; padding:20px; margin:16px 0; line-height:1.8;">
+        <p><strong>Pengembang:</strong> Guru Matematika</p>
+        <p><strong>Satuan Pendidikan:</strong> SD GLOBAL MANDIRI PATROL</p>
+        <p><strong>Mata Pelajaran:</strong> Matematika</p>
+        <p><strong>Sasaran:</strong> Murid Kelas II Sekolah Dasar</p>
+        <p><strong>Materi:</strong> Perkalian dan Pembagian</p>
+      </div>
+
+      <h3>📚 Referensi</h3>
+      <ul class="guide-list">
+        <li>Buku Matematika SD Kelas II.</li>
+        <li>Capaian Pembelajaran Matematika Fase A.</li>
+        <li>Contoh permasalahan dalam kehidupan sehari-hari.</li>
+      </ul>
+
+      <p style="font-weight:600; color:var(--muted); margin-top:10px;">
+        Media ini dikembangkan untuk membantu murid belajar matematika dengan cara yang menyenangkan.
+      </p>
+
+      <div class="footer-bar">
+        <button class="btn btn-primary" onclick="goScreen('menuScreen')">Kembali ke Menu</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © MPI Matematika Kelas II · SD GLOBAL MANDIRI PATROL<br>
+    Belajar, Berlatih, dan Bertumbuh Bersama 🌈
+  </footer>
+
+  <script>
+    // --- WEB SPEECH API ---
+    let voiceActive = true;
+
+    function toggleVoice() {
+      voiceActive = !voiceActive;
+      const btn = document.getElementById('soundBtn');
+      if (voiceActive) {
+        btn.textContent = '🔊 Suara ON';
+        speak('Suara diaktifkan.');
+      } else {
+        btn.textContent = '🔇 Suara OFF';
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text) {
+      if (!voiceActive || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    }
+
+    // --- NAVIGATION ---
+    function goScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startApp() {
+      speak('Halo teman matematika SD Global Mandiri Patrol! Ayo belajar perkalian dan pembagian.');
+      goScreen('menuScreen');
+    }
+
+    // --- TANTANGAN BERHITUNG (GAME) ---
+    const challenges = [
+      {
+        q: 'Ibu meletakkan 4 piring di meja. Setiap piring berisi 2 kue donat. Berapa jumlah semua donat?',
+        vis: '🍩🍩 &nbsp; 🍩🍩 &nbsp; 🍩🍩 &nbsp; 🍩🍩',
+        options: ['6 donat', '8 donat', '10 donat'],
+        ans: 1,
+        hint: '4 piring × 2 donat = 8 donat.'
+      },
+      {
+        q: 'Budi memiliki 12 buah jeruk. Jeruk itu dibagikan kepada 4 temannya sama banyak. Berapa jeruk yang diterima setiap teman?',
+        vis: '🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊 ➔ 4 Anak',
+        options: ['3 jeruk', '4 jeruk', '6 jeruk'],
+        ans: 0,
+        hint: '12 jeruk ÷ 4 anak = 3 jeruk.'
+      },
+      {
+        q: 'Di kelas ada 3 kotak pensil. Setiap kotak berisi 5 pensil warna. Berapa jumlah seluruh pensil warna?',
+        vis: '✏️✏️✏️✏️✏️ &nbsp; ✏️✏️✏️✏️✏️ &nbsp; ✏️✏️✏️✏️✏️',
+        options: ['8 pensil', '15 pensil', '20 pensil'],
+        ans: 1,
+        hint: '3 kotak × 5 pensil = 15 pensil.'
+      },
+      {
+        q: 'Siti mempunyai 10 permen. Permen tersebut dimasukkan ke dalam 2 plastik sama banyak. Berapa isi setiap plastik?',
+        vis: '🍬🍬🍬🍬🍬 &nbsp; | &nbsp; 🍬🍬🍬🍬🍬',
+        options: ['4 permen', '5 permen', '8 permen'],
+        ans: 1,
+        hint: '10 permen ÷ 2 plastik = 5 permen.'
+      }
+    ];
+
+    let gameIdx = 0;
+    let stars = 0;
+    let gameAnswered = false;
+
+    function openGameScreen() {
+      goScreen('gameScreen');
+      loadGameChallenge();
+    }
+
+    function loadGameChallenge() {
+      gameAnswered = false;
+      const item = challenges[gameIdx];
+      document.getElementById('gameQuestion').textContent = item.q;
+      document.getElementById('gameVisual').innerHTML = item.vis;
+      document.getElementById('gameFeedback').textContent = '';
+
+      const wrap = document.getElementById('gameOptions');
+      wrap.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'choice-pill';
+        b.textContent = opt;
+        b.onclick = () => answerGame(i);
+        wrap.appendChild(b);
+      });
+      speak(item.q);
+    }
+
+    function answerGame(choice) {
+      if (gameAnswered) return;
+      const item = challenges[gameIdx];
+      const fb = document.getElementById('gameFeedback');
+
+      if (choice === item.ans) {
+        gameAnswered = true;
+        stars++;
+        document.getElementById('gameStars').textContent = stars;
+        fb.style.color = '#16a34a';
+        fb.textContent = `🎉 Hebat! Jawabanmu benar! (${item.hint})`;
+        speak('Hebat! Jawabanmu benar! ' + item.hint);
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = '💡 Belum tepat, coba hitung lagi kelompok bendanya ya!';
+        speak('Belum tepat, coba hitung lagi ya.');
+      }
+    }
+
+    function nextGameChallenge() {
+      gameIdx = (gameIdx + 1) % challenges.length;
+      loadGameChallenge();
+    }
+
+    // --- KUIS EVALUASI ---
+    const quizList = [
+      {
+        q: '1. Bentuk perkalian dari penjumlahan berulang 4 + 4 + 4 adalah ...',
+        options: ['3 × 4', '4 × 4', '3 + 4'],
+        ans: 0,
+        exp: 'Ada 3 bilangan 4 yang dijumlahkan berulang, sehingga bentuk perkaliannya adalah 3 × 4.'
+      },
+      {
+        q: '2. Rani memiliki 4 kantong. Setiap kantong berisi 5 kelereng. Jumlah seluruh kelereng Rani adalah ...',
+        options: ['9 kelereng', '15 kelereng', '20 kelereng'],
+        ans: 2,
+        exp: '4 kantong × 5 kelereng = 20 kelereng.'
+      },
+      {
+        q: '3. Ibu membagikan 12 kue kepada 3 anak sama banyak. Banyak kue yang diterima setiap anak adalah ...',
+        options: ['3 kue', '4 kue', '6 kue'],
+        ans: 1,
+        exp: '12 ÷ 3 = 4 kue untuk setiap anak.'
+      },
+      {
+        q: '4. Operasi hitung yang digunakan saat kita membagikan benda kepada beberapa teman secara adil adalah ...',
+        options: ['Perkalian', 'Pembagian', 'Pengurangan'],
+        ans: 1,
+        exp: 'Pembagian digunakan untuk membagi benda menjadi kelompok sama banyak.'
+      },
+      {
+        q: '5. Pak Guru memiliki 20 pensil dan membagikannya kepada 5 murid sama banyak. Setiap murid memperoleh ...',
+        options: ['4 pensil', '5 pensil', '10 pensil'],
+        ans: 0,
+        exp: '20 pensil ÷ 5 murid = 4 pensil.'
+      }
+    ];
+
+    let qCurrent = 0;
+    let qPoints = 0;
+    let qAnswered = false;
+
+    function startQuiz() {
+      qCurrent = 0;
+      qPoints = 0;
+      document.getElementById('quizScore').textContent = '0';
+      document.getElementById('quizFinishArea').style.display = 'none';
+      document.getElementById('quizPlayArea').style.display = 'block';
+      goScreen('kuisScreen');
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      qAnswered = false;
+      const item = quizList[qCurrent];
+      document.getElementById('quizNumber').textContent = `Soal ${qCurrent + 1} dari ${quizList.length}`;
+      document.getElementById('quizText').textContent = item.q;
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      const container = document.getElementById('quizChoices');
+      container.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = `${['A', 'B', 'C'][i]}. ${opt}`;
+        btn.onclick = () => selectQuizChoice(i, btn);
+        container.appendChild(btn);
+      });
+      speak(item.q);
+    }
+
+    function selectQuizChoice(idx, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizList[qCurrent];
+      const all = document.querySelectorAll('.quiz-option');
+      all.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedback');
+      fb.style.display = 'block';
+
+      if (idx === item.ans) {
+        btn.classList.add('correct');
+        qPoints += 20;
+        document.getElementById('quizScore').textContent = qPoints;
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#166534';
+        fb.textContent = `✅ Benar! ${item.exp}`;
+        speak('Benar! ' + item.exp);
+      } else {
+        btn.classList.add('wrong');
+        all[item.ans].classList.add('correct');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `❌ Kurang tepat. ${item.exp}`;
+        speak('Kurang tepat. ' + item.exp);
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (qCurrent === quizList.length - 1) ? 'Lihat Skor Akhir 🏆' : 'Soal Berikutnya →';
+    }
+
+    function nextQuiz() {
+      qCurrent++;
+      if (qCurrent < quizList.length) {
+        renderQuiz();
+      } else {
+        document.getElementById('quizPlayArea').style.display = 'none';
+        document.getElementById('quizFinishArea').style.display = 'block';
+        document.getElementById('finalScoreBig').textContent = qPoints;
+        const msg = qPoints >= 80
+          ? 'Luar biasa! Kamu sudah mahir perkalian dan pembagian!'
+          : 'Bagus! Ayo baca lagi rangkuman dan coba kuisnya sekali lagi!';
+        document.getElementById('finalFeedbackMsg').textContent = msg;
+        speak(`Kuis selesai! Skor akhir kamu adalah ${qPoints}. ${msg}`);
+      }
+    }
+  </script>
+</body>
+</html>
