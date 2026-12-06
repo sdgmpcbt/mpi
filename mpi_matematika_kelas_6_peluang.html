@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Matematika Kelas 6 - Peluang | SD Global Mandiri Patrol</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #0ea5e9;
+      --secondary-dark: #0284c7;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0e7ff 0%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Bar */
+    header {
+      background: linear-gradient(90deg, #312e81, #4f46e5);
+      color: #ffffff;
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(49, 46, 129, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .top-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn-light { background: #ffffff; color: var(--primary-dark); }
+    .btn-light:hover { background: #eef2ff; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #ffffff; }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-warning { background: var(--warning); color: #ffffff; }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border: 2px solid #c7d2fe;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pill {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Cover Screen */
+    .cover-box {
+      text-align: center;
+      padding: 32px 18px;
+      background: radial-gradient(circle at top, #eef2ff, #ffffff);
+      border-radius: 20px;
+      border: 2px dashed #a5b4fc;
+    }
+
+    .cover-icons {
+      font-size: 3rem;
+      letter-spacing: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cover-box h2 {
+      font-size: 2.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .cover-box p.lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      font-weight: 700;
+      color: var(--secondary-dark);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    /* Guide & Goals */
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .guide-list li {
+      background: #f8fafc;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .goal-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    .goal-box h3 {
+      color: var(--secondary-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Main Menu Grid (6 Cards) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.14);
+    }
+
+    .menu-card .icon {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-card strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .menu-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Materi Section */
+    .definition-banner {
+      background: #eef2ff;
+      border: 2px solid #c7d2fe;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 16px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .three-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .case-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    /* Probability Scale Bar */
+    .scale-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .scale-bar {
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+      margin: 14px 0 8px;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .ex-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    /* Simulation Cards */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .sim-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dice-display {
+      font-size: 3.4rem;
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      width: 110px;
+      height: 110px;
+      margin: 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .balls-jar {
+      font-size: 2.3rem;
+      background: #ffffff;
+      border: 3px solid var(--secondary);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px auto;
+      letter-spacing: 6px;
+    }
+
+    .stat-pill {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    /* Aktivitas & Evaluasi */
+    .quiz-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .choice-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .choice-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Rangkuman */
+    .summary-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .summary-list li {
+      background: #f0f9ff;
+      border-left: 5px solid var(--secondary);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px dashed #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SD GLOBAL MANDIRI PATROL</h1>
+        <p>Multimedia Pembelajaran Interaktif · Matematika KELAS VI</p>
+      </div>
+      <div class="top-btns">
+        <button class="btn btn-light" onclick="goScreen('menuScreen')">🏠 Menu Utama</button>
+        <button class="btn btn-warning" id="voiceBtn" onclick="toggleVoice()">🔊 Suara ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0. COVER / BERANDA -->
+    <section id="coverScreen" class="screen active">
+      <div class="cover-box">
+        <div class="cover-icons">🎲 🎯 🎡</div>
+        <span class="pill">MATEMATIKA KELAS 6 • KURIKULUM MERDEKA</span>
+        <h2>MENGENAL PELUANG</h2>
+        <p class="lead">Seberapa mungkin suatu kejadian terjadi?</p>
+        <div class="tagline">Belajar · Bermain · Bereksperimen</div>
+        <button class="btn btn-primary" style="font-size:1.15rem; padding:15px 34px;" onclick="startLearning()">
+          MULAI BELAJAR →
+        </button>
+        <p style="margin-top:22px; font-weight:700; color:var(--muted);">
+          🏫 SD GLOBAL MANDIRI PATROL • Tahun Ajaran 2026/2027
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. PETUNJUK PENGGUNAAN -->
+    <section id="petunjukScreen" class="screen">
+      <h2>📖 Petunjuk Penggunaan</h2>
+      <ul class="guide-list">
+        <li>👆 Pilih tombol untuk membuka bagian pembelajaran.</li>
+        <li>🔊 Tekan <strong>“Dengarkan Narasi”</strong> untuk mendengarkan penjelasan.</li>
+        <li>🎲 Gunakan simulasi untuk mencoba percobaan peluang.</li>
+        <li>✏️ Pilih jawaban pada aktivitas dan evaluasi. Baca umpan balik yang muncul.</li>
+        <li>🏠 Gunakan tombol <strong>Menu Utama</strong> untuk kembali ke daftar bagian.</li>
+      </ul>
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('coverScreen')">← Beranda</button>
+        <button class="btn btn-primary" onclick="goScreen('tujuanScreen')">Lanjut →</button>
+      </div>
+    </section>
+
+    <!-- 2. KOMPETENSI & TUJUAN PEMBELAJARAN -->
+    <section id="tujuanScreen" class="screen">
+      <h2>🎯 Kompetensi & Tujuan Pembelajaran</h2>
+
+      <div class="goal-box">
+        <h3>Capaian Pembelajaran</h3>
+        <p>Peserta didik memahami konsep peluang sederhana dan menggunakannya untuk menjelaskan kemungkinan terjadinya suatu kejadian dalam kehidupan sehari-hari.</p>
+      </div>
+
+      <div class="goal-box" style="background:#eef2ff; border-color:#c7d2fe;">
+        <h3 style="color:var(--primary-dark);">Tujuan Pembelajaran</h3>
+        <p>Murid dapat menjelaskan arti peluang sebagai ukuran kemungkinan terjadinya suatu peristiwa atau kejadian dalam kehidupan sehari-hari.</p>
+      </div>
+
+      <h3 style="margin-top:16px; color:var(--primary-dark);">Indikator Pembelajaran</h3>
+      <ul class="guide-list">
+        <li>✅ Menjelaskan pengertian peluang.</li>
+        <li>✅ Mengidentifikasi kejadian pasti, mungkin, dan mustahil.</li>
+        <li>✅ Membandingkan kemungkinan terjadinya suatu kejadian.</li>
+        <li>✅ Memberikan contoh peluang dalam kehidupan sehari-hari.</li>
+      </ul>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('petunjukScreen')">← Petunjuk</button>
+        <button class="btn btn-primary" onclick="goScreen('menuScreen')">Masuk Menu Utama →</button>
+      </div>
+    </section>
+
+    <!-- 3. MENU UTAMA -->
+    <section id="menuScreen" class="screen">
+      <h2>🏠 Menu Utama</h2>
+      <p style="color:var(--muted); margin-top:4px;">Pilih bagian pembelajaran yang ingin kamu pelajari.</p>
+
+      <div class="menu-grid">
+        <div class="menu-card" onclick="goScreen('materiScreen')">
+          <div class="icon">📚</div>
+          <strong>Materi</strong>
+          <span>Mengenal peluang</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('simulasiScreen')">
+          <div class="icon">🎲</div>
+          <strong>Simulasi</strong>
+          <span>Percobaan peluang</span>
+        </div>
+        <div class="menu-card" onclick="openAktivitas()">
+          <div class="icon">🧩</div>
+          <strong>Aktivitas</strong>
+          <span>Ayo berlatih</span>
+        </div>
+        <div class="menu-card" onclick="startEvaluasi()">
+          <div class="icon">📝</div>
+          <strong>Evaluasi</strong>
+          <span>Uji pemahaman (10 Soal)</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('rangkumanScreen')">
+          <div class="icon">💡</div>
+          <strong>Rangkuman</strong>
+          <span>Kesimpulan materi</span>
+        </div>
+        <div class="menu-card" onclick="goScreen('profilScreen')">
+          <div class="icon">🏫</div>
+          <strong>Profil & Referensi</strong>
+          <span>Informasi media</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MATERI: APA ITU PELUANG? -->
+    <section id="materiScreen" class="screen">
+      <h2>📚 Materi: Apa Itu Peluang?</h2>
+
+      <div class="definition-banner">
+        <p style="font-size:1.08rem; max-width:620px; line-height:1.6;">
+          🎯 <strong>Peluang</strong> adalah ukuran yang menunjukkan seberapa besar kemungkinan suatu peristiwa atau kejadian akan terjadi.
+        </p>
+        <button class="btn btn-warning" onclick="speakMateri()">🔊 Dengarkan Narasi</button>
+      </div>
+
+      <h3 style="margin-top:18px;">Tiga kemungkinan suatu kejadian</h3>
+      <div class="three-cases">
+        <div class="case-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <h4 style="color:#166534; margin-bottom:6px;">✅ 1. Kejadian Pasti</h4>
+          <p style="margin-bottom:8px;">Kejadian yang selalu terjadi.</p>
+          <p style="font-size:0.92rem;"><strong>Contoh:</strong> Matahari terbit dari arah timur.</p>
+        </div>
+        <div class="case-card" style="background:#fffbeb; border-color:#fde68a;">
+          <h4 style="color:#b45309; margin-bottom:6px;">🤔 2. Kejadian Mungkin</h4>
+          <p style="margin-bottom:8px;">Kejadian yang dapat terjadi, tetapi belum tentu terjadi.</p>
+          <p style="font-size:0.92rem;"><strong>Contoh:</strong> Besok turun hujan.</p>
+        </div>
+        <div class="case-card" style="background:#fef2f2; border-color:#fecaca;">
+          <h4 style="color:#b91c1c; margin-bottom:6px;">❌ 3. Kejadian Mustahil</h4>
+          <p style="margin-bottom:8px;">Kejadian yang tidak mungkin terjadi.</p>
+          <p style="font-size:0.92rem;"><strong>Contoh:</strong> Melempar dadu biasa dan mendapatkan angka 8.</p>
+        </div>
+      </div>
+
+      <div class="scale-box">
+        <h3>Memahami ukuran peluang</h3>
+        <div class="scale-bar"></div>
+        <div class="scale-labels">
+          <span style="color:#fca5a5;">0 · Mustahil</span>
+          <span style="color:#fde047;">Mungkin</span>
+          <span style="color:#6ee7b7;">1 · Pasti</span>
+        </div>
+        <p style="margin-top:12px; color:#cbd5e1; font-size:0.95rem; line-height:1.6;">
+          Nilai peluang berada antara <strong>0 dan 1</strong>. Semakin mendekati 1, semakin besar kemungkinan kejadian terjadi. Semakin mendekati 0, semakin kecil kemungkinannya.
+        </p>
+      </div>
+
+      <h3>Contoh dalam kehidupan sehari-hari</h3>
+      <div class="examples-grid">
+        <div class="ex-card">🌧️<br><strong>Hujan besok</strong><br><span style="color:#b45309; font-weight:700;">Mungkin</span></div>
+        <div class="ex-card">☀️<br><strong>Matahari terbit</strong><br><span style="color:#166534; font-weight:700;">Pasti</span></div>
+        <div class="ex-card">🐟<br><strong>Ikan hidup di darat tanpa air</strong><br><span style="color:#b91c1c; font-weight:700;">Mustahil</span></div>
+        <div class="ex-card">🎲<br><strong>Dadu menunjukkan angka 3</strong><br><span style="color:#b45309; font-weight:700;">Mungkin</span></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('menuScreen')">🏠 Menu Utama</button>
+        <button class="btn btn-primary" onclick="goScreen('simulasiScreen')">Coba Simulasi →</button>
+      </div>
+    </section>
+
+    <!-- 5. SIMULASI PERCOBAAN PELUANG -->
+    <section id="simulasiScreen" class="screen">
+      <h2>🎲 Simulasi Percobaan Peluang</h2>
+      <p style="color:var(--muted); margin-top:4px;">Lakukan percobaan secara langsung dan amati perbandingan frekuensi hasil dengan peluang teoretisnya!</p>
+
+      <div class="sim-grid">
+        <!-- Simulasi 1: Dadu -->
+        <div class="sim-card">
+          <div>
+            <h3>Simulasi 1: Melempar Dadu</h3>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:6px;">
+              Dadu memiliki enam sisi dengan angka 1 sampai 6. Coba lempar dadu berikut!
+            </p>
+            <div class="dice-display" id="diceBox">🎲</div>
+            <p id="diceStatus" style="font-weight:800; color:var(--primary-dark); margin-bottom:12px;">Belum dilempar</p>
+            <div style="display:flex; justify-content:center; gap:8px;">
+              <button class="btn btn-primary" onclick="rollDice()">Lempar Dadu!</button>
+              <button class="btn btn-light" onclick="resetDice()">↻</button>
+            </div>
+          </div>
+          <div>
+            <div class="stat-pill">
+              Jumlah percobaan: <strong id="diceTotal">0</strong> · Hasil angka 3: <strong id="diceThree">0</strong>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:8px;">
+              Peluang teoretis muncul angka 3 adalah <strong>1 dari 6</strong> atau <strong>1/6</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulasi 2: Bola -->
+        <div class="sim-card">
+          <div>
+            <h3>Simulasi 2: Mengambil Bola</h3>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:6px;">
+              Di dalam kotak terdapat <strong>3 bola merah</strong> dan <strong>1 bola biru</strong>. Jika diambil satu bola tanpa melihat, apa kemungkinan warnanya?
+            </p>
+            <div class="balls-jar">🔴 🔴 🔴 🔵</div>
+            <div style="display:flex; justify-content:center; gap:8px;">
+              <button class="btn btn-secondary" onclick="pickBall()">Ambil Bola Secara Acak</button>
+              <button class="btn btn-light" onclick="resetBall()">↻</button>
+            </div>
+            <p id="ballResult" style="font-weight:800; margin-top:12px; color:var(--text);">
+              Hasil pengambilan akan muncul di sini.
+            </p>
+          </div>
+          <div>
+            <div class="stat-pill" style="background:#e0f2fe; color:var(--secondary-dark);">
+              Merah terambil: <strong id="redCount">0</strong> · Biru terambil: <strong id="blueCount">0</strong>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:8px;">
+              Peluang merah = <strong>3/4</strong>. Peluang biru = <strong>1/4</strong>. Jadi, bola merah lebih mungkin terambil.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('materiScreen')">← Materi</button>
+        <button class="btn btn-primary" onclick="openAktivitas()">Lanjut ke Aktivitas →</button>
+      </div>
+    </section>
+
+    <!-- 6. AKTIVITAS INTERAKTIF -->
+    <section id="aktivitasScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2>🧩 Aktivitas Interaktif</h2>
+          <p style="color:var(--muted);">Tentukan jenis kejadian berikut!</p>
+        </div>
+        <span class="pill" id="actCounter">Latihan 1 dari 5</span>
+      </div>
+
+      <div class="quiz-card">
+        <h3 id="actPrompt" style="font-size:1.25rem; margin-bottom:14px;">
+          Saat melempar dadu biasa, muncul angka 7.
+        </h3>
+        <div id="actOptions"></div>
+        <div id="actFeedback" class="feedback-box"></div>
+        <div style="margin-top:16px; text-align:right;">
+          <button class="btn btn-primary" onclick="nextAktivitas()">Soal Berikutnya →</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('menuScreen')">🏠 Menu Utama</button>
+        <button class="btn btn-success" onclick="goScreen('rangkumanScreen')">Lihat Rangkuman 💡</button>
+      </div>
+    </section>
+
+    <!-- 7. EVALUASI PEMBELAJARAN (10 SOAL) -->
+    <section id="evaluasiScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>📝 Evaluasi Pembelajaran</h2>
+        <div style="font-weight:800; color:var(--primary-dark);">
+          <span id="evalCounter">Soal 1 dari 10</span> · <strong>Skor: <span id="evalScore">0</span></strong>
+        </div>
+      </div>
+
+      <div id="evalPlayBox" class="quiz-card">
+        <span class="pill" id="evalTag">PERTANYAAN 1</span>
+        <h3 id="evalQuestion" style="font-size:1.2rem; line-height:1.5; margin-bottom:12px;">Pertanyaan...</h3>
+        <div id="evalOptions"></div>
+        <div id="evalFeedback" class="feedback-box"></div>
+        <div style="text-align:right; margin-top:16px;">
+          <button class="btn btn-primary" id="evalNextBtn" style="display:none;" onclick="nextEvaluasi()">Jawaban Berikutnya →</button>
+        </div>
+      </div>
+
+      <div id="evalResultBox" class="quiz-card" style="display:none; text-align:center;">
+        <div style="font-size:3rem;">🏆</div>
+        <h2>Evaluasi Selesai!</h2>
+        <div id="evalFinalScore" style="font-size:3.6rem; font-weight:900; color:var(--primary); margin:10px 0;">0</div>
+        <p id="evalSummaryMsg" style="font-weight:700; color:var(--muted); margin-bottom:20px;"></p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-warning" onclick="startEvaluasi()">🔄 Ulangi Evaluasi</button>
+          <button class="btn btn-primary" onclick="goScreen('rangkumanScreen')">Lihat Rangkuman</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RANGKUMAN MATERI -->
+    <section id="rangkumanScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>💡 Rangkuman Materi</h2>
+        <button class="btn btn-warning" onclick="speakRangkuman()">🔊 Dengarkan Rangkuman</button>
+      </div>
+
+      <ul class="summary-list">
+        <li>1. Peluang adalah ukuran kemungkinan terjadinya suatu peristiwa.</li>
+        <li>2. Kejadian pasti adalah kejadian yang selalu terjadi.</li>
+        <li>3. Kejadian mungkin adalah kejadian yang dapat terjadi, tetapi belum tentu terjadi.</li>
+        <li>4. Kejadian mustahil adalah kejadian yang tidak mungkin terjadi.</li>
+        <li>5. Nilai peluang berada antara 0 dan 1.</li>
+        <li>6. Semakin besar peluang, semakin besar kemungkinan kejadian tersebut terjadi.</li>
+      </ul>
+
+      <div style="background:#eef2ff; border:2px solid #c7d2fe; border-radius:16px; padding:18px; text-align:center;">
+        <strong>🌟 Matematika ada di sekitar kita!</strong>
+        <p style="margin-top:6px; color:var(--muted);">Dengan memahami peluang, kita dapat memperkirakan berbagai kemungkinan dalam kehidupan sehari-hari.</p>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-light" onclick="goScreen('menuScreen')">🏠 Menu Utama</button>
+        <button class="btn btn-success" onclick="startEvaluasi()">Kerjakan Evaluasi →</button>
+      </div>
+    </section>
+
+    <!-- 9. PROFIL & REFERENSI -->
+    <section id="profilScreen" class="screen">
+      <h2>🏫 Referensi & Profil Pengembang</h2>
+
+      <div style="background:#eef2ff; border:2px solid #c7d2fe; border-radius:18px; padding:22px; margin:16px 0; line-height:1.8;">
+        <h3 style="color:var(--primary-dark); margin-bottom:6px;">🏫 SD GLOBAL MANDIRI PATROL</h3>
+        <p><strong>Media Pembelajaran Interaktif Matematika Kelas VI</strong></p>
+        <p><strong>Mata Pelajaran:</strong> Matematika</p>
+        <p><strong>Materi:</strong> Peluang</p>
+        <p><strong>Pengembang:</strong> Guru Matematika SD Global Mandiri Patrol</p>
+        <p><strong>Tahun Ajaran:</strong> 2026/2027</p>
+      </div>
+
+      <h3>📚 Referensi Materi</h3>
+      <ul class="guide-list">
+        <li>1. Buku Panduan Guru Matematika untuk SD/MI Kelas VI, Kemendikbudristek.</li>
+        <li>2. Buku Siswa Matematika untuk SD/MI Kelas VI, Kemendikbudristek.</li>
+        <li>3. Konteks dan contoh kejadian peluang dalam kehidupan sehari-hari.</li>
+      </ul>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Ilustrasi dan simulasi sederhana dibuat sebagai bagian dari media pembelajaran ini. Logo resmi sekolah dapat ditambahkan pada halaman pembuka.
+      </p>
+
+      <div class="footer-nav">
+        <button class="btn btn-primary" onclick="goScreen('menuScreen')">🏠 Menu Utama</button>
+        <button class="btn btn-light" onclick="goScreen('coverScreen')">↩ Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MPI Matematika Kelas VI · SD Global Mandiri Patrol · 2026/2027
+  </footer>
+
+  <script>
+    // --- WEB SPEECH API DENGAN DETEKSI EKSPLISIT SUARA BAHASA INDONESIA ---
+    let voiceEnabled = true;
+    let selectedIndonesianVoice = null;
+
+    function loadIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      selectedIndonesianVoice =
+        voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+        voices.find(v => v.name.toLowerCase().includes('indonesia')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('voiceBtn');
+      if (voiceEnabled) {
+        btn.textContent = '🔊 Suara ON';
+        speak('Suara narasi Bahasa Indonesia diaktifkan.');
+      } else {
+        btn.textContent = '🔇 Suara OFF';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!selectedIndonesianVoice) loadIndonesianVoice();
+
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      if (selectedIndonesianVoice) {
+        u.voice = selectedIndonesianVoice;
+      }
+      u.rate = 0.96;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+    }
+
+    // --- NAVIGATION ---
+    function goScreen(id) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      speak('Selamat datang di Media Pembelajaran Interaktif Matematika Kelas 6 SD Global Mandiri Patrol. Mari mengenal peluang!');
+      goScreen('petunjukScreen');
+    }
+
+    function speakMateri() {
+      speak('Peluang adalah ukuran yang menunjukkan seberapa besar kemungkinan suatu peristiwa atau kejadian akan terjadi. Ada tiga jenis kejadian: pertama kejadian pasti bernilai satu, kedua kejadian mungkin bernilai antara nol dan satu, dan ketiga kejadian mustahil bernilai nol.');
+    }
+
+    function speakRangkuman() {
+      speak('Rangkuman materi. Peluang adalah ukuran kemungkinan terjadinya suatu peristiwa. Kejadian pasti selalu terjadi, kejadian mungkin dapat terjadi tetapi belum tentu terjadi, dan kejadian mustahil tidak mungkin terjadi. Nilai peluang berada antara nol dan satu.');
+    }
+
+    // --- SIMULASI 1: DADU ---
+    let diceTries = 0;
+    let diceThreeCount = 0;
+
+    function rollDice() {
+      const val = Math.floor(Math.random() * 6) + 1;
+      diceTries++;
+      if (val === 3) diceThreeCount++;
+
+      const box = document.getElementById('diceBox');
+      box.style.transform = 'rotate(15deg) scale(1.08)';
+      setTimeout(() => box.style.transform = 'rotate(0deg) scale(1)', 180);
+
+      box.textContent = val;
+      document.getElementById('diceStatus').textContent = `Hasil lemparan: Angka ${val}`;
+      document.getElementById('diceTotal').textContent = diceTries;
+      document.getElementById('diceThree').textContent = diceThreeCount;
+      speak(`Dadu menunjukkan angka ${val}.`);
+    }
+
+    function resetDice() {
+      diceTries = 0;
+      diceThreeCount = 0;
+      document.getElementById('diceBox').textContent = '🎲';
+      document.getElementById('diceStatus').textContent = 'Belum dilempar';
+      document.getElementById('diceTotal').textContent = '0';
+      document.getElementById('diceThree').textContent = '0';
+    }
+
+    // --- SIMULASI 2: BOLA ---
+    let redHits = 0;
+    let blueHits = 0;
+
+    function pickBall() {
+      const bag = ['Merah', 'Merah', 'Merah', 'Biru'];
+      const picked = bag[Math.floor(Math.random() * bag.length)];
+      const resEl = document.getElementById('ballResult');
+
+      if (picked === 'Merah') {
+        redHits++;
+        resEl.innerHTML = 'Terambil: 🔴 <strong>Bola Merah!</strong>';
+        resEl.style.color = '#dc2626';
+        speak('Terambil bola merah.');
+      } else {
+        blueHits++;
+        resEl.innerHTML = 'Terambil: 🔵 <strong>Bola Biru!</strong>';
+        resEl.style.color = '#0284c7';
+        speak('Terambil bola biru.');
+      }
+      document.getElementById('redCount').textContent = redHits;
+      document.getElementById('blueCount').textContent = blueHits;
+    }
+
+    function resetBall() {
+      redHits = 0;
+      blueHits = 0;
+      document.getElementById('ballResult').textContent = 'Hasil pengambilan akan muncul di sini.';
+      document.getElementById('ballResult').style.color = '#0f172a';
+      document.getElementById('redCount').textContent = '0';
+      document.getElementById('blueCount').textContent = '0';
+    }
+
+    // --- AKTIVITAS INTERAKTIF ---
+    const aktivitasItems = [
+      {
+        text: 'Saat melempar dadu biasa, muncul angka 7.',
+        ans: 'Kejadian Mustahil',
+        exp: 'Dadu biasa hanya memiliki mata dadu 1 sampai 6, sehingga muncul angka 7 adalah mustahil (peluang = 0).'
+      },
+      {
+        text: 'Setelah hari Senin adalah hari Selasa.',
+        ans: 'Kejadian Pasti',
+        exp: 'Urutan hari selalu tetap, sehingga setelah Senin pasti hari Selasa (peluang = 1).'
+      },
+      {
+        text: 'Tim sepak bola sekolah kita menang pada pertandingan besok.',
+        ans: 'Kejadian Mungkin',
+        exp: 'Pertandingan bisa berakhir menang, seri, atau kalah, sehingga termasuk kejadian mungkin.'
+      },
+      {
+        text: 'Seekor kucing melahirkan anak gajah.',
+        ans: 'Kejadian Mustahil',
+        exp: 'Kucing tidak mungkin melahirkan anak gajah, sehingga peluangnya adalah 0 (mustahil).'
+      },
+      {
+        text: 'Mengambil 1 kelereng dari kantong yang semuanya berisi kelereng biru dan mendapat warna biru.',
+        ans: 'Kejadian Pasti',
+        exp: 'Karena semua kelereng berwarna biru, maka yang terambil pasti biru.'
+      }
+    ];
+
+    let actIdx = 0;
+
+    function openAktivitas() {
+      goScreen('aktivitasScreen');
+      renderAktivitas();
+    }
+
+    function renderAktivitas() {
+      const item = aktivitasItems[actIdx];
+      document.getElementById('actCounter').textContent = `Latihan ${actIdx + 1} dari ${aktivitasItems.length}`;
+      document.getElementById('actPrompt').textContent = item.text;
+      const fb = document.getElementById('actFeedback');
+      fb.style.display = 'none';
+
+      const wrap = document.getElementById('actOptions');
+      wrap.innerHTML = '';
+      ['Kejadian Pasti', 'Kejadian Mungkin', 'Kejadian Mustahil'].forEach(label => {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = label;
+        b.onclick = () => checkAktivitas(label, b);
+        wrap.appendChild(b);
+      });
+      speak(item.text);
+    }
+
+    function checkAktivitas(selected, btn) {
+      const item = aktivitasItems[actIdx];
+      const allBtns = document.querySelectorAll('#actOptions .choice-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('actFeedback');
+      fb.style.display = 'block';
+
+      if (selected === item.ans) {
+        btn.classList.add('correct');
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#166534';
+        fb.textContent = `✅ Tepat sekali! ${item.exp}`;
+        speak('Tepat sekali! ' + item.exp);
+      } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.textContent === item.ans) b.classList.add('correct'); });
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `❌ Kurang tepat. Jawaban yang benar: ${item.ans}. ${item.exp}`;
+        speak('Kurang tepat. Jawaban yang benar adalah ' + item.ans);
+      }
+    }
+
+    function nextAktivitas() {
+      actIdx = (actIdx + 1) % aktivitasItems.length;
+      renderAktivitas();
+    }
+
+    // --- EVALUASI PEMBELAJARAN (10 SOAL) ---
+    const evalQuestions = [
+      {
+        q: 'Ukuran yang menunjukkan seberapa besar kemungkinan suatu kejadian akan terjadi disebut ...',
+        options: ['Frekuensi', 'Peluang', 'Statistika', 'Rata-rata'],
+        ans: 1,
+        exp: 'Peluang adalah ukuran kemungkinan terjadinya suatu peristiwa.'
+      },
+      {
+        q: 'Nilai peluang untuk suatu kejadian yang mustahil terjadi adalah ...',
+        options: ['0', '1/2', '1', '10'],
+        ans: 0,
+        exp: 'Kejadian mustahil memiliki nilai peluang sama dengan 0.'
+      },
+      {
+        q: 'Nilai peluang untuk suatu kejadian yang pasti terjadi adalah ...',
+        options: ['0', '1/4', '1/2', '1'],
+        ans: 3,
+        exp: 'Kejadian pasti memiliki nilai peluang sama dengan 1.'
+      },
+      {
+        q: 'Manakah di bawah ini yang merupakan contoh kejadian pasti?',
+        options: ['Besok turun hujan deras', 'Setiap makhluk hidup akan mati', 'Melempar koin muncul gambar', 'Menang undian berhadiah'],
+        ans: 1,
+        exp: 'Setiap makhluk hidup pasti akan mengalami kematian.'
+      },
+      {
+        q: 'Manakah di bawah ini yang merupakan contoh kejadian mustahil?',
+        options: ['Matahari terbenam di barat', 'Siswa kelas 6 lulus ujian', 'Manusia bernapas di dalam air tanpa alat bantu selamanya', 'Dadu muncul angka genap'],
+        ans: 2,
+        exp: 'Manusia tidak dapat hidup bernapas di dalam air tanpa alat bantu, sehingga mustahil.'
+      },
+      {
+        q: 'Sebuah dadu bersisi 6 dilempar satu kali. Peluang munculnya mata dadu angka 5 adalah ...',
+        options: ['1/2', '1/3', '1/6', '5/6'],
+        ans: 2,
+        exp: 'Hanya ada satu sisi angka 5 dari 6 sisi dadu, sehingga peluangnya 1/6.'
+      },
+      {
+        q: 'Di dalam kotak terdapat 4 bola kuning dan 1 bola hijau. Jika diambil 1 bola secara acak, warna bola yang paling mungkin terambil adalah ...',
+        options: ['Hijau', 'Kuning', 'Merah', 'Sama besar kemungkinannya'],
+        ans: 1,
+        exp: 'Jumlah bola kuning lebih banyak (4 dari 5), sehingga peluangnya paling besar (4/5).'
+      },
+      {
+        q: 'Sebuah uang logam dilempar sekali. Kemungkinan sisi yang muncul adalah ...',
+        options: ['Pasti angka', 'Mustahil gambar', 'Mungkin angka atau gambar', 'Pasti keduanya'],
+        ans: 2,
+        exp: 'Uang logam memiliki 2 sisi (angka dan gambar), sehingga keduanya mungkin muncul.'
+      },
+      {
+        q: 'Jika peluang suatu kejadian mendekati angka 1, artinya kejadian tersebut ...',
+        options: ['Sangat kecil kemungkinannya', 'Tidak mungkin terjadi', 'Sangat besar kemungkinannya terjadi', 'Mustahil dilakukan'],
+        ans: 2,
+        exp: 'Semakin mendekati 1, semakin besar kemungkinan peristiwa tersebut terjadi.'
+      },
+      {
+        q: 'Dalam kantong terdapat 2 permen rasa jeruk dan 2 permen rasa stroberi. Peluang terambil permen rasa jeruk adalah ...',
+        options: ['1/4', '2/4 atau 1/2', '3/4', '1'],
+        ans: 1,
+        exp: 'Terdapat 2 permen jeruk dari total 4 permen, sehingga peluangnya 2/4 atau 1/2.'
+      }
+    ];
+
+    let eIdx = 0;
+    let eScore = 0;
+    let eLocked = false;
+
+    function startEvaluasi() {
+      eIdx = 0;
+      eScore = 0;
+      document.getElementById('evalScore').textContent = '0';
+      document.getElementById('evalResultBox').style.display = 'none';
+      document.getElementById('evalPlayBox').style.display = 'block';
+      goScreen('evaluasiScreen');
+      renderEvaluasi();
+    }
+
+    function renderEvaluasi() {
+      eLocked = false;
+      const item = evalQuestions[eIdx];
+      document.getElementById('evalCounter').textContent = `Soal ${eIdx + 1} dari ${evalQuestions.length}`;
+      document.getElementById('evalTag').textContent = `PERTANYAAN ${eIdx + 1}`;
+      document.getElementById('evalQuestion').textContent = item.q;
+      document.getElementById('evalFeedback').style.display = 'none';
+      document.getElementById('evalNextBtn').style.display = 'none';
+
+      const wrap = document.getElementById('evalOptions');
+      wrap.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = `${['A', 'B', 'C', 'D'][i]}. ${opt}`;
+        b.onclick = () => checkEvaluasi(i, b);
+        wrap.appendChild(b);
+      });
+      speak(item.q);
+    }
+
+    function checkEvaluasi(choice, btn) {
+      if (eLocked) return;
+      eLocked = true;
+      const item = evalQuestions[eIdx];
+      const all = document.querySelectorAll('#evalOptions .choice-btn');
+      all.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('evalFeedback');
+      fb.style.display = 'block';
+
+      if (choice === item.ans) {
+        btn.classList.add('correct');
+        eScore += 10;
+        document.getElementById('evalScore').textContent = eScore;
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#166534';
+        fb.textContent = `✅ Benar! ${item.exp}`;
+        speak('Benar! ' + item.exp);
+      } else {
+        btn.classList.add('wrong');
+        all[item.ans].classList.add('correct');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `❌ Kurang tepat. ${item.exp}`;
+        speak('Kurang tepat. ' + item.exp);
+      }
+
+      const nextBtn = document.getElementById('evalNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (eIdx === evalQuestions.length - 1) ? 'Lihat Hasil Evaluasi 🏆' : 'Jawaban Berikutnya →';
+    }
+
+    function nextEvaluasi() {
+      eIdx++;
+      if (eIdx < evalQuestions.length) {
+        renderEvaluasi();
+      } else {
+        document.getElementById('evalPlayBox').style.display = 'none';
+        document.getElementById('evalResultBox').style.display = 'block';
+        document.getElementById('evalFinalScore').textContent = eScore;
+        const msg = eScore >= 80
+          ? 'Hebat! Kamu sudah sangat memahami konsep peluang!'
+          : 'Tetap semangat! Pelajari kembali materi dan simulasi agar hasilnya lebih maksimal.';
+        document.getElementById('evalSummaryMsg').textContent = msg;
+        speak(`Evaluasi selesai! Skor akhir kamu adalah ${eScore}. ${msg}`);
+      }
+    }
+  </script>
+</body>
+</html>
