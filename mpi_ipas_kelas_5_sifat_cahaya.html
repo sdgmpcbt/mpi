@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Sifat-Sifat Cahaya - SD Global Mandiri Patrol</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #7c3aed;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Top Navigation */
+    header {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      color: #ffffff;
+      padding: 14px 24px;
+      box-shadow: 0 4px 14px rgba(3, 105, 161, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .school-brand h1 {
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .school-brand p {
+      font-size: 0.85rem;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 2px solid #bae6fd;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-light:hover { background: #e2e8f0; }
+
+    /* Hero / Beranda */
+    .hero-box {
+      text-align: center;
+      padding: 28px 16px;
+      background: radial-gradient(circle at top, #f0f9ff, #ffffff);
+      border-radius: 18px;
+      border: 2px dashed #7dd3fc;
+      margin-bottom: 28px;
+    }
+
+    .hero-box h2 {
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-box p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .hub-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+    }
+
+    .hub-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .hub-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    /* Petunjuk Steps */
+    .steps-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Tujuan Grid */
+    .tujuan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .tujuan-card {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .tujuan-card strong {
+      display: block;
+      color: #b45309;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Sub-Tabs (Materi & Simulasi) */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .pill-tab {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .materi-box {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .materi-box { grid-template-columns: 1fr; }
+    }
+
+    /* Simulasi Virtual Lab */
+    .lab-stage {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 12px;
+      border: 3px solid #38bdf8;
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+    }
+
+    /* Kuis */
+    .quiz-container {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .quiz-opt.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    /* Rangkuman & Profil */
+    .rangkuman-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .rangkuman-list li {
+      background: #f0f9ff;
+      border-left: 5px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    .profil-card {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 18px;
+    }
+
+    /* Modal Info */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL INFORMASI -->
+  <div id="infoModal" class="modal-overlay" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="color:var(--primary-dark); margin-bottom:10px;">Informasi</h3>
+      <p id="modalMsg" style="line-height:1.6; color:var(--muted); margin-bottom:18px;">Pesan informasi di sini.</p>
+      <div style="text-align:right;">
+        <button class="btn btn-primary" onclick="closeInfoModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header>
+    <div class="header-top">
+      <div class="school-brand">
+        <h1>SD GLOBAL MANDIRI PATROL</h1>
+        <p>IPAS Kelas 5 • Sifat-Sifat Cahaya</p>
+      </div>
+      <nav id="mainNav">
+        <button class="nav-btn active" data-target="beranda" onclick="showSection('beranda')">Beranda</button>
+        <button class="nav-btn" data-target="petunjuk" onclick="showSection('petunjuk')">Petunjuk</button>
+        <button class="nav-btn" data-target="tujuan" onclick="showSection('tujuan')">Tujuan</button>
+        <button class="nav-btn" data-target="materi" onclick="showSection('materi')">Materi</button>
+        <button class="nav-btn" data-target="simulasi" onclick="showSection('simulasi')">Simulasi</button>
+        <button class="nav-btn" data-target="kuis" onclick="showSection('kuis')">Kuis</button>
+        <button class="nav-btn" data-target="rangkuman" onclick="showSection('rangkuman')">Rangkuman</button>
+        <button class="nav-btn" data-target="profil" onclick="showSection('profil')">Profil</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. BERANDA -->
+    <section id="beranda" class="section active">
+      <div class="hero-box">
+        <span class="badge">🏫 SD GLOBAL MANDIRI PATROL</span>
+        <h2>MPI SIFAT-SIFAT CAHAYA</h2>
+        <p>Media Pembelajaran Interaktif Ilmu Pengetahuan Alam dan Sosial (IPAS) Kelas 5 SD — Kurikulum Merdeka</p>
+        <button class="btn btn-accent" style="font-size:1.1rem; padding:14px 28px;" onclick="showSection('materi')">🚀 Mulai Belajar</button>
+      </div>
+
+      <h2 style="font-size:1.35rem; color:var(--primary-dark);">Pusat Navigasi Belajar 🌟</h2>
+      <p style="color:var(--muted); margin-top:4px;">Pilih menu di bawah ini untuk memulai petualangan sainsmu!</p>
+
+      <div class="hub-grid">
+        <div class="hub-card" onclick="showSection('petunjuk')">
+          <h3>📘 Petunjuk Penggunaan</h3>
+          <p>Panduan cepat cara mengoperasikan aplikasi pembelajaran ini.</p>
+        </div>
+        <div class="hub-card" onclick="showSection('tujuan')">
+          <h3>🎯 Tujuan Pembelajaran</h3>
+          <p>Capaian dan indikator kompetensi yang akan kamu kuasai.</p>
+        </div>
+        <div class="hub-card" onclick="showSection('materi')">
+          <h3>💡 Materi Sifat Cahaya</h3>
+          <p>Pelajari 5 sifat utama cahaya lengkap dengan ilustrasinya.</p>
+        </div>
+        <div class="hub-card" onclick="showSection('simulasi')">
+          <h3>🔬 Simulasi Interaktif</h3>
+          <p>Coba langsung eksperimen virtual pembuktian sifat cahaya.</p>
+        </div>
+        <div class="hub-card" onclick="showSection('kuis')">
+          <h3>🏆 Kuis & Latihan</h3>
+          <p>Uji pemahamanmu lewat soal pilihan ganda seru berhadiah skor.</p>
+        </div>
+        <div class="hub-card" onclick="showSection('rangkuman')">
+          <h3>📝 Rangkuman & Profil</h3>
+          <p>Kesimpulan materi dan informasi pengembang media.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PETUNJUK -->
+    <section id="petunjuk" class="section">
+      <span class="badge">PANDUAN MEDIA</span>
+      <h2>Petunjuk Penggunaan Media</h2>
+      <p style="color:var(--muted);">Panduan mudah mengoperasikan MPI Sifat Cahaya:</p>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>Gunakan menu navigasi di bagian atas halaman untuk berpindah antar menu dengan cepat dan fleksibel.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>Pada menu <strong>Materi</strong>, klik tombol <em>Suara (🔊)</em> untuk mendengarkan penjelasan teks secara otomatis menggunakan fitur pembaca suara browser.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>Pada menu <strong>Simulasi</strong>, klik tombol interaktif untuk menguji peristiwa sifat cahaya secara virtual dan visual.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>Selesaikan seluruh soal pada menu <strong>Kuis Evaluasi</strong> untuk mendapatkan skor akhir prestasi belajarmu.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-primary" onclick="showSection('tujuan')">Lanjut ke Tujuan Pembelajaran ➡️</button>
+      </div>
+    </section>
+
+    <!-- 3. TUJUAN PEMBELAJARAN -->
+    <section id="tujuan" class="section">
+      <span class="badge">CAPAIAN KOMPETENSI</span>
+      <h2>Tujuan Pembelajaran IPAS Kelas 5</h2>
+      <p style="color:var(--muted); margin-top:6px;">Setelah mempelajari media pembelajaran interaktif ini, murid diharapkan mampu:</p>
+
+      <div class="tujuan-grid">
+        <div class="tujuan-card">
+          <strong>1. Merambat Lurus</strong>
+          <p>Menjelaskan dan membuktikan sifat cahaya merambat lurus.</p>
+        </div>
+        <div class="tujuan-card">
+          <strong>2. Menembus Benda Bening</strong>
+          <p>Menjelaskan kemampuan cahaya menembus benda transparan/bening.</p>
+        </div>
+        <div class="tujuan-card">
+          <strong>3. Dapat Dipantulkan</strong>
+          <p>Menjelaskan peristiwa pemantulan cahaya pada permukaan cermin.</p>
+        </div>
+        <div class="tujuan-card">
+          <strong>4. Dapat Dibiaskan</strong>
+          <p>Menjelaskan pembelokan arah cahaya saat melewati medium berbeda.</p>
+        </div>
+        <div class="tujuan-card">
+          <strong>5. Dapat Diuraikan (Dispersi)</strong>
+          <p>Menjelaskan proses penguraian cahaya putih menjadi berbagai spektrum warna pelangi.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-primary" onclick="showSection('materi')">Mulai Pelajari Materi ➡️</button>
+      </div>
+    </section>
+
+    <!-- 4. MATERI SIFAT-SIFAT CAHAYA -->
+    <section id="materi" class="section">
+      <span class="badge">EKSPLORASI KONSEP</span>
+      <h2>Materi Sifat-Sifat Cahaya</h2>
+      <p style="color:var(--muted);">Pilih sub-materi di bawah untuk membaca dan mendengarkan penjelasannya:</p>
+
+      <div class="pill-tabs" id="materiTabs">
+        <button class="pill-tab active" onclick="selectMateri(0)">1. Merambat Lurus</button>
+        <button class="pill-tab" onclick="selectMateri(1)">2. Benda Bening</button>
+        <button class="pill-tab" onclick="selectMateri(2)">3. Dipantulkan</button>
+        <button class="pill-tab" onclick="selectMateri(3)">4. Dibiaskan</button>
+        <button class="pill-tab" onclick="selectMateri(4)">5. Diuraikan</button>
+      </div>
+
+      <div class="materi-box">
+        <div>
+          <h3 id="materiTitle" style="color:var(--primary-dark); font-size:1.4rem; margin-bottom:12px;">1. Cahaya Merambat Lurus</h3>
+          <p id="materiDesc" style="line-height:1.7; font-size:1.02rem; margin-bottom:14px;"></p>
+          <div style="background:#e0f2fe; padding:12px 16px; border-radius:12px; margin-bottom:16px;">
+            <strong>🌟 Contoh dalam Kehidupan Sehari-hari:</strong>
+            <p id="materiExample" style="margin-top:4px; color:var(--primary-dark); font-weight:600;"></p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="speakMateri()">🔊 Dengarkan Penjelasan</button>
+            <button class="btn btn-light" onclick="stopSpeech()">⏹️ Hentikan Suara</button>
+          </div>
+        </div>
+        <div id="materiIllustration" style="background:#ffffff; border-radius:16px; padding:16px; border:2px solid #e2e8f0; text-align:center;">
+          <!-- SVG Ilustrasi Dinamis -->
+        </div>
+      </div>
+
+      <div style="margin-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-light" onclick="showSection('tujuan')">⬅️ Tujuan</button>
+        <button class="btn btn-success" onclick="showSection('simulasi')">Uji di Laboratorium Simulasi 🔬</button>
+      </div>
+    </section>
+
+    <!-- 5. SIMULASI INTERAKTIF -->
+    <section id="simulasi" class="section">
+      <span class="badge">LABORATORIUM VIRTUAL SD GLOBAL MANDIRI PATROL</span>
+      <h2>Simulasi Interaktif Sifat Cahaya</h2>
+      <p style="color:var(--muted);">Pilih percobaan virtual lalu tekan tombol aksi untuk mengamati hasilnya:</p>
+
+      <div class="pill-tabs" id="simTabs">
+        <button class="pill-tab active" onclick="selectSim(0)">1. Senter Merambat Lurus</button>
+        <button class="pill-tab" onclick="selectSim(1)">2. Menembus Kaca Bening</button>
+        <button class="pill-tab" onclick="selectSim(2)">3. Pemantulan Cermin Datar</button>
+        <button class="pill-tab" onclick="selectSim(3)">4. Pembiasan Pensil di Air</button>
+        <button class="pill-tab" onclick="selectSim(4)">5. Penguraian Cahaya Prisma</button>
+      </div>
+
+      <div class="lab-stage">
+        <h3 id="simTitle" style="color:#38bdf8; margin-bottom:6px;">Simulasi 1: Merambat Lurus</h3>
+        <p id="simDesc" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:16px;"></p>
+
+        <div id="simCanvas" style="background:#1e293b; border-radius:14px; padding:16px; border:1px solid #334155;">
+          <!-- SVG Laboratorium Virtual -->
+        </div>
+
+        <div class="lab-controls">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" id="simActionBtn" onclick="toggleSimAction()">💡 Nyalakan / Ubah Kondisi</button>
+            <button class="btn btn-light" onclick="speakSimResult()">🔊 Bacakan Hasil</button>
+          </div>
+          <span id="simStatusBadge" style="background:#0284c7; padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:700;">Status: Siap</span>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-primary" onclick="showSection('kuis')">Lanjut ke Kuis Evaluasi 🏆</button>
+      </div>
+    </section>
+
+    <!-- 6. KUIS EVALUASI -->
+    <section id="kuis" class="section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="badge">EVALUASI PEMAHAMAN</span>
+          <h2>Kuis Evaluasi Pemahaman</h2>
+        </div>
+        <div style="font-weight:800; color:var(--primary-dark); font-size:1.1rem;">
+          Skor: <span id="quizScoreLive">0</span>
+        </div>
+      </div>
+
+      <div id="quizCard" class="quiz-container">
+        <div style="font-weight:700; color:var(--muted); margin-bottom:8px;" id="quizCounter">Soal 1 dari 5</div>
+        <h3 id="quizQuestion" style="font-size:1.2rem; line-height:1.5; margin-bottom:14px;">Pertanyaan...</h3>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" style="margin-top:16px; padding:14px; border-radius:12px; font-weight:600; display:none;"></div>
+        <div style="margin-top:16px; text-align:right;">
+          <button class="btn btn-primary" id="quizNextBtn" style="display:none;" onclick="nextQuizQuestion()">Soal Berikutnya ➡️</button>
+        </div>
+      </div>
+
+      <div id="quizSummaryBox" class="quiz-container" style="display:none; text-align:center;">
+        <span class="badge">HASIL AKHIR KUIS</span>
+        <h2 style="margin:8px 0;">Selamat! Kamu Telah Menyelesaikan Kuis</h2>
+        <div id="quizFinalScore" style="font-size:3.5rem; font-weight:900; color:var(--primary); margin:10px 0;">100</div>
+        <p id="quizFinalText" style="font-weight:700; color:var(--success); margin-bottom:20px;"></p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-accent" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn btn-primary" onclick="showSection('rangkuman')">Lihat Rangkuman 📝</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RANGKUMAN -->
+    <section id="rangkuman" class="section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="badge">KESIMPULAN PEMBELAJARAN</span>
+          <h2>Rangkuman Materi Sifat Cahaya</h2>
+        </div>
+        <button class="btn btn-accent" onclick="speakRangkuman()">🔊 Bacakan Rangkuman</button>
+      </div>
+
+      <ul class="rangkuman-list">
+        <li><strong>Merambat Lurus:</strong> Cahaya bergerak dalam garis lurus (contoh: sorot lampu senter dan berkas cahaya matahari yang masuk melalui celah jendela).</li>
+        <li><strong>Menembus Benda Bening:</strong> Cahaya dapat melewati benda transparan seperti kaca jendela, air jernih, dan gelas bening.</li>
+        <li><strong>Dapat Dipantulkan:</strong> Cahaya memantul saat mengenai permukaan benda yang mengilap seperti cermin datar.</li>
+        <li><strong>Dapat Dibiaskan:</strong> Cahaya berbelok arah rambatnya saat melewati dua medium berbeda kerapatan (contoh: pensil tampak patah di dalam gelas berisi air).</li>
+        <li><strong>Dapat Diuraikan (Dispersi):</strong> Cahaya putih matahari terurai menjadi spektrum warna pelangi (mejikuhibiniu) saat melewati titik air hujan atau prisma kaca.</li>
+      </ul>
+
+      <div style="text-align:right;">
+        <button class="btn btn-primary" onclick="showSection('profil')">Lihat Profil Pengembang ➡️</button>
+      </div>
+    </section>
+
+    <!-- 8. PROFIL & REFERENSI -->
+    <section id="profil" class="section">
+      <span class="badge">IDENTITAS MEDIA</span>
+      <h2>Profil & Referensi Pengembang</h2>
+
+      <div class="profil-card">
+        <p style="font-size:0.9rem; opacity:0.9; font-weight:700;">SD GLOBAL MANDIRI PATROL</p>
+        <h3 style="font-size:1.5rem; margin:6px 0 12px;">Tim Guru IPAS Kelas 5</h3>
+        <p style="line-height:1.6; opacity:0.95;">
+          Media Pembelajaran Interaktif Digital <strong>Sifat-Sifat Cahaya</strong> dirancang khusus untuk menciptakan pengalaman belajar sains yang menyenangkan, interaktif, dan bermakna bagi peserta didik Kelas 5 SD.
+        </p>
+      </div>
+
+      <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:20px; margin-top:18px;">
+        <h4 style="color:var(--primary-dark); margin-bottom:8px;">📚 Referensi Pustaka:</h4>
+        <ul style="padding-left:20px; line-height:1.7; color:var(--muted);">
+          <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Modul Sains Interaktif Sekolah — SD Global Mandiri Patrol (2026).</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:22px; text-align:center;">
+        <button class="btn btn-primary" onclick="showSection('beranda')">🏠 Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 SD Global Mandiri Patrol • Media Pembelajaran Interaktif IPAS Kelas 5
+  </footer>
+
+  <script>
+    // --- NAVIGASI HALAMAN ---
+    function showSection(sectionId) {
+      stopSpeech();
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openInfoModal(title, msg) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMsg').textContent = msg;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+
+    // --- WEB SPEECH API (PEMBACA SUARA) ---
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        openInfoModal('Info Suara', 'Browser Anda belum mendukung fitur pembaca suara otomatis.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // --- DATA & LOGIKA MATERI ---
+    const materiData = [
+      {
+        title: '1. Cahaya Merambat Lurus',
+        desc: 'Cahaya selalu bergerak mengikuti garis lurus jika melewati satu medium yang sama. Sifat ini menyebabkan terbentuknya bayangan ketika cahaya terhalang oleh benda gelap.',
+        example: 'Sorot lampu senter di malam hari, sinar lampu kendaraan, dan berkas cahaya matahari yang menembus celah ventilasi.',
+        svg: `<svg viewBox="0 0 320 180" width="100%">
+                <rect x="20" y="70" width="60" height="40" rx="8" fill="#f59e0b"/>
+                <polygon points="80,75 290,35 290,145 80,105" fill="#fef08a" opacity="0.8"/>
+                <line x1="80" y1="90" x2="290" y2="90" stroke="#eab308" stroke-width="3" stroke-dasharray="6,4"/>
+                <text x="160" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Berkas cahaya bergerak lurus</text>
+              </svg>`
+      },
+      {
+        title: '2. Cahaya Menembus Benda Bening',
+        desc: 'Benda bening (transparan) meneruskan hampir seluruh cahaya yang mengenainya. Sebaliknya, benda gelap (tidak tembus cahaya) akan menghalangi cahaya dan membentuk bayangan.',
+        example: 'Cahaya matahari masuk ke dalam ruang kelas melalui kaca jendela yang bening.',
+        svg: `<svg viewBox="0 0 320 180" width="100%">
+                <circle cx="55" cy="90" r="24" fill="#facc15"/>
+                <rect x="150" y="30" width="16" height="120" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                <line x1="85" y1="70" x2="275" y2="70" stroke="#eab308" stroke-width="4"/>
+                <line x1="85" y1="90" x2="275" y2="90" stroke="#eab308" stroke-width="4"/>
+                <line x1="85" y1="110" x2="275" y2="110" stroke="#eab308" stroke-width="4"/>
+                <text x="158" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Kaca Bening Meneruskan Cahaya</text>
+              </svg>`
+      },
+      {
+        title: '3. Cahaya Dapat Dipantulkan',
+        desc: 'Pemantulan terjadi ketika cahaya mengenai permukaan suatu benda dan memantul kembali. Pemantulan teratur terjadi pada permukaan rata dan mengilap seperti cermin datar.',
+        example: 'Kita dapat melihat bayangan wajah saat bercermin, serta penggunaan kaca spion pada sepeda motor dan mobil.',
+        svg: `<svg viewBox="0 0 320 180" width="100%">
+                <rect x="60" y="140" width="200" height="12" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                <line x1="80" y1="40" x2="160" y2="140" stroke="#f59e0b" stroke-width="4"/>
+                <line x1="160" y1="140" x2="240" y2="40" stroke="#ef4444" stroke-width="4"/>
+                <line x1="160" y1="40" x2="160" y2="140" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="2"/>
+                <text x="160" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Sudut Datang = Sudut Pantul</text>
+              </svg>`
+      },
+      {
+        title: '4. Cahaya Dapat Dibiaskan',
+        desc: 'Pembiasan adalah pembelokan arah rambat cahaya ketika melewati dua medium yang berbeda kerapatannya, misalnya dari udara menuju air.',
+        example: 'Pensil yang dimasukkan ke dalam gelas berisi air jernih tampak patah atau bengkok, serta dasar kolam renang terlihat lebih dangkal.',
+        svg: `<svg viewBox="0 0 320 180" width="100%">
+                <rect x="110" y="35" width="100" height="115" rx="8" fill="none" stroke="#64748b" stroke-width="3"/>
+                <rect x="112" y="85" width="96" height="63" fill="#bae6fd" opacity="0.7"/>
+                <line x1="190" y1="25" x2="155" y2="85" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+                <line x1="155" y1="85" x2="138" y2="140" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+                <text x="160" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Pensil Tampak Patah di Air</text>
+              </svg>`
+      },
+      {
+        title: '5. Cahaya Dapat Diuraikan (Dispersi)',
+        desc: 'Cahaya putih sebenarnya tersusun atas berbagai warna. Ketika melewati prisma kaca atau butiran air hujan, cahaya putih terurai menjadi spektrum warna pelangi.',
+        example: 'Terjadinya pelangi setelah hujan turun, serta kilauan warna-warni pada permukaan keping CD atau gelembung sabun.',
+        svg: `<svg viewBox="0 0 320 180" width="100%">
+                <line x1="25" y1="95" x2="135" y2="95" stroke="#94a3b8" stroke-width="5"/>
+                <polygon points="160,35 115,140 205,140" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <line x1="183" y1="90" x2="290" y2="65" stroke="#ef4444" stroke-width="4"/>
+                <line x1="186" y1="95" x2="290" y2="85" stroke="#f59e0b" stroke-width="4"/>
+                <line x1="189" y1="100" x2="290" y2="105" stroke="#10b981" stroke-width="4"/>
+                <line x1="192" y1="105" x2="290" y2="125" stroke="#3b82f6" stroke-width="4"/>
+                <text x="160" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Dispersi Cahaya Putih pada Prisma</text>
+              </svg>`
+      }
+    ];
+
+    let currentMateriIdx = 0;
+
+    function selectMateri(idx) {
+      currentMateriIdx = idx;
+      document.querySelectorAll('#materiTabs .pill-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      const item = materiData[idx];
+      document.getElementById('materiTitle').textContent = item.title;
+      document.getElementById('materiDesc').textContent = item.desc;
+      document.getElementById('materiExample').textContent = item.example;
+      document.getElementById('materiIllustration').innerHTML = item.svg;
+    }
+
+    function speakMateri() {
+      const item = materiData[currentMateriIdx];
+      speakText(`${item.title}. ${item.desc} Contohnya adalah ${item.example}`);
+    }
+
+    // --- DATA & LOGIKA SIMULASI INTERAKTIF ---
+    let currentSimIdx = 0;
+    let simState = true;
+
+    const simConfigs = [
+      {
+        title: 'Simulasi 1: Merambat Lurus',
+        desc: 'Cahaya lampu senter diarahkan lurus ke depan menembus karton berlubang yang sejajar. Klik tombol untuk menggeser karton tengah!',
+        btnOn: '🔀 Geser Karton Tengah (Tidak Sejajar)',
+        btnOff: '📐 Sejajarkan Kembali Lubang Karton',
+        render: (aligned) => aligned ? `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="20" y="70" width="55" height="40" rx="6" fill="#f59e0b"/>
+            <rect x="130" y="30" width="14" height="120" fill="#64748b"/>
+            <circle cx="137" cy="90" r="10" fill="#0f172a"/>
+            <rect x="240" y="30" width="14" height="120" fill="#64748b"/>
+            <circle cx="247" cy="90" r="10" fill="#0f172a"/>
+            <rect x="350" y="30" width="14" height="120" fill="#64748b"/>
+            <circle cx="357" cy="90" r="10" fill="#0f172a"/>
+            <rect x="455" y="25" width="16" height="130" fill="#e2e8f0"/>
+            <line x1="75" y1="90" x2="455" y2="90" stroke="#fde047" stroke-width="6"/>
+            <circle cx="455" cy="90" r="14" fill="#fef08a"/>
+            <text x="250" y="170" text-anchor="middle" fill="#fde047" font-size="13" font-weight="bold">Lubang Sejajar: Cahaya merambat lurus hingga layar!</text>
+          </svg>` : `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="20" y="70" width="55" height="40" rx="6" fill="#f59e0b"/>
+            <rect x="130" y="30" width="14" height="120" fill="#64748b"/>
+            <circle cx="137" cy="90" r="10" fill="#0f172a"/>
+            <rect x="240" y="10" width="14" height="120" fill="#ef4444"/>
+            <circle cx="247" cy="50" r="10" fill="#0f172a"/>
+            <rect x="350" y="30" width="14" height="120" fill="#64748b"/>
+            <circle cx="357" cy="90" r="10" fill="#0f172a"/>
+            <rect x="455" y="25" width="16" height="130" fill="#e2e8f0"/>
+            <line x1="75" y1="90" x2="240" y2="90" stroke="#fde047" stroke-width="6"/>
+            <text x="250" y="170" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="bold">Karton Digeser: Cahaya terhalang dan tidak sampai ke layar!</text>
+          </svg>`,
+        speechOn: 'Lubang karton sejajar, cahaya senter merambat lurus menembus seluruh lubang hingga mengenai layar.',
+        speechOff: 'Karton tengah digeser, cahaya terhalang karena cahaya tidak dapat berbelok sendiri.'
+      },
+      {
+        title: 'Simulasi 2: Menembus Benda Bening',
+        desc: 'Uji perbedaan saat cahaya senter diarahkan ke kaca bening dibandingkan ke papan kayu gelap.',
+        btnOn: '🪵 Ganti Penghalang ke Papan Kayu Gelap',
+        btnOff: '🪟 Ganti Penghalang ke Kaca Bening',
+        render: (clear) => clear ? `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="30" y="70" width="60" height="40" rx="6" fill="#f59e0b"/>
+            <rect x="230" y="25" width="18" height="130" fill="#7dd3fc" opacity="0.6" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="440" y="25" width="16" height="130" fill="#e2e8f0"/>
+            <line x1="90" y1="90" x2="440" y2="90" stroke="#fde047" stroke-width="8"/>
+            <circle cx="440" cy="90" r="16" fill="#fef08a"/>
+            <text x="250" y="172" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="bold">Kaca Bening: Cahaya menembus kaca dan menerangi layar!</text>
+          </svg>` : `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="30" y="70" width="60" height="40" rx="6" fill="#f59e0b"/>
+            <rect x="230" y="25" width="22" height="130" fill="#92400e" stroke="#d97706" stroke-width="2"/>
+            <rect x="440" y="25" width="16" height="130" fill="#64748b"/>
+            <line x1="90" y1="90" x2="230" y2="90" stroke="#fde047" stroke-width="8"/>
+            <text x="250" y="172" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="bold">Papan Kayu (Benda Gelap): Cahaya tertahan dan membentuk bayangan!</text>
+          </svg>`,
+        speechOn: 'Kaca bening meneruskan cahaya senter sehingga sinar tampak terang di layar.',
+        speechOff: 'Papan kayu adalah benda gelap sehingga cahaya tidak dapat menembusnya.'
+      },
+      {
+        title: 'Simulasi 3: Pemantulan Cermin Datar',
+        desc: 'Amati berkas sinar datang yang mengenai permukaan cermin datar dan arah sinar pantulnya.',
+        btnOn: '🔄 Ubah Sudut Datang Cahaya',
+        btnOff: '↩️ Kembalikan Sudut Semula',
+        render: (wide) => wide ? `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="90" y="140" width="320" height="12" fill="#38bdf8"/>
+            <line x1="120" y1="30" x2="250" y2="140" stroke="#fde047" stroke-width="5"/>
+            <line x1="250" y1="140" x2="380" y2="30" stroke="#4ade80" stroke-width="5"/>
+            <line x1="250" y1="25" x2="250" y2="140" stroke="#94a3b8" stroke-dasharray="5,5"/>
+            <text x="250" y="172" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="bold">Sudut Lebar: Sinar pantul teratur mengikuti sudut sinar datang!</text>
+          </svg>` : `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="90" y="140" width="320" height="12" fill="#38bdf8"/>
+            <line x1="190" y1="30" x2="250" y2="140" stroke="#fde047" stroke-width="5"/>
+            <line x1="250" y1="140" x2="310" y2="30" stroke="#4ade80" stroke-width="5"/>
+            <line x1="250" y1="25" x2="250" y2="140" stroke="#94a3b8" stroke-dasharray="5,5"/>
+            <text x="250" y="172" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="bold">Sudut Sempit: Cahaya tetap dipantulkan secara teratur oleh cermin!</text>
+          </svg>`,
+        speechOn: 'Sinar datang mengenai cermin datar dan dipantulkan secara teratur dengan sudut yang sama besar.',
+        speechOff: 'Saat sudut datang diubah menjadi lebih sempit, sudut pantul cahaya juga ikut menyempit.'
+      },
+      {
+        title: 'Simulasi 4: Pembiasan Pensil di Air',
+        desc: 'Bandingkan penampakan pensil dalam gelas kosong dengan gelas yang diisi air jernih.',
+        btnOn: '💧 Tuangkan Air ke Dalam Gelas',
+        btnOff: '🫗 Kosongkan Air Gelas',
+        render: (withWater) => withWater ? `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="190" y="25" width="120" height="125" rx="8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+            <rect x="193" y="80" width="114" height="68" fill="#38bdf8" opacity="0.45"/>
+            <line x1="285" y1="15" x2="245" y2="80" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+            <line x1="245" y1="80" x2="225" y2="142" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+            <text x="250" y="172" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="bold">Gelas Berisi Air: Cahaya dibiaskan sehingga pensil tampak patah!</text>
+          </svg>` : `
+          <svg viewBox="0 0 500 180" width="100%">
+            <rect x="190" y="25" width="120" height="125" rx="8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="285" y1="15" x2="215" y2="142" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+            <text x="250" y="172" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="bold">Gelas Kosong (Medium Udara Saja): Pensil tampak lurus!</text>
+          </svg>`,
+        speechOn: 'Gelas berisi air. Cahaya dibiaskan saat berpindah dari air ke udara sehingga pensil terlihat patah.',
+        speechOff: 'Gelas kosong hanya berisi udara, sehingga cahaya tidak dibiaskan dan pensil tampak lurus.'
+      },
+      {
+        title: 'Simulasi 5: Penguraian Cahaya Prisma',
+        desc: 'Sorotkan cahaya putih ke prisma segitiga untuk melihat peristiwa dispersi spektrum pelangi.',
+        btnOn: '🌈 Sorotkan Cahaya Putih ke Prisma',
+        btnOff: '🌑 Matikan Sorotan Cahaya',
+        render: (on) => on ? `
+          <svg viewBox="0 0 500 180" width="100%">
+            <line x1="40" y1="90" x2="215" y2="90" stroke="#ffffff" stroke-width="6"/>
+            <polygon points="250,25 195,145 305,145" fill="#bae6fd" opacity="0.5" stroke="#38bdf8" stroke-width="3"/>
+            <line x1="280" y1="85" x2="450" y2="55" stroke="#ef4444" stroke-width="5"/>
+            <line x1="284" y1="92" x2="450" y2="80" stroke="#f59e0b" stroke-width="5"/>
+            <line x1="288" y1="99" x2="450" y2="105" stroke="#10b981" stroke-width="5"/>
+            <line x1="292" y1="106" x2="450" y2="130" stroke="#3b82f6" stroke-width="5"/>
+            <text x="250" y="172" text-anchor="middle" fill="#fde047" font-size="13" font-weight="bold">Dispersi Terjadi: Cahaya putih terurai menjadi warna-warna pelangi!</text>
+          </svg>` : `
+          <svg viewBox="0 0 500 180" width="100%">
+            <polygon points="250,25 195,145 305,145" fill="#bae6fd" opacity="0.3" stroke="#64748b" stroke-width="3"/>
+            <text x="250" y="172" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="bold">Cahaya dimatikan. Klik tombol untuk menyalakan kembali!</text>
+          </svg>`,
+        speechOn: 'Cahaya putih melewati prisma kaca dan terurai menjadi spektrum warna pelangi.',
+        speechOff: 'Sorotan cahaya ke prisma dimatikan.'
+      }
+    ];
+
+    function selectSim(idx) {
+      currentSimIdx = idx;
+      simState = true;
+      document.querySelectorAll('#simTabs .pill-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      renderSim();
+    }
+
+    function toggleSimAction() {
+      simState = !simState;
+      renderSim();
+      speakSimResult();
+    }
+
+    function renderSim() {
+      const cfg = simConfigs[currentSimIdx];
+      document.getElementById('simTitle').textContent = cfg.title;
+      document.getElementById('simDesc').textContent = cfg.desc;
+      document.getElementById('simCanvas').innerHTML = cfg.render(simState);
+      document.getElementById('simActionBtn').textContent = simState ? cfg.btnOn : cfg.btnOff;
+      document.getElementById('simStatusBadge').textContent = simState ? 'Status: Kondisi A' : 'Status: Kondisi B';
+    }
+
+    function speakSimResult() {
+      const cfg = simConfigs[currentSimIdx];
+      speakText(simState ? cfg.speechOn : cfg.speechOff);
+    }
+
+    // --- DATA & LOGIKA KUIS ---
+    const quizQuestions = [
+      {
+        q: '1. Berkas cahaya matahari yang masuk melalui celah ventilasi ruang kelas tampak lurus. Hal ini membuktikan bahwa cahaya bersifat ...',
+        options: ['Dapat dibiaskan', 'Merambat lurus', 'Dapat diuraikan', 'Menembus benda gelap'],
+        ans: 1,
+        exp: 'Berkas sinar lurus membuktikan bahwa cahaya merambat lurus.'
+      },
+      {
+        q: '2. Kita dapat melihat pemandangan luar rumah dari balik kaca jendela karena cahaya memiliki sifat ...',
+        options: ['Menembus benda bening', 'Dipantulkan secara baur', 'Dibiaskan oleh kaca', 'Terurai menjadi pelangi'],
+        ans: 0,
+        exp: 'Kaca jendela adalah benda bening yang dapat ditembus oleh cahaya.'
+      },
+      {
+        q: '3. Alat pada kendaraan bermotor yang memanfaatkan sifat cahaya dapat dipantulkan adalah ...',
+        options: ['Lampu sein', 'Kaca spion', 'Kaca depan', 'Ban kendaraan'],
+        ans: 1,
+        exp: 'Kaca spion menggunakan cermin untuk memantulkan bayangan benda di belakang kendaraan.'
+      },
+      {
+        q: '4. Pensil yang dicelupkan ke dalam gelas berisi air terlihat seperti patah akibat peristiwa ...',
+        options: ['Pemantulan cahaya', 'Penguraian cahaya', 'Pembiasan cahaya', 'Penyerapan cahaya'],
+        ans: 2,
+        exp: 'Cahaya mengalami pembiasan (pembelokan) saat melewati udara dan air yang berbeda kerapatannya.'
+      },
+      {
+        q: '5. Peristiwa terurainya cahaya putih matahari oleh titik-titik air hujan sehingga membentuk pelangi disebut ...',
+        options: ['Refleksi', 'Dispersi', 'Absorpsi', 'Isolasi'],
+        ans: 1,
+        exp: 'Penguraian cahaya putih menjadi spektrum warna pelangi disebut dispersi cahaya.'
+      }
+    ];
+
+    let qIdx = 0;
+    let qScore = 0;
+    let qLocked = false;
+
+    function loadQuiz() {
+      qLocked = false;
+      const item = quizQuestions[qIdx];
+      document.getElementById('quizCounter').textContent = `Soal ${qIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      const optWrap = document.getElementById('quizOptions');
+      optWrap.innerHTML = '';
+      item.options.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = `${['A', 'B', 'C', 'D'][i]}. ${text}`;
+        btn.onclick = () => checkQuizAnswer(i, btn);
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(choice, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = quizQuestions[qIdx];
+      const allOpts = document.querySelectorAll('.quiz-opt');
+      allOpts.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedback');
+      fb.style.display = 'block';
+
+      if (choice === item.ans) {
+        btn.classList.add('correct');
+        qScore += 20;
+        document.getElementById('quizScoreLive').textContent = qScore;
+        fb.style.background = '#d1fae5';
+        fb.style.color = '#065f46';
+        fb.textContent = `✅ Benar! ${item.exp}`;
+      } else {
+        btn.classList.add('wrong');
+        allOpts[item.ans].classList.add('correct');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `❌ Kurang tepat. ${item.exp}`;
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (qIdx === quizQuestions.length - 1) ? 'Lihat Skor Akhir 🏆' : 'Soal Berikutnya ➡️';
+    }
+
+    function nextQuizQuestion() {
+      qIdx++;
+      if (qIdx < quizQuestions.length) {
+        loadQuiz();
+      } else {
+        document.getElementById('quizCard').style.display = 'none';
+        document.getElementById('quizSummaryBox').style.display = 'block';
+        document.getElementById('quizFinalScore').textContent = qScore;
+        document.getElementById('quizFinalText').textContent =
+          qScore >= 80 ? 'Luar biasa! Pemahamanmu tentang sifat-sifat cahaya sangat baik!' : 'Terus semangat belajar dan coba ulangi simulasinya ya!';
+      }
+    }
+
+    function resetQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('quizScoreLive').textContent = '0';
+      document.getElementById('quizSummaryBox').style.display = 'none';
+      document.getElementById('quizCard').style.display = 'block';
+      loadQuiz();
+    }
+
+    function speakRangkuman() {
+      speakText('Rangkuman materi sifat cahaya. Satu, cahaya merambat lurus. Dua, cahaya menembus benda bening. Tiga, cahaya dapat dipantulkan. Empat, cahaya dapat dibiaskan. Lima, cahaya dapat diuraikan menjadi warna pelangi.');
+    }
+
+    // Inisialisasi awal
+    selectMateri(0);
+    selectSim(0);
+    loadQuiz();
+  </script>
+</body>
+</html>
