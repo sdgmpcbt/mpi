@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI IPAS Kelas 6 - Eksplorasi Sistem Gerak Manusia | SD Global Mandiri Patrol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 50%, #f0fdfa 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .screen {
+      display: none;
+      animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+    .panel {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-push {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+    }
+    .btn-push:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    /* Pulsing Hotspot Pins di Atas Gambar Anatomi */
+    .pin-dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      border: 2px solid #2dd4bf;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .pin-dot::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85);
+      animation: pulseRing 1.6s infinite;
+    }
+    .pin-dot:hover, .pin-dot.active {
+      background: #0f766e;
+      border-color: #fde047;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.9); }
+      70% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .piece-chip.selected {
+      background-color: #f59e0b !important;
+      color: #ffffff !important;
+      border-color: #d97706 !important;
+      transform: scale(1.05);
+    }
+    .piece-chip.done {
+      opacity: 0.38;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body class="text-slate-900 flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-teal-950 via-teal-900 to-teal-800 text-white px-4 py-3 shadow-lg sticky top-0 z-50 border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitas Sekolah -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center font-extrabold text-lg shadow-md">
+          Gm
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-wide leading-tight">
+            SD Global Mandiri Patrol
+          </h1>
+          <p class="text-xs text-teal-200 font-semibold">
+            Sistem Gerak Manusia • IPAS Kelas VI
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="goScreen('mapScreen')" class="btn-push bg-white hover:bg-teal-50 text-teal-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🏠</span>
+          <span>Menu Utama</span>
+        </button>
+        <button onclick="openModal('helpModal')" class="btn-push bg-white hover:bg-teal-50 text-teal-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>❓</span>
+          <span>Petunjuk</span>
+        </button>
+        <button id="voiceBtn" onclick="toggleVoice()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <span id="voiceIcon">🔊</span>
+          <span id="voiceLabel">Suara: Aktif</span>
+        </button>
+        <button onclick="toggleFullscreen()" title="Layar Penuh" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-3 py-2 rounded-xl text-xs sm:text-sm cursor-pointer border border-teal-500">
+          ⛶
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- 0. COVER SCREEN -->
+    <section id="coverScreen" class="screen active bg-white/95 rounded-3xl p-6 sm:p-10 shadow-xl border-3 border-teal-300">
+      <div class="bg-gradient-to-b from-teal-50/90 to-white rounded-2xl p-6 sm:p-10 text-center border-2 border-dashed border-teal-400">
+        <div class="w-14 h-14 bg-amber-500 text-slate-950 rounded-2xl flex items-center justify-center font-extrabold text-2xl mx-auto mb-3 shadow-md">
+          Gm
+        </div>
+        <p class="font-extrabold text-teal-800 text-xs sm:text-sm uppercase tracking-wider mb-2">
+          SD GLOBAL MANDIRI PATROL • Multimedia Pembelajaran Interaktif (MPI)
+        </p>
+        <span class="inline-block bg-teal-100 text-teal-950 font-extrabold text-xs px-4 py-1.5 rounded-full border border-teal-300 mb-4">
+          Kurikulum Merdeka • IPAS Kelas VI • Laboratorium Sains Virtual Fase C
+        </span>
+
+        <h2 class="text-3xl sm:text-5xl font-bold text-teal-950 mb-4 leading-tight">
+          EKSPLORASI SISTEM GERAK MANUSIA
+        </h2>
+
+        <p class="max-w-2xl mx-auto text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+          Selamat datang, Penjelajah Sains! Mari pelajari bagaimana <strong class="text-teal-900">rangka tubuh, sendi, otot, dan sistem saraf</strong> bekerja sama membuat tubuh kita bergerak lincah setiap hari melalui visual anatomi interaktif!
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+          <button onclick="startAdventure()" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🚀</span>
+            <span>MULAI BELAJAR</span>
+          </button>
+          <button onclick="openModal('helpModal')" class="btn-push bg-white hover:bg-slate-50 text-teal-950 border-2 border-teal-200 font-bold text-base px-6 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>📖</span>
+            <span>Petunjuk</span>
+          </button>
+          <button onclick="openModal('profilModal')" class="btn-push bg-white hover:bg-slate-50 text-teal-950 border-2 border-teal-200 font-bold text-base px-6 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>👩‍🏫</span>
+            <span>Profil &amp; Referensi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. PETA PETUALANGAN (MAIN MENU DENGAN GAMBAR ANATOMI 3D REALISTIS & PIN HOTSPOT) -->
+    <section id="mapScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-teal-300 mb-2">
+        🧭 PUSAT NAVIGASI MPI
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Peta Petualangan Sistem Gerak</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1">
+        Klik salah satu pin hotspot berdenyut di atas gambar anatomi 3D atau pilih kartu 5 langkah petualangan di samping!
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+        <!-- Gambar Anatomi 3D + 4 Pin Hotspot -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-4 text-center border-3 border-teal-400 shadow-lg">
+          <div class="relative max-w-[270px] mx-auto rounded-xl overflow-hidden bg-white">
+            <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMnKMoz-KG1Bo61ayGhNc4n_csgZxeJnZZLHHu5Mcygg6f5lPvsoKruwBjjLfinjzXUkfaqsQOwN_t5RQ"
+                 onerror="this.src='https://placehold.co/320x460/f0fdfa/0f766e?text=Anatomi+Rangka+3D'"
+                 alt="Anatomi Rangka Tubuh Manusia 3D"
+                 class="w-full h-auto block object-contain" />
+            <!-- Pin Hotspot Berdenyut -->
+            <button class="pin-dot" style="top: 12%; left: 50%;" onclick="openModule(1)" title="Pelajari Rangka">🦴 RANGKA</button>
+            <button class="pin-dot" style="top: 30%; left: 74%;" onclick="openModule(2)" title="Pelajari Sendi">⚙️ SENDI</button>
+            <button class="pin-dot" style="top: 41%; left: 26%;" onclick="openModule(3)" title="Pelajari Otot">💪 OTOT</button>
+            <button class="pin-dot" style="top: 56%; left: 52%;" onclick="openModule(4)" title="Pelajari Sistem Saraf">⚡ SARAF</button>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 font-semibold">
+            👆 Sentuh pin hotspot berdenyut di atas tubuh untuk membuka modul materi
+          </p>
+        </div>
+
+        <!-- 5 Langkah Petualangan -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div onclick="goScreen('tujuanScreen')" class="bg-slate-50 hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-600 rounded-2xl p-4 cursor-pointer transition-all hover:-translate-y-1">
+            <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">Langkah 1</span>
+            <h3 class="text-lg font-bold text-slate-900">1. Tujuan Belajar</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Capaian Pembelajaran (CP), Tujuan, dan 5 Indikator Kelas VI.</p>
+          </div>
+
+          <div onclick="openModule(1)" class="bg-slate-50 hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-600 rounded-2xl p-4 cursor-pointer transition-all hover:-translate-y-1">
+            <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">Langkah 2</span>
+            <h3 class="text-lg font-bold text-slate-900">2. Materi Inti</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">5 Modul: Rangka, Sendi, Otot, Sistem Saraf, &amp; Kelainan Gerak.</p>
+          </div>
+
+          <div onclick="openLab(1)" class="bg-slate-50 hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-600 rounded-2xl p-4 cursor-pointer transition-all hover:-translate-y-1">
+            <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">Langkah 3</span>
+            <h3 class="text-lg font-bold text-slate-900">3. Lab Simulasi</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">3 Percobaan Virtual: Rakit Rangka, Lengan Bionik, &amp; Dokter Cilik.</p>
+          </div>
+
+          <div onclick="goScreen('rangkumanScreen')" class="bg-slate-50 hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-600 rounded-2xl p-4 cursor-pointer transition-all hover:-translate-y-1">
+            <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">Langkah 4</span>
+            <h3 class="text-lg font-bold text-slate-900">4. Rangkuman</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Peta konsep kesimpulan materi sistem gerak manusia.</p>
+          </div>
+
+          <div onclick="goScreen('kuisScreen')" class="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 hover:border-amber-500 rounded-2xl p-4 cursor-pointer transition-all hover:-translate-y-1">
+            <span class="inline-block bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-0.5 rounded-full mb-1.5">
+              Langkah 5 • Evaluasi Akhir • 10 Soal + Lencana
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">5. Kuis Tantangan Sistem Gerak</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              Uji pemahamanmu dengan 10 soal pilihan ganda interaktif, pembahasan langsung, dan raih lencana <strong>Ahli Anatomi Muda</strong>!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TUJUAN PEMBELAJARAN -->
+    <section id="tujuanScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-teal-300 mb-2">
+            Kurikulum Merdeka • Fase C
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Kompetensi &amp; Tujuan Pembelajaran</h2>
+        </div>
+        <button onclick="speakTujuan()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span>
+          <span>Dengarkan Tujuan</span>
+        </button>
+      </div>
+
+      <div class="bg-teal-50 border-l-4 border-teal-700 rounded-2xl p-5 mb-4">
+        <h3 class="text-lg font-bold text-teal-950 mb-1">Capaian Pembelajaran (CP)</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Peserta didik melakukan simulasi dengan menggunakan gambar, bagan, alat, atau media sederhana tentang <strong>sistem organ tubuh manusia</strong> yang dikaitkan dengan cara menjaga kesehatan organ tubuhnya dengan benar.
+        </p>
+      </div>
+
+      <div class="bg-sky-50 border-l-4 border-sky-600 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-sky-950 mb-1">Tujuan Pembelajaran (TP)</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Murid kelas VI SD Global Mandiri Patrol dapat menjelaskan sistem gerak manusia yang meliputi <strong>rangka tubuh, sendi, otot, sistem saraf, serta kelainan pada sistem gerak</strong> dan penerapannya dalam menjaga kesehatan sehari-hari.
+        </p>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-900 mb-3">Indikator Ketercapaian Tujuan Pembelajaran:</h3>
+      <ul class="space-y-2.5 text-sm sm:text-base">
+        <li class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>1.</strong> Mengidentifikasi bagian rangka manusia beserta fungsinya.</li>
+        <li class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>2.</strong> Membedakan jenis-jenis sendi berdasarkan arah geraknya.</li>
+        <li class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>3.</strong> Menjelaskan jenis otot dan cara kerja otot bisep-trisep.</li>
+        <li class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>4.</strong> Membedakan jalur gerak sadar dan gerak refleks sistem saraf.</li>
+        <li class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>5.</strong> Menganalisis kelainan sistem gerak dan cara pencegahannya.</li>
+      </ul>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="goScreen('mapScreen')" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          🏠 Menu Utama
+        </button>
+        <button onclick="openModule(1)" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lanjut ke Materi Inti ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MATERI INTI (5 MODUL DENGAN VISUAL ANATOMI MEDIS) -->
+    <section id="materiScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-teal-300 mb-2">
+            Bagian Isi • 5 Modul Interaktif
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Eksplorasi Sistem Gerak</h2>
+        </div>
+        <button onclick="speakCurrentModule()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span>
+          <span>Dengarkan Penjelasan</span>
+        </button>
+      </div>
+
+      <!-- Tab 5 Modul -->
+      <div class="flex flex-wrap gap-2 my-5">
+        <button id="mTab1" onclick="openModule(1)" class="btn-push bg-teal-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">1. Rangka</button>
+        <button id="mTab2" onclick="openModule(2)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">2. Sendi</button>
+        <button id="mTab3" onclick="openModule(3)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">3. Otot</button>
+        <button id="mTab4" onclick="openModule(4)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">4. Saraf</button>
+        <button id="mTab5" onclick="openModule(5)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">5. Kelainan</button>
+      </div>
+
+      <!-- MODUL 1: RANGKA (GAMBAR 3D + 6 PIN HOTSPOT) -->
+      <div id="mPanel1" class="panel active">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-4 text-center border-2 border-teal-400 shadow-md">
+            <p class="text-xs sm:text-sm text-teal-900 font-bold mb-2">
+              👆 Klik pin pada rangka 3D atau tombol di samping!
+            </p>
+            <div class="relative max-w-[265px] mx-auto rounded-xl overflow-hidden bg-white">
+              <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMnKMoz-KG1Bo61ayGhNc4n_csgZxeJnZZLHHu5Mcygg6f5lPvsoKruwBjjLfinjzXUkfaqsQOwN_t5RQ"
+                   onerror="this.src='https://placehold.co/320x460/f0fdfa/0f766e?text=Rangka+Manusia+3D'"
+                   alt="Diagram Anatomi Rangka Manusia Lengkap"
+                   class="w-full h-auto block object-contain" />
+              <button class="pin-dot active" id="pin-skull" style="top: 11%; left: 48%;" onclick="selectBone('skull')">Tengkorak</button>
+              <button class="pin-dot" id="pin-ribs" style="top: 28%; left: 48%;" onclick="selectBone('ribs')">Rusuk</button>
+              <button class="pin-dot" id="pin-spine" style="top: 37%; left: 50%;" onclick="selectBone('spine')">T. Belakang</button>
+              <button class="pin-dot" id="pin-pelvis" style="top: 47%; left: 49%;" onclick="selectBone('pelvis')">Panggul</button>
+              <button class="pin-dot" id="pin-arms" style="top: 39%; left: 75%;" onclick="selectBone('arms')">Lengan</button>
+              <button class="pin-dot" id="pin-legs" style="top: 68%; left: 58%;" onclick="selectBone('legs')">Tungkai</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Rangka Tubuh: Alat Gerak Pasif</h3>
+            <p class="text-sm sm:text-base text-slate-600 my-2 leading-relaxed">
+              Rangka adalah susunan tulang yang saling berhubungan. Rangka disebut <strong>alat gerak pasif</strong> karena tulang tidak dapat bergerak sendiri tanpa digerakkan oleh otot.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+              <button id="btn-skull" onclick="selectBone('skull')" class="bone-btn border-2 border-teal-700 bg-teal-100 text-teal-950 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">💀 Tengkorak</button>
+              <button id="btn-ribs" onclick="selectBone('ribs')" class="bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">🫁 Tulang Rusuk &amp; Dada</button>
+              <button id="btn-spine" onclick="selectBone('spine')" class="bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">🦴 Tulang Belakang</button>
+              <button id="btn-pelvis" onclick="selectBone('pelvis')" class="bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">🦴 Tulang Panggul</button>
+              <button id="btn-arms" onclick="selectBone('arms')" class="bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">💪 Anggota Gerak Atas</button>
+              <button id="btn-legs" onclick="selectBone('legs')" class="bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer">🦵 Anggota Gerak Bawah</button>
+            </div>
+            <div id="boneDetailBox" class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-4">
+              <small class="text-teal-800 font-extrabold uppercase tracking-wider">Detail Bagian Terpilih:</small>
+              <h4 class="text-lg font-bold text-slate-900 mt-0.5">Rangka Kepala (Tengkorak)</h4>
+              <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                Tersusun atas tulang pipih yang menyatu kuat (tulang dahi, ubun-ubun, pelipis, dan rahang). Berfungsi utama melindungi organ paling vital yaitu <strong>otak, mata, dan telinga dalam</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 2: SENDI -->
+      <div id="mPanel2" class="panel">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Sendi: Penghubung Antartulang</h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 mb-4">
+          <strong>Sendi</strong> adalah tempat bertemunya dua tulang atau lebih sehingga rangka tubuh dapat digerakkan dengan luwes.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">1 Arah</span>
+            <h4 class="text-lg font-bold text-slate-900">1. Sendi Engsel</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Bergerak ke <strong>satu arah</strong> seperti engsel pintu.<br><strong>Contoh:</strong> Siku lengan dan lutut kaki.</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">Segala Arah</span>
+            <h4 class="text-lg font-bold text-slate-900">2. Sendi Peluru</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Memungkinkan gerakan bebas ke <strong>segala arah</strong> (memutar penuh).<br><strong>Contoh:</strong> Bahu (lengan atas) dan pinggul (paha).</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">Berputar</span>
+            <h4 class="text-lg font-bold text-slate-900">3. Sendi Putar</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Satu tulang menjadi poros sehingga tulang lain dapat <strong>berputar</strong>.<br><strong>Contoh:</strong> Tulang leher (tengkorak &amp; tulang atlas).</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">2 Arah</span>
+            <h4 class="text-lg font-bold text-slate-900">4. Sendi Pelana</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Bergerak ke <strong>dua arah</strong> (depan-belakang &amp; kiri-kanan) seperti menunggang kuda.<br><strong>Contoh:</strong> Pangkal ibu jari (jempol).</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">Menggeser</span>
+            <h4 class="text-lg font-bold text-slate-900">5. Sendi Geser</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Memungkinkan gerakan <strong>bergeser</strong> antartulang yang permukaannya rata.<br><strong>Contoh:</strong> Pergelangan tangan &amp; pergelangan kaki.</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <span class="float-right bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">2 Sumbu</span>
+            <h4 class="text-lg font-bold text-slate-900">6. Sendi Gulung</h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Memungkinkan gerakan maju-mundur dan ke samping secara terbatas.<br><strong>Contoh:</strong> Tulang rahang &amp; pergelangan tangan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 3: OTOT (DENGAN GAMBAR ANATOMI BISEP-TRISEP) -->
+      <div id="mPanel3" class="panel">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Otot: Alat Gerak Aktif</h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 mb-4">
+          <strong>Otot</strong> disebut alat gerak aktif karena mampu berkontraksi (memendek dan menegang) serta berelaksasi (memanjang dan mengendur) untuk menggerakkan tulang.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-6">
+          <div class="lg:col-span-5 bg-white border-2 border-slate-200 rounded-2xl p-4 text-center shadow-xs">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSpTuRD3SYjH_zyz5WypFJkxTYnYwSCnbdplpNapo5CDbxbQw7rqQVP71T6WxeTd2uOao8bEdwEtSw8rCQ"
+                 onerror="this.src='https://placehold.co/360x260/fffbeb/b45309?text=Anatomi+Bisep+%26+Trisep'"
+                 alt="Diagram Anatomi Kontraksi Otot Bisep dan Relaksasi Trisep"
+                 class="max-w-full max-h-64 mx-auto rounded-xl object-contain" />
+            <p class="text-xs text-slate-600 mt-2.5 font-semibold">
+              Ilustrasi Medis: Otot Bisep Berkontraksi (Memendek) &amp; Trisep Berelaksasi (Memanjang)
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+              <h4 class="text-base sm:text-lg font-bold text-amber-950">1. Otot Lurik (Otot Rangka)</h4>
+              <p class="text-sm text-slate-700 mt-1 leading-relaxed">Menempel pada rangka, berbentuk silindris bercorak gelap-terang, bekerja secara <strong>sadar</strong> (sesuai perintah otak), dan cepat lelah.</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+              <h4 class="text-base sm:text-lg font-bold text-amber-950">2. Otot Polos</h4>
+              <p class="text-sm text-slate-700 mt-1 leading-relaxed">Berbentuk gelendong dengan satu inti di tengah, terdapat pada organ dalam (lambung, usus, pembuluh darah), bekerja secara <strong>tak sadar</strong>.</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+              <h4 class="text-base sm:text-lg font-bold text-amber-950">3. Otot Jantung</h4>
+              <p class="text-sm text-slate-700 mt-1 leading-relaxed">Bentuknya mirip otot lurik namun bercabang, hanya terdapat di dinding jantung, bekerja <strong>tak sadar</strong> tanpa henti memompa darah.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Antagonis Bisep & Trisep -->
+        <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-5 text-center">
+          <h4 class="text-lg font-bold text-teal-950">Uji Coba Kerja Antagonis: Bisep &amp; Trisep</h4>
+          <p id="armStateText" class="font-bold text-teal-900 text-sm sm:text-base my-3">
+            Lengan Menekuk: Bisep berkontraksi (memendek &amp; membesar), Trisep berelaksasi.
+          </p>
+          <div class="flex justify-center gap-3">
+            <button onclick="setArmAction('bend')" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              💪 Tekuk Lengan
+            </button>
+            <button onclick="setArmAction('straight')" class="btn-push bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+              🖐️ Luruskan Lengan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 4: SISTEM SARAF (DENGAN DIAGRAM SARAF PUSAT & TEPI) -->
+      <div id="mPanel4" class="panel">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Sistem Saraf: Pusat Kendali Gerak</h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 mb-4">
+          Tulang dan otot tidak dapat bekerja tanpa perintah dari <strong>sistem saraf</strong> (otak, sumsum tulang belakang, dan sel saraf).
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white border-2 border-slate-200 rounded-2xl p-4 text-center shadow-xs">
+            <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSyZvQ9kUzRIgzn1e8IcEunBEhIDpjUc9e5_zN_0-QR510si1CexP6wLGUWx0z07zlHq-EjlhadOPqMRk0"
+                 onerror="this.src='https://placehold.co/320x420/f0f9ff/0369a1?text=Sistem+Saraf+Manusia'"
+                 alt="Diagram Sistem Saraf Pusat dan Tepi Manusia"
+                 class="max-w-full max-h-72 mx-auto rounded-xl object-contain" />
+            <p class="text-xs text-slate-600 mt-2.5 font-semibold">
+              Sistem Saraf Pusat (Otak &amp; Sumsum Tulang Belakang) serta Jaringan Saraf Tepi
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+              <span class="inline-block bg-sky-100 text-sky-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Pusat: Otak</span>
+              <h4 class="text-lg font-bold text-slate-900">1. Gerak Sadar</h4>
+              <p class="text-sm text-slate-600 mt-1 mb-3">Gerakan yang dilakukan dengan sengaja dan disadari, seperti menulis, berjalan, atau menendang bola.</p>
+              <div class="flex flex-wrap items-center gap-2 font-bold text-xs sm:text-sm">
+                <span class="bg-teal-700 text-white px-3.5 py-2 rounded-xl">Rangsang</span> ➔
+                <span class="bg-teal-700 text-white px-3.5 py-2 rounded-xl">Saraf Sensorik</span> ➔
+                <span class="bg-sky-700 text-white px-3.5 py-2 rounded-xl">OTAK</span> ➔
+                <span class="bg-teal-700 text-white px-3.5 py-2 rounded-xl">Saraf Motorik</span> ➔
+                <span class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl">Otot (Gerak)</span>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+              <span class="inline-block bg-amber-200 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Pusat: Sumsum Tulang Belakang</span>
+              <h4 class="text-lg font-bold text-slate-900">2. Gerak Refleks</h4>
+              <p class="text-sm text-slate-700 mt-1 mb-3">Gerakan spontan dan sangat cepat untuk melindungi tubuh dari bahaya tanpa dipikirkan otak terlebih dahulu (misal: menyentuh benda panas).</p>
+              <div class="flex flex-wrap items-center gap-2 font-bold text-xs sm:text-sm">
+                <span class="bg-rose-600 text-white px-3.5 py-2 rounded-xl">Rangsang Bahaya</span> ➔
+                <span class="bg-teal-700 text-white px-3.5 py-2 rounded-xl">Saraf Sensorik</span> ➔
+                <span class="bg-amber-500 text-slate-950 px-3.5 py-2 rounded-xl">SUMSUM TULANG BELAKANG</span> ➔
+                <span class="bg-teal-700 text-white px-3.5 py-2 rounded-xl">Saraf Motorik</span> ➔
+                <span class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl">Otot Menghindar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 5: KELAINAN SISTEM GERAK (DENGAN DIAGRAM SKOLIOSIS / LORDOSIS / KIFOSIS) -->
+      <div id="mPanel5" class="panel">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Kelainan Sistem Gerak &amp; Cara Menjaganya</h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 mb-4">
+          Kebiasaan duduk yang salah, kurangnya vitamin D dan kalsium, atau cedera dapat menyebabkan kelainan pada tulang dan otot.
+        </p>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 text-center mb-5 shadow-xs">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRZxoBenKKg7PzaygxkSTkKKLsRshvciNuJBCDQfr1Eyzn8K02mSvSTxOvAq_QUL8CdpWd0JapKgZMFCGE"
+               onerror="this.src='https://placehold.co/560x240/f8fafc/334155?text=Perbandingan+Skoliosis+Lordosis+Kifosis'"
+               alt="Diagram Kelainan Tulang Belakang Skoliosis Lordosis Kifosis"
+               class="max-w-full max-h-64 mx-auto rounded-xl object-contain" />
+          <p class="text-xs text-slate-600 mt-2.5 font-semibold">
+            Perbandingan Kelainan Tulang Belakang: Skoliosis (Huruf S), Lordosis (Melengkung ke Depan), dan Kifosis (Bungkuk)
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+            <h4 class="font-bold text-emerald-950">Postur Normal</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5">Tulang belakang tegak sejajar dan sehat.</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center">
+            <h4 class="font-bold text-slate-900">Kifosis (Bungkuk)</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Tulang belakang melengkung ke belakang akibat sering membungkuk.</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center">
+            <h4 class="font-bold text-slate-900">Lordosis</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Tulang belakang bagian pinggang melengkung berlebihan ke depan.</p>
+          </div>
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center">
+            <h4 class="font-bold text-slate-900">Skoliosis (Huruf S)</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Tulang belakang melengkung ke samping kanan atau kiri.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+          <h4 class="text-base font-bold text-slate-900 mb-2">Gangguan Tulang &amp; Otot Lainnya:</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 mb-4">
+            <li><strong>Rakitis:</strong> Tulang kaki melengkung membentuk huruf O atau X akibat kekurangan <strong>Vitamin D</strong>.</li>
+            <li><strong>Osteoporosis:</strong> Pengeroposan tulang karena kekurangan <strong>kalsium</strong>.</li>
+            <li><strong>Kram &amp; Atrofi Otot:</strong> Kram adalah kejang otot mendadak; Atrofi adalah otot mengecil karena jarang digerakkan.</li>
+          </ul>
+          <h4 class="text-base font-bold text-teal-900 mb-1">Tips Menjaga Sistem Gerak Sehat:</h4>
+          <p class="text-sm text-teal-800 font-semibold leading-relaxed">
+            ✅ Duduk dengan posisi punggung tegak saat belajar. &nbsp;|&nbsp;
+            ✅ Berjemur sinar matahari pagi (10–15 menit) untuk vitamin D. &nbsp;|&nbsp;
+            ✅ Konsumsi makanan kaya kalsium (susu, ikan, sayuran hijau) &amp; olahraga teratur.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="prevModule()" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Modul Sebelumnya
+        </button>
+        <span id="modIndicator" class="font-extrabold text-sm text-slate-700">Modul 1 dari 5</span>
+        <button onclick="nextModule()" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Modul Berikutnya ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. LAB SIMULASI (3 LABORATORIUM VIRTUAL) -->
+    <section id="labScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-teal-300 mb-2">
+        🔬 Aktivitas Praktik • 3 Laboratorium Virtual
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Lab Simulasi Sistem Gerak</h2>
+
+      <div class="flex flex-wrap gap-2 my-5">
+        <button id="lTab1" onclick="openLab(1)" class="btn-push bg-teal-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">Lab 1: Rakit Rangka Manusia</button>
+        <button id="lTab2" onclick="openLab(2)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">Lab 2: Kendali Lengan Bionik</button>
+        <button id="lTab3" onclick="openLab(3)" class="btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer">Lab 3: Dokter Cilik Postur</button>
+      </div>
+
+      <!-- LAB 1: RAKIT RANGKA PADA PIN GAMBAR ANATOMI -->
+      <div id="lPanel1" class="panel active bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+          <p class="text-sm sm:text-base text-slate-700">
+            <strong>Petunjuk:</strong> Klik nama potongan tulang di kotak kiri, lalu klik titik pin target yang tepat pada gambar rangka!
+          </p>
+          <div class="flex items-center gap-2">
+            <span class="bg-teal-100 text-teal-950 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-full">
+              Terpasang: <span id="bonePlacedCount">0</span> / 6
+            </span>
+            <button onclick="initBoneLab()" class="btn-push bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+              🔄 Ulangi
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-4">
+          <div class="lg:col-span-6">
+            <h4 class="font-bold text-slate-900 mb-2">Kotak Potongan Tulang:</h4>
+            <div id="bonePiecesTray" class="flex flex-wrap gap-2.5 my-3"></div>
+            <p id="boneLabFeedback" class="font-bold text-teal-900 text-sm sm:text-base mt-4 bg-teal-50 p-3.5 rounded-xl border border-teal-300">
+              Pilih salah satu nama tulang di atas untuk mulai merakit!
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-4 text-center border-2 border-teal-400 shadow-sm">
+            <div class="relative max-w-[260px] mx-auto rounded-xl overflow-hidden bg-white">
+              <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMnKMoz-KG1Bo61ayGhNc4n_csgZxeJnZZLHHu5Mcygg6f5lPvsoKruwBjjLfinjzXUkfaqsQOwN_t5RQ"
+                   onerror="this.src='https://placehold.co/320x460/f0fdfa/0f766e?text=Rangka+Target'"
+                   alt="Siluet Rangka Manusia untuk Perakitan"
+                   class="w-full h-auto block object-contain" />
+              <button class="pin-dot" id="slot-tengkorak" style="top: 11%; left: 48%;" onclick="placeBone('tengkorak')">Pin 1</button>
+              <button class="pin-dot" id="slot-rusuk" style="top: 28%; left: 48%;" onclick="placeBone('rusuk')">Pin 2</button>
+              <button class="pin-dot" id="slot-belakang" style="top: 37%; left: 50%;" onclick="placeBone('belakang')">Pin 3</button>
+              <button class="pin-dot" id="slot-lengan" style="top: 39%; left: 75%;" onclick="placeBone('lengan')">Pin 4</button>
+              <button class="pin-dot" id="slot-panggul" style="top: 47%; left: 49%;" onclick="placeBone('panggul')">Pin 5</button>
+              <button class="pin-dot" id="slot-kaki" style="top: 68%; left: 58%;" onclick="placeBone('kaki')">Pin 6</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: KENDALI LENGAN BIONIK & UJI REFLEKS -->
+      <div id="lPanel2" class="panel bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6">
+        <h4 class="text-lg font-bold text-slate-900">1. Tuas Kendali Otot Antagonis (Bisep &amp; Trisep)</h4>
+        <p class="text-sm text-slate-600 mt-1 mb-4">Geser tuas di bawah untuk mengatur tingkat kontraksi otot bisep saat mengangkat beban:</p>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-3">
+          <span class="text-xs sm:text-sm font-bold text-slate-600">Lengan Lurus (0%)</span>
+          <input type="range" id="bicepSlider" min="0" max="100" value="20" oninput="updateBicepSlider(this.value)" class="flex-1 min-w-[160px] accent-teal-700 cursor-pointer">
+          <span id="bicepPct" class="bg-teal-100 text-teal-950 font-extrabold px-3 py-1 rounded-full text-sm">20%</span>
+          <span class="text-xs sm:text-sm font-bold text-slate-600">Lengan Menekuk (100%)</span>
+        </div>
+        <p id="bicepSliderStatus" class="mt-3 font-bold text-teal-900 text-sm sm:text-base">
+          Status: Lengan dalam posisi santai. Otot bisep memanjang (relaksasi), sedangkan otot trisep sedikit menegang.
+        </p>
+
+        <hr class="my-6 border-t-2 border-dashed border-slate-300">
+
+        <h4 class="text-lg font-bold text-slate-900">2. Uji Coba Gerak Refleks Sistem Saraf</h4>
+        <p class="text-sm text-slate-600 mt-1 mb-3">Apa yang terjadi jika jari tangan tanpa sengaja menyentuh panci panas?</p>
+        <button onclick="triggerReflexTest()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+          <span>🔥</span>
+          <span>Sentuh Panci Panas! (Uji Refleks)</span>
+        </button>
+
+        <div id="reflexOutput" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 mt-4 text-amber-950 text-sm sm:text-base leading-relaxed">
+          ⚡ <strong>WUSHH! Gerak Refleks Terjadi!</strong> Reseptor kulit mengirim sinyal cepat melalui saraf sensorik ke <strong>Sumsum Tulang Belakang</strong>, lalu memerintahkan otot bisep berkontraksi menarik tangan menjauhi panci panas!
+        </div>
+      </div>
+
+      <!-- LAB 3: DOKTER CILIK POSTUR (3 PASIEN) -->
+      <div id="lPanel3" class="panel bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+          <p class="text-sm sm:text-base text-slate-700">
+            <strong>Misi Dokter Cilik:</strong> Periksa keluhan 3 pasien di bawah ini dan pilih diagnosis kelainan sistem gerak yang tepat!
+          </p>
+          <span class="bg-teal-100 text-teal-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">
+            Pasien Sembuh: <strong id="curedCount">0</strong> / 3
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Pasien 1 -->
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-0.5 rounded-full mb-2">Pasien #1 • Bima</span>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                "Dok, punggungku terasa pegal dan terlihat <strong>membungkuk ke belakang</strong> karena aku sering membaca sambil membungkuk di meja rendah."
+              </p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="diagnosePatient(1, true)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                A. Kifosis (Tulang punggung membungkuk)
+              </button>
+              <button onclick="diagnosePatient(1, false)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                B. Rakitis (Kekurangan Vitamin D)
+              </button>
+              <p id="pat1Msg" class="font-bold text-xs mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Pasien 2 -->
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-0.5 rounded-full mb-2">Pasien #2 • Sari</span>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                "Dok, bahuku tinggi sebelah. Tulang belakangku ternyata <strong>melengkung ke samping membentuk huruf S</strong> karena sering membawa tas berat di satu bahu."
+              </p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="diagnosePatient(2, false)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                A. Lordosis (Melengkung ke depan)
+              </button>
+              <button onclick="diagnosePatient(2, true)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                B. Skoliosis (Melengkung ke samping)
+              </button>
+              <p id="pat2Msg" class="font-bold text-xs mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Pasien 3 -->
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-0.5 rounded-full mb-2">Pasien #3 • Dodi</span>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                "Dok, tulang kakiku tumbuh <strong>melengkung menyerupai huruf O</strong>. Aku memang jarang berjemur sinar matahari pagi dan kurang minum susu."
+              </p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="diagnosePatient(3, true)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                A. Rakitis (Kurang Vitamin D &amp; Kalsium)
+              </button>
+              <button onclick="diagnosePatient(3, false)" class="w-full text-left bg-slate-50 hover:bg-teal-50 border-2 border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                B. Kram Otot (Kejang otot sementara)
+              </button>
+              <p id="pat3Msg" class="font-bold text-xs mt-1"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="openModule(5)" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Kembali ke Materi
+        </button>
+        <button onclick="goScreen('rangkumanScreen')" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lihat Rangkuman ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. PETA KONSEP RANGKUMAN -->
+    <section id="rangkumanScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full border border-teal-300 mb-2">
+            Kesimpulan Utama
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Peta Konsep Sistem Gerak Manusia</h2>
+        </div>
+        <button onclick="speakRangkuman()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span>
+          <span>Dengarkan Rangkuman</span>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-teal-50 border-l-4 border-teal-700 p-4 rounded-xl">
+          <h4 class="font-bold text-teal-950">1. Rangka Tubuh</h4>
+          <p class="text-sm text-slate-700 mt-1">Merupakan <strong>alat gerak pasif</strong>. Terbagi atas rangka kepala (tengkorak), rangka badan, dan rangka anggota gerak. Berfungsi menegakkan tubuh serta melindungi organ vital.</p>
+        </div>
+        <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-xl">
+          <h4 class="font-bold text-sky-950">2. Sendi</h4>
+          <p class="text-sm text-slate-700 mt-1">Penghubung antartulang yang memungkinkan variasi gerak: <strong>engsel</strong> (siku/lutut), <strong>peluru</strong> (bahu/pinggul), <strong>putar</strong> (leher), <strong>pelana</strong> (ibu jari), <strong>geser</strong>, dan <strong>gulung</strong>.</p>
+        </div>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl">
+          <h4 class="font-bold text-amber-950">3. Otot</h4>
+          <p class="text-sm text-slate-700 mt-1">Merupakan <strong>alat gerak aktif</strong> yang bekerja dengan berkontraksi dan berelaksasi. Terdiri atas otot lurik (sadar), otot polos (tak sadar), dan otot jantung (tak sadar).</p>
+        </div>
+        <div class="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-xl">
+          <h4 class="font-bold text-purple-950">4. Sistem Saraf</h4>
+          <p class="text-sm text-slate-700 mt-1">Pusat kendali tubuh (otak, sumsum tulang belakang, saraf). Mengatur <strong>gerak sadar</strong> (melalui otak) dan <strong>gerak refleks</strong> (cepat melalui sumsum tulang belakang).</p>
+        </div>
+        <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-xl">
+          <h4 class="font-bold text-emerald-950">5. Kesehatan &amp; Kelainan Sistem Gerak</h4>
+          <p class="text-sm text-slate-700 mt-1">Kelainan tulang seperti <strong>kifosis, lordosis, skoliosis, rakitis, dan osteoporosis</strong> dapat dicegah dengan posisi duduk tegak, berolahraga teratur, berjemur sinar matahari pagi, serta mengonsumsi makanan kaya kalsium dan vitamin D.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="openLab(1)" class="btn-push bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Kembali ke Simulasi
+        </button>
+        <button onclick="goScreen('kuisScreen')" class="btn-push bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Mulai Kuis Tantangan! 🏆
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. KUIS TANTANGAN (10 SOAL PILIHAN GANDA) -->
+    <section id="kuisScreen" class="screen bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-3 border-teal-300">
+      <span class="inline-block bg-amber-100 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full border border-amber-300 mb-2">
+        Evaluasi Pembelajaran IPAS
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Kuis Tantangan Sistem Gerak</h2>
+
+      <!-- Form Nama Peserta -->
+      <div id="quizStartBox" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 mt-5 max-w-lg">
+        <p class="text-sm sm:text-base text-slate-600 mb-4">
+          Jawab <strong>10 soal pilihan ganda</strong> dengan teliti. Setiap jawaban akan langsung disertai pembahasan agar kamu makin paham!
+        </p>
+        <label class="font-bold text-slate-800 text-sm block mb-1.5">Masukkan Nama Lengkapmu:</label>
+        <input type="text" id="studentNameInput" placeholder="Contoh: Bima Pratama" class="w-full p-3 border-2 border-slate-300 focus:border-teal-600 focus:outline-none rounded-xl text-base mb-4 bg-white">
+        <button onclick="startQuiz()" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-6 py-3 rounded-xl text-sm sm:text-base cursor-pointer">
+          MULAI KERJAKAN SOAL ▶
+        </button>
+      </div>
+
+      <!-- Area Soal -->
+      <div id="quizPlayBox" class="hidden bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 mt-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 font-extrabold text-teal-900 text-sm mb-3">
+          <span>Peserta: <span id="displayStudentName" class="text-slate-900">Siswa</span></span>
+          <span class="bg-teal-100 px-3 py-1 rounded-full">
+            <span id="qCounter">Soal 1 / 10</span> · Benar: <span id="qCorrectLive">0</span>
+          </span>
+        </div>
+        <span id="qTopicTag" class="inline-block bg-sky-100 text-sky-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Topik: Rangka Tubuh</span>
+        <h3 id="qPrompt" class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Pertanyaan akan tampil di sini...</h3>
+        <div id="qOptions" class="space-y-2.5"></div>
+        <div id="qFeedback" class="hidden mt-4 p-4 rounded-xl text-sm sm:text-base font-semibold"></div>
+        <div class="text-right mt-5">
+          <button id="qNextBtn" onclick="nextQuiz()" class="hidden btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Soal Berikutnya ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Hasil Akhir & Lencana Ahli Anatomi Muda -->
+      <div id="quizResultBox" class="hidden text-center bg-teal-50 border-3 border-teal-400 rounded-3xl p-6 sm:p-8 mt-5">
+        <span class="inline-block bg-teal-200 text-teal-950 font-extrabold text-xs px-4 py-1 rounded-full mb-2">
+          Hasil Evaluasi Akhir • SD Global Mandiri Patrol
+        </span>
+        <h2 id="congratsTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 my-1">Selamat, Siswa!</h2>
+        <div class="text-5xl my-2">🏅</div>
+        <div class="inline-block bg-amber-400 text-slate-950 font-extrabold text-sm px-4 py-1 rounded-full shadow-xs">
+          Lencana: Ahli Anatomi Muda
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mt-3 mb-6">
+          Luar biasa! Pemahamanmu tentang sistem gerak manusia sangat hebat.
+        </p>
+
+        <div class="flex justify-center gap-4 flex-wrap mb-7">
+          <div class="bg-white px-6 py-4 rounded-2xl border-2 border-teal-300 shadow-xs">
+            <small class="font-bold text-slate-500 block">SKOR AKHIR</small>
+            <div id="finalScoreNum" class="text-3xl sm:text-4xl font-black text-teal-800">100</div>
+          </div>
+          <div class="bg-white px-6 py-4 rounded-2xl border-2 border-emerald-300 shadow-xs">
+            <small class="font-bold text-slate-500 block">BENAR</small>
+            <div id="finalRightNum" class="text-3xl sm:text-4xl font-black text-emerald-600">10</div>
+          </div>
+          <div class="bg-white px-6 py-4 rounded-2xl border-2 border-rose-300 shadow-xs">
+            <small class="font-bold text-slate-500 block">SALAH</small>
+            <div id="finalWrongNum" class="text-3xl sm:text-4xl font-black text-rose-600">0</div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-3 flex-wrap">
+          <button onclick="resetQuizScreen()" class="btn-push bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🔄 Ulangi Kuis
+          </button>
+          <button onclick="openModule(1)" class="btn-push bg-white border border-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            📖 Pelajari Materi Lagi
+          </button>
+          <button onclick="goScreen('mapScreen')" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🏠 Menu Utama
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 px-4 text-xs sm:text-sm text-slate-600">
+    © 2026 <strong>SD Global Mandiri Patrol</strong> — Mata Pelajaran IPAS Kelas VI •
+    <a href="#" onclick="openModal('profilModal'); return false;" class="text-teal-800 font-bold underline">Referensi &amp; Profil Pengembang</a>
+  </footer>
+
+  <!-- PETUNJUK MODAL -->
+  <div id="helpModal" onclick="if(event.target===this) closeModal('helpModal')" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-teal-300">
+      <h3 class="text-xl font-bold text-teal-950 mb-1">Petunjuk Penggunaan MPI</h3>
+      <p class="text-sm text-slate-600 mb-3">Panduan tombol navigasi dan cara belajar interaktif:</p>
+      <ul class="space-y-2 text-sm text-slate-700 bg-teal-50 p-4 rounded-2xl border border-teal-200">
+        <li>🏠 <strong>Menu Utama:</strong> Kembali ke Peta Petualangan dari halaman mana pun.</li>
+        <li>🔊 <strong>Tombol Suara &amp; Narasi:</strong> Mengaktifkan narasi suara Bahasa Indonesia (<code>id-ID</code>) pada materi, simulasi, dan kuis.</li>
+        <li>👆 <strong>Hotspot Anatomi:</strong> Klik titik pin berdenyut di atas gambar anatomi 3D untuk membedah bagian tulang dan organ gerak.</li>
+        <li>⛶ <strong>Layar Penuh:</strong> Memperbesar tampilan aplikasi agar lebih nyaman digunakan di kelas.</li>
+      </ul>
+      <div class="text-right mt-5">
+        <button onclick="closeModal('helpModal')" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Saya Mengerti! 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIL MODAL -->
+  <div id="profilModal" onclick="if(event.target===this) closeModal('profilModal')" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-amber-300">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center font-extrabold text-lg">Gm</div>
+        <div>
+          <h3>Profil Pengembang &amp; Referensi</h3>
+          <small class="text-slate-500 font-semibold">SD Global Mandiri Patrol</small>
+        </div>
+      </div>
+      <div class="bg-teal-50 p-4 rounded-2xl border border-teal-200 mb-3 text-sm leading-relaxed text-slate-800">
+        <strong class="text-teal-950">Identitas Pengembang Media</strong><br>
+        <strong>Penyusun:</strong> Guru Kelas VI (Mata Pelajaran IPAS)<br>
+        <strong>Instansi:</strong> SD Global Mandiri Patrol<br>
+        <strong>Sasaran:</strong> Peserta Didik Kelas VI Sekolah Dasar (Fase C)<br>
+        <strong>Tahun Pengembangan:</strong> 2026
+      </div>
+      <p class="font-bold text-sm text-slate-900 mb-1.5">Daftar Referensi Materi:</p>
+      <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-600 space-y-1.5 leading-relaxed">
+        <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Buku Panduan Guru &amp; Siswa Ilmu Pengetahuan Alam dan Sosial (IPAS) untuk SD/MI Kelas VI</em>. Jakarta: Pusat Perbukuan.</li>
+        <li>Tortora, G. J., &amp; Derrickson, B. (2017). <em>Principles of Anatomy and Physiology</em>. John Wiley &amp; Sons.</li>
+      </ol>
+      <div class="text-right mt-5">
+        <button onclick="closeModal('profilModal')" class="btn-push bg-teal-700 hover:bg-teal-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NARASI SUARA BAHASA INDONESIA EKSPLISIT (id-ID)
+    // =========================================================================
+    let voiceActive = true;
+    let idVoice = null;
+
+    function loadIDVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      idVoice =
+        voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+        voices.find(v => v.name.toLowerCase().includes('indonesia')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadIDVoice();
+      window.speechSynthesis.onvoiceschanged = loadIDVoice;
+    }
+
+    function toggleVoice() {
+      voiceActive = !voiceActive;
+      const iconEl = document.getElementById('voiceIcon');
+      const labelEl = document.getElementById('voiceLabel');
+      if (voiceActive) {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'Suara: Aktif';
+        speak('Suara pemandu diaktifkan.');
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = 'Suara: Nonaktif';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text) {
+      if (!voiceActive || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!idVoice) loadIDVoice();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      if (idVoice) u.voice = idVoice;
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 2. NAVIGASI UTAMA & MODAL
+    // =========================================================================
+    function goScreen(id) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startAdventure() {
+      speak('Selamat datang di Eksplorasi Sistem Gerak Manusia SD Global Mandiri Patrol! Sentuh pin hotspot pada gambar anatomi untuk mulai belajar.');
+      goScreen('mapScreen');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function speakTujuan() {
+      speak('Tujuan pembelajaran. Murid kelas enam SD Global Mandiri Patrol dapat menjelaskan sistem gerak manusia yang meliputi rangka tubuh, sendi, otot, sistem saraf, serta kelainan pada sistem gerak dan penerapannya dalam menjaga kesehatan sehari-hari.');
+    }
+
+    function speakRangkuman() {
+      speak('Peta konsep sistem gerak manusia. Satu, rangka tubuh sebagai alat gerak pasif. Dua, sendi sebagai penghubung antartulang. Tiga, otot sebagai alat gerak aktif. Empat, sistem saraf mengatur gerak sadar dan gerak refleks. Lima, jaga kesehatan tulang dengan duduk tegak, berolahraga, dan konsumsi kalsium serta vitamin D.');
+    }
+
+    // =========================================================================
+    // 3. MATERI INTI (5 MODUL)
+    // =========================================================================
+    let currentMod = 1;
+
+    function openModule(num) {
+      currentMod = num;
+      goScreen('materiScreen');
+      for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById('mTab' + i);
+        tab.className = i === num
+          ? 'btn-push bg-teal-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer'
+          : 'btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer';
+        document.getElementById('mPanel' + i).classList.toggle('active', i === num);
+      }
+      document.getElementById('modIndicator').textContent = `Modul ${num} dari 5`;
+    }
+
+    function prevModule() {
+      if (currentMod > 1) openModule(currentMod - 1);
+      else goScreen('tujuanScreen');
+    }
+
+    function nextModule() {
+      if (currentMod < 5) openModule(currentMod + 1);
+      else openLab(1);
+    }
+
+    function speakCurrentModule() {
+      const speeches = {
+        1: 'Rangka tubuh adalah susunan tulang yang saling berhubungan dan disebut alat gerak pasif karena tidak dapat bergerak sendiri tanpa otot.',
+        2: 'Sendi adalah tempat bertemunya dua tulang atau lebih, terdiri atas sendi engsel, peluru, putar, pelana, geser, dan sendi gulung.',
+        3: 'Otot adalah alat gerak aktif yang bekerja dengan berkontraksi dan berelaksasi. Terdiri atas otot lurik, otot polos, dan otot jantung.',
+        4: 'Sistem saraf merupakan pusat kendali gerak, mengatur gerak sadar melalui otak dan gerak refleks cepat melalui sumsum tulang belakang.',
+        5: 'Kelainan sistem gerak seperti kifosis, lordosis, skoliosis, dan rakitis dapat dicegah dengan posisi duduk tegak serta asupan kalsium dan vitamin D.'
+      };
+      speak(speeches[currentMod]);
+    }
+
+    const boneDetails = {
+      skull: {
+        title: 'Rangka Kepala (Tengkorak)',
+        desc: 'Tersusun atas tulang pipih yang menyatu kuat (tulang dahi, ubun-ubun, pelipis, dan rahang). Berfungsi utama melindungi organ paling vital yaitu <strong>otak, mata, dan telinga dalam</strong>.'
+      },
+      ribs: {
+        title: 'Tulang Rusuk & Tulang Dada',
+        desc: 'Membentuk rongga dada yang kuat untuk melindungi organ pernapasan dan peredaran darah vital, yaitu <strong>jantung dan paru-paru</strong>.'
+      },
+      spine: {
+        title: 'Tulang Belakang',
+        desc: 'Terdiri dari 33 ruas tulang yang menopang tegaknya tubuh sekaligus melindungi <strong>sumsum tulang belakang</strong>.'
+      },
+      pelvis: {
+        title: 'Tulang Panggul',
+        desc: 'Menghubungkan tubuh bagian atas dengan anggota gerak bawah serta melindungi organ pencernaan bagian bawah dan organ reproduksi.'
+      },
+      arms: {
+        title: 'Rangka Anggota Gerak Atas (Lengan)',
+        desc: 'Terdiri atas tulang lengan atas, hasta, pengumpil, pergelangan tangan, telapak tangan, dan jari tangan untuk memegang dan mengangkat benda.'
+      },
+      legs: {
+        title: 'Rangka Anggota Gerak Bawah (Tungkai)',
+        desc: 'Terdiri atas tulang paha, tempurung lutut, kering, betis, dan telapak kaki untuk menopang berat tubuh saat berjalan dan berlari.'
+      }
+    };
+
+    function selectBone(key) {
+      document.querySelectorAll('.bone-btn').forEach(b => {
+        b.className = 'bone-btn border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-slate-800 p-3 rounded-xl font-bold text-sm text-left cursor-pointer';
+      });
+      document.querySelectorAll('#mPanel1 .pin-dot').forEach(p => p.classList.remove('active'));
+
+      const btn = document.getElementById('btn-' + key);
+      const pin = document.getElementById('pin-' + key);
+      if (btn) btn.className = 'bone-btn border-2 border-teal-700 bg-teal-100 text-teal-950 p-3 rounded-xl font-bold text-sm text-left cursor-pointer';
+      if (pin) pin.classList.add('active');
+
+      const d = boneDetails[key];
+      document.getElementById('boneDetailBox').innerHTML = `
+        <small class="text-teal-800 font-extrabold uppercase tracking-wider">Detail Bagian Terpilih:</small>
+        <h4 class="text-lg font-bold text-slate-900 mt-0.5">${d.title}</h4>
+        <p class="text-sm text-slate-700 mt-1 leading-relaxed">${d.desc}</p>
+      `;
+      speak(d.title);
+    }
+
+    function setArmAction(mode) {
+      const txt = document.getElementById('armStateText');
+      if (mode === 'bend') {
+        txt.textContent = 'Lengan Menekuk: Bisep berkontraksi (memendek & membesar), Trisep berelaksasi.';
+        speak('Lengan menekuk. Otot bisep berkontraksi dan otot trisep berelaksasi.');
+      } else {
+        txt.textContent = 'Lengan Lurus: Bisep berelaksasi (memanjang), Trisep berkontraksi.';
+        speak('Lengan lurus. Otot bisep berelaksasi dan otot trisep berkontraksi.');
+      }
+    }
+
+    // =========================================================================
+    // 4. LAB SIMULASI VIRTUAL (3 LAB)
+    // =========================================================================
+    function openLab(num) {
+      goScreen('labScreen');
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById('lTab' + i);
+        tab.className = i === num
+          ? 'btn-push bg-teal-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer'
+          : 'btn-push bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-sm cursor-pointer';
+        document.getElementById('lPanel' + i).classList.toggle('active', i === num);
+      }
+      if (num === 1) initBoneLab();
+    }
+
+    // Lab 1: Rakit Rangka di Atas Pin Gambar Anatomi
+    const bonesList = [
+      { id: 'tengkorak', label: '💀 Tengkorak' },
+      { id: 'rusuk', label: '🫁 Tulang Rusuk' },
+      { id: 'belakang', label: '🦴 Tulang Belakang' },
+      { id: 'lengan', label: '💪 Tulang Lengan' },
+      { id: 'panggul', label: '🦴 Tulang Panggul' },
+      { id: 'kaki', label: '🦵 Tulang Kaki' }
+    ];
+    let activeBonePiece = null;
+    let bonesPlaced = 0;
+
+    function initBoneLab() {
+      activeBonePiece = null;
+      bonesPlaced = 0;
+      document.getElementById('bonePlacedCount').textContent = '0';
+      document.getElementById('boneLabFeedback').className = 'font-bold text-teal-900 text-sm sm:text-base mt-4 bg-teal-50 p-3.5 rounded-xl border border-teal-300';
+      document.getElementById('boneLabFeedback').textContent = 'Pilih salah satu nama tulang di atas untuk mulai merakit!';
+
+      const tray = document.getElementById('bonePiecesTray');
+      tray.innerHTML = '';
+      bonesList.forEach((b, idx) => {
+        const chip = document.createElement('button');
+        chip.className = 'piece-chip bg-white border-2 border-teal-700 text-teal-950 px-4 py-2 rounded-xl font-bold text-sm cursor-pointer transition-transform';
+        chip.id = 'chip-' + b.id;
+        chip.textContent = b.label;
+        chip.onclick = () => {
+          document.querySelectorAll('.piece-chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          activeBonePiece = b.id;
+        };
+        tray.appendChild(chip);
+
+        const slot = document.getElementById('slot-' + b.id);
+        slot.style.background = 'rgba(15, 23, 42, 0.9)';
+        slot.textContent = `Pin ${idx + 1}`;
+      });
+    }
+
+    function placeBone(targetId) {
+      if (!activeBonePiece) {
+        speak('Pilih dulu nama tulang di kotak sebelah kiri!');
+        return;
+      }
+      const fb = document.getElementById('boneLabFeedback');
+      if (activeBonePiece === targetId) {
+        document.getElementById('chip-' + targetId).classList.remove('selected');
+        document.getElementById('chip-' + targetId).classList.add('done');
+        const slot = document.getElementById('slot-' + targetId);
+        slot.style.background = '#16a34a';
+        slot.textContent = '✅ ' + targetId.toUpperCase();
+        bonesPlaced++;
+        document.getElementById('bonePlacedCount').textContent = bonesPlaced;
+        activeBonePiece = null;
+
+        if (bonesPlaced === 6) {
+          fb.className = 'font-bold text-emerald-800 text-sm sm:text-base mt-4 bg-emerald-100 p-3.5 rounded-xl border border-emerald-400';
+          fb.textContent = '🎉 Luar biasa! Seluruh bagian rangka tubuh manusia berhasil dipasang dengan tepat!';
+          speak('Luar biasa! Seluruh bagian rangka tubuh manusia berhasil dipasang dengan tepat!');
+        } else {
+          fb.className = 'font-bold text-teal-900 text-sm sm:text-base mt-4 bg-teal-50 p-3.5 rounded-xl border border-teal-300';
+          fb.textContent = '✅ Tepat sekali! Lanjutkan memasang bagian tulang berikutnya.';
+        }
+      } else {
+        fb.className = 'font-bold text-rose-700 text-sm sm:text-base mt-4 bg-rose-50 p-3.5 rounded-xl border border-rose-300';
+        fb.textContent = '❌ Titik pin belum sesuai dengan jenis tulangnya. Coba klik pin yang lain!';
+        speak('Titik pin belum sesuai, coba perhatikan lagi letak tulangnya.');
+      }
+    }
+
+    // Lab 2: Slider & Gerak Refleks
+    function updateBicepSlider(val) {
+      document.getElementById('bicepPct').textContent = val + '%';
+      const st = document.getElementById('bicepSliderStatus');
+      if (val < 40) {
+        st.textContent = 'Status: Lengan dalam posisi santai. Otot bisep memanjang (relaksasi), sedangkan otot trisep sedikit menegang.';
+      } else if (val < 75) {
+        st.textContent = 'Status: Lengan mulai terangkat. Otot bisep mulai berkontraksi menarik tulang lengan bawah.';
+      } else {
+        st.textContent = 'Status: Kontraksi maksimal! Otot bisep memendek dan mengeras penuh, otot trisep berelaksasi.';
+      }
+    }
+
+    function triggerReflexTest() {
+      document.getElementById('reflexOutput').classList.remove('hidden');
+      speak('Gerak refleks terjadi! Sinyal bahaya langsung diteruskan ke sumsum tulang belakang sehingga tangan menarik diri dengan cepat.');
+    }
+
+    // Lab 3: Dokter Cilik Postur
+    const solvedPatients = new Set();
+
+    function diagnosePatient(num, isCorrect) {
+      const msgEl = document.getElementById('pat' + num + 'Msg');
+      if (isCorrect) {
+        msgEl.className = 'font-bold text-xs mt-1 text-emerald-700';
+        msgEl.textContent = '✅ Diagnosis tepat! Pasien mendapatkan penanganan yang sesuai.';
+        solvedPatients.add(num);
+        document.getElementById('curedCount').textContent = solvedPatients.size;
+        speak('Diagnosis dokter tepat sekali!');
+      } else {
+        msgEl.className = 'font-bold text-xs mt-1 text-rose-600';
+        msgEl.textContent = '❌ Kurang tepat, periksa kembali gejala tulang pasien.';
+        speak('Diagnosis kurang tepat, coba periksa kembali gejalanya.');
+      }
+    }
+
+    // =========================================================================
+    // 5. KUIS TANTANGAN 10 SOAL & LENCANA AHLI ANATOMI MUDA
+    // =========================================================================
+    const quizData = [
+      { topic: 'Rangka Tubuh', q: '1. Tulang disebut sebagai alat gerak pasif karena ...', opts: ['Dapat bergerak sendiri tanpa bantuan', 'Tidak dapat bergerak sendiri tanpa digerakkan oleh otot', 'Terbuat dari jaringan lunak'], ans: 1, exp: 'Tulang hanya dapat bergerak jika ditarik oleh kontraksi otot.' },
+      { topic: 'Rangka Tubuh', q: '2. Bagian rangka yang berfungsi melindungi organ otak, mata, dan telinga dalam adalah ...', opts: ['Tulang rusuk', 'Tengkorak', 'Tulang panggul'], ans: 1, exp: 'Tengkorak tersusun atas tulang pipih kuat yang melindungi otak.' },
+      { topic: 'Sendi', q: '3. Sendi pada siku lengan dan lutut kaki yang hanya bergerak ke satu arah disebut ...', opts: ['Sendi peluru', 'Sendi engsel', 'Sendi putar'], ans: 1, exp: 'Sendi engsel bekerja seperti engsel pintu yang membuka ke satu arah.' },
+      { topic: 'Sendi', q: '4. Hubungan antara tulang lengan atas dan gelang bahu yang dapat bergerak ke segala arah merupakan contoh ...', opts: ['Sendi peluru', 'Sendi geser', 'Sendi pelana'], ans: 0, exp: 'Sendi peluru memungkinkan gerakan memutar ke segala arah.' },
+      { topic: 'Otot', q: '5. Jenis otot yang bekerja secara tak sadar dan hanya ditemukan pada dinding jantung adalah ...', opts: ['Otot lurik', 'Otot polos', 'Otot jantung'], ans: 2, exp: 'Otot jantung bercabang dan bekerja terus-menerus di luar kesadaran.' },
+      { topic: 'Otot', q: '6. Ketika lengan bawah ditekuk ke atas, kerja otot bisep dan trisep yang terjadi adalah ...', opts: ['Bisep kontraksi, trisep relaksasi', 'Bisep relaksasi, trisep kontraksi', 'Keduanya relaksasi'], ans: 0, exp: 'Bisep dan trisep bekerja berlawanan (antagonis).' },
+      { topic: 'Sistem Saraf', q: '7. Pusat kendali utama dari gerakan refleks saat tangan menyentuh benda panas adalah ...', opts: ['Otak besar', 'Sumsum tulang belakang', 'Otot lurik'], ans: 1, exp: 'Gerak refleks diproses cepat di sumsum tulang belakang.' },
+      { topic: 'Sistem Saraf', q: '8. Kegiatan menulis di buku dan menendang bola ke gawang termasuk contoh ...', opts: ['Gerak refleks', 'Gerak sadar', 'Gerak tak terkendali'], ans: 1, exp: 'Gerak sadar diperintahkan langsung oleh otak.' },
+      { topic: 'Kelainan Sistem Gerak', q: '9. Kelainan tulang belakang yang melengkung ke samping membentuk huruf S akibat sering membawa beban berat di satu bahu disebut ...', opts: ['Kifosis', 'Lordosis', 'Skoliosis'], ans: 2, exp: 'Skoliosis adalah kelengkungan tulang belakang ke arah samping.' },
+      { topic: 'Kesehatan Tulang', q: '10. Penyakit rakitis yang menyebabkan tulang kaki berbentuk O atau X disebabkan oleh kekurangan ...', opts: ['Vitamin C', 'Vitamin D dan kalsium', 'Zat besi'], ans: 1, exp: 'Vitamin D membantu penyerapan kalsium untuk pertumbuhan tulang yang kuat.' }
+    ];
+
+    let qIdx = 0;
+    let qRight = 0;
+    let qLocked = false;
+
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim() || 'Siswa';
+      document.getElementById('displayStudentName').textContent = nameVal;
+      document.getElementById('congratsTitle').textContent = `Selamat, ${nameVal}!`;
+      qIdx = 0;
+      qRight = 0;
+      document.getElementById('quizStartBox').classList.add('hidden');
+      document.getElementById('quizResultBox').classList.add('hidden');
+      document.getElementById('quizPlayBox').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      qLocked = false;
+      const item = quizData[qIdx];
+      document.getElementById('qCounter').textContent = `Soal ${qIdx + 1} / ${quizData.length}`;
+      document.getElementById('qCorrectLive').textContent = qRight;
+      document.getElementById('qTopicTag').textContent = `Topik: ${item.topic}`;
+      document.getElementById('qPrompt').textContent = item.q;
+      document.getElementById('qFeedback').classList.add('hidden');
+      document.getElementById('qNextBtn').classList.add('hidden');
+
+      const wrap = document.getElementById('qOptions');
+      wrap.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'w-full text-left bg-white hover:bg-teal-50 border-2 border-slate-300 hover:border-teal-600 rounded-xl px-4 py-3 font-semibold text-sm sm:text-base transition-colors cursor-pointer';
+        b.textContent = `${['A', 'B', 'C'][i]}. ${opt}`;
+        b.onclick = () => checkAnswer(i, b);
+        wrap.appendChild(b);
+      });
+    }
+
+    function checkAnswer(choice, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = quizData[qIdx];
+      const all = document.querySelectorAll('#qOptions button');
+      all.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('qFeedback');
+      fb.classList.remove('hidden');
+
+      if (choice === item.ans) {
+        btn.className = 'w-full text-left bg-emerald-100 border-2 border-emerald-600 text-emerald-950 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        qRight++;
+        document.getElementById('qCorrectLive').textContent = qRight;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-semibold bg-emerald-100 text-emerald-950 border border-emerald-300';
+        fb.textContent = `✅ Benar! ${item.exp}`;
+      } else {
+        btn.className = 'w-full text-left bg-rose-100 border-2 border-rose-600 text-rose-950 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        all[item.ans].className = 'w-full text-left bg-emerald-100 border-2 border-emerald-600 text-emerald-950 rounded-xl px-4 py-3 font-bold text-sm sm:text-base';
+        fb.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-semibold bg-rose-100 text-rose-950 border border-rose-300';
+        fb.textContent = `❌ Kurang tepat. ${item.exp}`;
+      }
+
+      const nextBtn = document.getElementById('qNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = (qIdx === quizData.length - 1) ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ▶';
+    }
+
+    function nextQuiz() {
+      qIdx++;
+      if (qIdx < quizData.length) {
+        renderQuiz();
+      } else {
+        document.getElementById('quizPlayBox').classList.add('hidden');
+        document.getElementById('quizResultBox').classList.remove('hidden');
+        const score = qRight * 10;
+        document.getElementById('finalScoreNum').textContent = score;
+        document.getElementById('finalRightNum').textContent = qRight;
+        document.getElementById('finalWrongNum').textContent = quizData.length - qRight;
+        speak(`Kuis selesai! Skor akhir kamu adalah ${score}. Selamat meraih lencana Ahli Anatomi Muda!`);
+      }
+    }
+
+    function resetQuizScreen() {
+      document.getElementById('quizResultBox').style.display = 'none';
+      document.getElementById('quizStartBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
