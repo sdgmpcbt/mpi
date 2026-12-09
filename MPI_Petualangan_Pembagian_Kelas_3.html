@@ -1,119 +1,2118 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petualangan Pembagian | SD Global Mandiri Patrol</title>
-<style>
-:root{--navy:#153b66;--blue:#2878c8;--sky:#eaf5ff;--green:#36a879;--orange:#f3a43b;--ink:#20334a;--muted:#64748b;--paper:#fff;--line:#dce8f3;--shadow:0 12px 30px #153b6615}
-*{box-sizing:border-box}body{margin:0;font-family:Nunito,"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#edf7ff,#f8fcff 45%,#eefaf5);min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 17px;font-weight:800;background:var(--blue);color:white;box-shadow:0 4px 0 #17599b;transition:.15s}button:hover{filter:brightness(1.06);transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:none}button.secondary{background:#e7f1fb;color:var(--navy);box-shadow:0 4px 0 #c8dced}button.green{background:var(--green);box-shadow:0 4px 0 #25845e}button.orange{background:var(--orange);box-shadow:0 4px 0 #d18420;color:#54350c}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-header{background:#fffdf8;border-bottom:1px solid var(--line);padding:12px clamp(14px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy)}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#2878c8,#56b9df);display:grid;place-items:center;color:white;font-size:23px}
-.header-actions{display:flex;gap:8px}.header-actions button{padding:9px 12px}
-main{max-width:1100px;margin:auto;padding:26px 18px 60px}.screen{display:none;animation:fade .25s ease}.screen.active{display:block}@keyframes fade{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(120deg,#174477,#267fc4 65%,#50b6cb);color:white;border-radius:28px;padding:clamp(24px,5vw,54px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"🏝️";position:absolute;font-size:clamp(100px,18vw,190px);right:4%;bottom:-22px;opacity:.22}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:900;opacity:.85}.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.05;margin:12px 0}.hero p{font-size:17px;max-width:650px;line-height:1.6}.hero .primary{background:#ffcf62;color:#51380a;box-shadow:0 4px 0 #d99b2e;margin-top:12px}
-.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.panel{margin-top:20px}.section-head{margin:0 0 7px;color:var(--navy);font-size:clamp(25px,3vw,34px)}.sub{color:var(--muted);margin-top:0;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.nav-card{text-align:left;color:var(--ink);background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);padding:20px;border-radius:20px;min-height:145px}.nav-card .num{color:var(--blue);font-weight:900;font-size:12px}.nav-card strong{display:block;font-size:19px;color:var(--navy);margin:8px 0}.nav-card span:last-child{color:var(--muted);font-size:14px;font-weight:500}
-.pill{display:inline-block;background:#e7f3ff;color:#1d65a4;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:900}.callout{padding:15px 17px;border-radius:16px;background:#f0f8ff;border-left:5px solid var(--blue);line-height:1.6;margin:14px 0}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.step{background:#f7fbff;border:1px solid var(--line);padding:15px;border-radius:16px}.step b{display:block;color:var(--navy);margin-bottom:5px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#eaf2fa;color:var(--navy);box-shadow:none}.tabs button.active{background:var(--blue);color:white;box-shadow:0 3px 0 #17599b}
-.lesson{display:none}.lesson.active{display:block}.lesson h3{color:var(--navy);font-size:23px}.example{background:#f8fbff;border:1px dashed #9fc6e8;border-radius:18px;padding:18px;margin:14px 0}.apple-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}.basket{min-height:90px;background:#fff8e9;border:2px dashed #e6b75e;border-radius:16px;padding:12px;text-align:center;font-size:26px}.basket b{display:block;font-size:14px;color:#76531b;margin-bottom:8px}.blocks{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.block{width:37px;height:37px;border-radius:8px;display:grid;place-items:center;color:#17334c;font-weight:900;font-size:12px}.unit{background:#8bc8f2}.ten{background:#83d4a9;width:48px}.hundred{background:#ffc36e;width:55px}
-.visual-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.visual-group{background:#f8fbff;border:1px solid var(--line);padding:14px;border-radius:16px}.visual-group h4{margin:0;color:var(--navy)}.visual-group .blocks{min-height:42px}
-.sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.warehouse,.target{background:#f7fbff;border:1px solid var(--line);border-radius:18px;padding:16px;min-height:180px}.warehouse .block{cursor:pointer;border:2px solid transparent}.warehouse .block.selected{border-color:#153b66;outline:3px solid #b7d9f5}.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.target{min-height:145px;text-align:center}.target .blocks{justify-content:center}.status{font-weight:900;color:var(--navy);margin:12px 0}
-input[type=text]{width:100%;padding:13px 14px;border:1px solid #bfd2e4;border-radius:12px;margin:8px 0 14px;outline-color:var(--blue)}
-.quizbox{max-width:760px;margin:auto}.progress{height:10px;background:#e5edf5;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress div{height:100%;background:linear-gradient(90deg,#36a879,#69c6a1);width:0;transition:.25s}.option{display:block;width:100%;text-align:left;margin:9px 0;background:#f5f9fd;color:var(--ink);box-shadow:none;border:2px solid #e0eaf3}.option.chosen{border-color:var(--blue);background:#eaf5ff}.feedback{padding:12px;border-radius:12px;margin:12px 0;font-weight:800}.good{background:#e7f8ef;color:#17613f}.bad{background:#fff1e9;color:#9a481f}
-.certificate{background:#fffdf4;border:9px double #d6ad54;padding:clamp(18px,4vw,42px);text-align:center;border-radius:8px;color:#34435a}.certificate h2{color:#9a7024;letter-spacing:3px}.cert-name{font-family:Georgia,serif;font-size:clamp(25px,5vw,42px);color:#1b4d79;border-bottom:1px solid #d6ad54;display:inline-block;padding:8px 25px}.cert-score{font-size:48px;font-weight:900;color:#b58222;margin:8px}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#73859a;font-size:13px;padding:25px}
-@media(max-width:650px){header{position:static}.brand{font-size:13px}.header-actions button{font-size:12px;padding:8px}.sim-layout{grid-template-columns:1fr}.visual-groups{grid-template-columns:1fr}.targets{grid-template-columns:1fr}.hero:after{right:-25px;opacity:.13}.apple-groups{grid-template-columns:1fr}}
-@media print{header,footer,.no-print{display:none!important}body{background:white}.screen{display:none!important}#certificateScreen{display:block!important}main{padding:0}.certificate{box-shadow:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Pembagian Kelas 3 SD - SD Global Mandiri Patrol</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#EFF8FF',
+            brandBlue: '#0284C7',
+            brandYellow: '#FACC15',
+            brandMint: '#10B981',
+            brandOrange: '#F97316',
+            brandPurple: '#8B5CF6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #EFF8FF;
+      background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Custom 3D Tactile Buttons */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    /* Pop-in Animation for Page Transitions */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .page-section {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Dienes Base-10 Blocks Visuals */
+    .block-hundred {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      border: 2px solid #9A3412;
+      border-radius: 6px;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.35) 1px, transparent 1px);
+      background-size: 5.4px 5.4px;
+      box-shadow: 2px 3px 0 #9A3412;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .block-hundred:hover { transform: scale(1.08); }
+
+    .block-ten {
+      width: 16px;
+      height: 54px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border: 2px solid #065F46;
+      border-radius: 4px;
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 100% 5.4px;
+      box-shadow: 2px 3px 0 #065F46;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 9px;
+      writing-mode: vertical-rl;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .block-ten:hover { transform: scale(1.1); }
+
+    .block-one {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      border: 2px solid #075985;
+      border-radius: 5px;
+      box-shadow: 2px 2px 0 #075985;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .block-one:hover { transform: scale(1.15); }
+
+    .selected-block {
+      outline: 4px solid #FACC15;
+      transform: scale(1.12);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E0F2FE;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38BDF8;
+      border-radius: 10px;
+    }
+  </style>
 </head>
-<body>
-<header>
- <div class="brand"><div class="logo">✦</div><div>SD GLOBAL MANDIRI PATROL<br><span class="small">Multimedia Pembelajaran Interaktif</span></div></div>
- <div class="header-actions"><button class="secondary" onclick="go('home')">⌂ Menu</button><button class="secondary" onclick="toggleSound()" id="soundBtn">🔊 Suara</button></div>
-</header>
-<main>
-<section id="home" class="screen active">
- <div class="hero"><div class="eyebrow">Yayasan Pendidikan Mandiri • Matematika Kelas 3 SD • Fase B</div><h1>Petualangan<br>Pembagian</h1><h2>Satuan, Puluhan, dan Ratusan</h2><p>Ayo belajar membagi bilangan dengan adil menggunakan Blok Nilai Tempat yang seru, interaktif, dan menyenangkan!</p><button class="primary" onclick="go('map')">Mulai Belajar 🚀</button></div>
- <div class="panel"><h2 class="section-head">Pusat Navigasi Belajar</h2><p class="sub">Pilih pulau petualanganmu! Klik salah satu kartu untuk mulai menjelajah.</p>
- <div class="grid">
- <button class="nav-card" onclick="go('guide')"><span class="num">LANGKAH 1</span><strong>🧭 Petunjuk Penggunaan</strong><span>Cara memakai tombol dan fitur aplikasi</span></button>
- <button class="nav-card" onclick="go('goals')"><span class="num">LANGKAH 2</span><strong>🎯 Tujuan Pembelajaran</strong><span>Target kompetensi yang akan dikuasai</span></button>
- <button class="nav-card" onclick="go('material')"><span class="num">LANGKAH 3</span><strong>📚 Materi Belajar</strong><span>Konsep satuan, puluhan, ratusan & porogapit</span></button>
- <button class="nav-card" onclick="go('lab')"><span class="num">LANGKAH 4</span><strong>🧪 Simulasi Interaktif</strong><span>Laboratorium Blok Nilai Tempat</span></button>
- <button class="nav-card" onclick="go('quizIntro')"><span class="num">LANGKAH 5</span><strong>🏆 Kuis Evaluasi</strong><span>10 tantangan soal & sertifikat digital</span></button>
- <button class="nav-card" onclick="go('summary')"><span class="num">LANGKAH 6</span><strong>📝 Rangkuman</strong><span>Catatan penting inti pembelajaran</span></button>
- <button class="nav-card" onclick="go('references')"><span class="num">INFORMASI MEDIA</span><strong>📖 Referensi & Profil</strong><span>Sumber belajar dan guru pengembang</span></button>
- </div></div>
-</section>
-<section id="map" class="screen"><div class="panel"><span class="pill">PUSAT NAVIGASI</span><h2 class="section-head">Pilih Pulau Petualanganmu! 🏝️</h2><p class="sub">Mulailah dari petunjuk, pelajari materi, lalu uji kemampuanmu.</p><div class="grid">
-<button class="nav-card" onclick="go('guide')"><strong>🧭 Petunjuk Penggunaan</strong><span>Kenali fitur media</span></button><button class="nav-card" onclick="go('goals')"><strong>🎯 Tujuan Pembelajaran</strong><span>Kenali target belajar</span></button><button class="nav-card" onclick="go('material')"><strong>📚 Materi Belajar</strong><span>Belajar pembagian</span></button><button class="nav-card" onclick="go('lab')"><strong>🧪 Laboratorium</strong><span>Coba blok nilai tempat</span></button><button class="nav-card" onclick="go('quizIntro')"><strong>🏆 Kuis Evaluasi</strong><span>Kerjakan 10 soal</span></button><button class="nav-card" onclick="go('summary')"><strong>📝 Rangkuman</strong><span>Ingat konsep penting</span></button></div></div></section>
-<section id="guide" class="screen"><div class="panel"><span class="pill">LANGKAH 1</span><h2 class="section-head">Petunjuk Penggunaan Media</h2><p class="sub">Kenali fungsi tombol agar belajar semakin mudah!</p><div class="steps">
-<div class="step"><b>⌂ Tombol Menu Utama</b>Berada di bagian atas layar untuk kembali ke halaman pilihan belajar kapan saja.</div><div class="step"><b>🔊 Tombol Suara & Narasi</b>Klik tombol “Bacakan Materi” atau “Dengarkan Narasi” agar teks dibacakan dengan suara.</div><div class="step"><b>🧱 Cara Bermain Simulasi</b>Pilih blok ratusan, puluhan, atau satuan, lalu pilih keranjang tujuan untuk membaginya sama rata.</div><div class="step"><b>🏆 Kuis & Sertifikat</b>Tulis nama lengkap sebelum kuis, jawab 10 soal dengan teliti, dan dapatkan sertifikat di akhir.</div></div><div class="callout">💡 Tips: baca materi secara berurutan dan jangan takut mencoba simulasi beberapa kali.</div><button onclick="speak('Selamat belajar. Gunakan tombol menu untuk kembali. Pilih materi dan ikuti petunjuk pada setiap kegiatan.')">🔊 Dengarkan Narasi</button> <button class="green" onclick="go('goals')">Lanjut ke Tujuan Pembelajaran →</button></div></section>
-<section id="goals" class="screen"><div class="panel"><span class="pill">LANGKAH 2</span><h2 class="section-head">Kompetensi & Tujuan Pembelajaran</h2><p class="sub">Kurikulum Merdeka • Fase B • Kelas 3 SD</p><h3>Capaian Pembelajaran (CP Fase B – Elemen Bilangan)</h3><p>Peserta didik dapat melakukan operasi perkalian dan pembagian bilangan cacah sampai 100 menggunakan benda-benda konkret, gambar, dan simbol matematika, serta mengembangkan pemahaman nilai tempat untuk menyelesaikan masalah sehari-hari.</p><h3>Tujuan Pembelajaran (TP)</h3><div class="callout">Murid dapat membagi bilangan satuan, puluhan, dan ratusan secara adil menggunakan benda konkret/blok nilai tempat maupun cara bersusun.</div><h3>Indikator Ketercapaian Tujuan Pembelajaran (IKTP)</h3><ol><li>Menjelaskan pembagian sebagai pengelompokan benda yang sama banyak atau pengurangan berulang sampai habis.</li><li>Menghitung hasil pembagian bilangan satuan dengan tepat.</li><li>Menghitung hasil pembagian bilangan puluhan menggunakan batang puluhan dan kubus satuan.</li><li>Menghitung hasil pembagian bilangan ratusan dengan bantuan keping ratusan serta cara pembagian bersusun sederhana.</li></ol><button class="secondary" onclick="go('guide')">← Kembali</button> <button class="green" onclick="go('material')">Mulai Belajar Materi →</button></div></section>
-<section id="material" class="screen"><div class="panel"><span class="pill">LANGKAH 3</span><h2 class="section-head">Materi Belajar Pembagian</h2><p class="sub">Pilih tab topik di bawah dan klik tombol animasi untuk melihat caranya.</p><button onclick="speak(document.querySelector('.lesson.active').innerText)">🔊 Bacakan Materi Ini</button>
-<div class="tabs"><button class="active" onclick="tab(0,this)">1. Konsep Dasar</button><button onclick="tab(1,this)">2. Membagi Satuan</button><button onclick="tab(2,this)">3. Membagi Puluhan</button><button onclick="tab(3,this)">4. Membagi Ratusan</button></div>
-<div class="lesson active" id="lesson0"><span class="pill">KONSEP UTAMA</span><h3>Apa itu Pembagian (÷)?</h3><p>Pembagian adalah membagi sekumpulan benda menjadi beberapa kelompok yang sama banyak (adil). Pembagian juga merupakan pengurangan berulang dengan bilangan yang sama sampai habis (nol).</p><div class="example"><b>Contoh cerita</b><p>Ibu memiliki 6 buah apel dan ingin membagikannya sama banyak ke dalam 2 piring. Berapa apel di setiap piring?</p><p>Pengurangan berulang: 6 − 2 − 2 − 2 = 0 (ada 3 kali pengurangan).</p><h3>6 ÷ 2 = 3</h3><div style="font-size:32px">🍎 🍎 🍎 🍎 🍎 🍎</div><div class="apple-groups"><div class="basket"><b>Piring 1</b><span id="plate1"></span></div><div class="basket"><b>Piring 2</b><span id="plate2"></span></div></div><button class="orange" onclick="shareApples()">Bagikan Apel!</button> <button class="secondary" onclick="resetApples()">Ulangi</button></div></div>
-<div class="lesson" id="lesson1"><span class="pill">NILAI TEMPAT: SATUAN (1–9)</span><h3>Membagi Bilangan Satuan</h3><p>Bilangan satuan terdiri dari 1 angka (1 sampai 9). Kita dapat menggunakan Kubus Satuan berwarna biru (bernilai 1) untuk membaginya ke dalam kelompok.</p><div class="example"><h3>8 ÷ 2 = ?</h3><ol><li>Siapkan 8 kubus satuan.</li><li>Bagikan ke dalam 2 kotak secara bergantian dan sama banyak.</li><li>Hitung isi di dalam 1 kotak: terdapat 4 kubus satuan.</li></ol><div class="visual-groups"><div class="visual-group"><h4>Kelompok A</h4><div class="blocks"><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span></div>Isi = 4</div><div class="visual-group"><h4>Kelompok B</h4><div class="blocks"><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span></div>Isi = 4</div></div><h3>Jadi, 8 ÷ 2 = 4</h3></div></div>
-<div class="lesson" id="lesson2"><span class="pill">NILAI TEMPAT: PULUHAN (10–99)</span><h3>Membagi Bilangan Puluhan</h3><p>Untuk membagi puluhan, gunakan Batang Puluhan hijau (bernilai 10) dan Kubus Satuan biru (bernilai 1). Bagi puluhannya terlebih dahulu, baru bagi satuannya!</p><div class="example"><h3>48 ÷ 2 = ?</h3><p>• 48 terdiri dari 4 batang puluhan (40) dan 8 kubus satuan (8).<br>• Bagi puluhan: 4 puluhan ÷ 2 = 2 puluhan (20).<br>• Bagi satuan: 8 satuan ÷ 2 = 4 satuan (4).<br>• Gabungkan: 20 + 4 = 24!</p><div class="visual-groups"><div class="visual-group"><h4>Keranjang 1</h4><div class="blocks"><span class="block ten">10</span><span class="block ten">10</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span></div>2 Puluhan + 4 Satuan = 24</div><div class="visual-group"><h4>Keranjang 2</h4><div class="blocks"><span class="block ten">10</span><span class="block ten">10</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span><span class="block unit">1</span></div>2 Puluhan + 4 Satuan = 24</div></div><h3>48 ÷ 2 = 24</h3></div></div>
-<div class="lesson" id="lesson3"><span class="pill">NILAI TEMPAT: RATUSAN (100–999)</span><h3>Membagi Bilangan Ratusan</h3><p>Gunakan Keping Ratusan oranye (100), Batang Puluhan hijau (10), dan Kubus Satuan biru (1). Mulailah dari nilai tempat paling besar: Ratusan → Puluhan → Satuan.</p><div class="example"><h3>600 ÷ 2 = 300</h3><div class="visual-groups"><div class="visual-group"><h4>Kelompok 1 (300)</h4><div class="blocks"><span class="block hundred">100</span><span class="block hundred">100</span><span class="block hundred">100</span></div></div><div class="visual-group"><h4>Kelompok 2 (300)</h4><div class="blocks"><span class="block hundred">100</span><span class="block hundred">100</span><span class="block hundred">100</span></div></div></div></div><div class="example"><h3>Cara Bersusun: 369 ÷ 3</h3><p>Langkah 1: 3 ratusan ÷ 3 = 1 ratusan. Tulis angka 1 di atas. Lalu 1 × 3 = 3, kurangkan 3 − 3 = 0.</p><pre style="font-size:20px;background:#fff;padding:12px;border-radius:12px">   123
-3 )369
-   3
-   --
-    06
-     6
-    --
-     09
-      9
-     --
-      0</pre><p>Hasilnya adalah <b>369 ÷ 3 = 123</b>.</p></div></div>
-<div class="callout">Ingat: bagilah mulai dari nilai tempat terbesar. Jika diperlukan, tukarkan 1 ratusan menjadi 10 puluhan atau 1 puluhan menjadi 10 satuan.</div><button class="green" onclick="go('lab')">Coba Laboratorium Simulasi →</button></div></section>
-<section id="lab" class="screen"><div class="panel"><span class="pill">LANGKAH 4</span><h2 class="section-head">Laboratorium Blok Nilai Tempat</h2><p class="sub">Pilih blok di gudang, lalu pilih keranjang tujuan. Bagikan semua blok dengan adil!</p><div class="callout"><b>Tantangan Pembagian:</b> Bagilah <span id="challengeText">9</span> menjadi 3 kelompok sama banyak! <button class="secondary" onclick="newChallenge()">Ganti Tantangan</button></div><div class="sim-layout"><div class="warehouse"><h3>🏭 Gudang Blok</h3><div id="warehouseBlocks" class="blocks"></div><p class="small">Pilih satu blok untuk dipindahkan.</p><div class="status" id="remaining">Sisa nilai: 9</div><button class="orange" onclick="breakBlock()">Pecah Blok</button></div><div><h3>🧺 Keranjang Tujuan</h3><div class="targets"><div class="target" onclick="putBlock(0)"><b>Kelompok A</b><div class="blocks" id="target0"></div><span id="sum0">0</span></div><div class="target" onclick="putBlock(1)"><b>Kelompok B</b><div class="blocks" id="target1"></div><span id="sum1">0</span></div><div class="target" onclick="putBlock(2)"><b>Kelompok C</b><div class="blocks" id="target2"></div><span id="sum2">0</span></div></div></div></div><div id="labFeedback" class="status">Tips: klik blok untuk memilih, lalu klik keranjang tujuan.</div><button class="secondary" onclick="resetLab()">Ulangi Simulasi</button> <button class="green" onclick="checkLab()">Periksa Hasil Pembagian</button> <button onclick="go('quizIntro')">Lanjut Kuis →</button></div></section>
-<section id="summary" class="screen"><div class="panel"><span class="pill">LANGKAH 6</span><h2 class="section-head">Rangkuman Pembelajaran</h2><p class="sub">Poin-poin penting yang harus selalu kamu ingat!</p><button onclick="speak(document.getElementById('summaryContent').innerText)">🔊 Dengarkan Rangkuman</button><div id="summaryContent"><div class="step"><b>1. Arti Pembagian (÷)</b>Pembagian berarti berbagi sama banyak (adil) ke setiap kelompok atau melakukan pengurangan berulang sampai hasilnya 0.</div><div class="step"><b>2. Urutan Nilai Tempat</b>Saat membagi bilangan besar, bagi mulai dari nilai tempat paling kiri (terbesar): Ratusan → Puluhan → Satuan.</div><div class="step"><b>3. Menukar (Memecah) Blok</b>Jika tidak cukup dibagi langsung, pecahkan blok: 1 Ratusan (100) = 10 Puluhan; 1 Puluhan (10) = 10 Satuan.</div><div class="step"><b>4. Hubungan dengan Perkalian</b>Pembagian adalah kebalikan dari perkalian. Jika 24 ÷ 3 = 8, maka 8 × 3 = 24. Kamu bisa mengecek jawabanmu dengan perkalian!</div></div><p style="margin-top:18px"><button class="green" onclick="go('quizIntro')">Simulasi Uji Kemampuan di Kuis →</button></p></div></section>
-<section id="quizIntro" class="screen"><div class="panel quizbox"><span class="pill">LANGKAH 5</span><h2 class="section-head">Kuis Petualangan Pembagian 🏆</h2><p class="sub">Terdapat 10 soal tentang pembagian satuan, puluhan, ratusan, dan soal cerita. Ketik nama lengkapmu untuk dicetak di Sertifikat Digital!</p><label for="studentName"><b>Nama Lengkap Siswa</b></label><input id="studentName" type="text" placeholder="Contoh: Ahmad Fauzan Kelas 3A"><button class="green" onclick="startQuiz()">Mulai Mengerjakan Kuis →</button></div></section>
-<section id="quiz" class="screen"><div class="panel quizbox"><div style="display:flex;justify-content:space-between;gap:10px"><b id="qCount">Soal 1 dari 10</b><b>Skor: <span id="scoreNow">0</span></b></div><div class="progress"><div id="progressBar"></div></div><span class="pill" id="qCategory">SATUAN</span><h2 id="questionText" class="section-head" style="font-size:25px;margin-top:16px"></h2><div id="options"></div><div id="feedback"></div><button id="nextBtn" class="green" onclick="nextQuestion()" disabled>Soal Berikutnya →</button></div></section>
-<section id="certificateScreen" class="screen"><div class="panel"><div class="certificate" id="certificate"><div style="font-size:36px">🏅 ⭐ 🏅</div><div class="eyebrow" style="color:#9a7024">SD GLOBAL MANDIRI PATROL</div><h2>SERTIFIKAT PENGHARGAAN</h2><p>Diberikan dengan bangga kepada:</p><div class="cert-name" id="certName">Nama Siswa</div><p>Telah berhasil menyelesaikan Evaluasi Pembelajaran Matematika Kelas 3 SD materi<br><b>“Pembagian Bilangan Satuan, Puluhan, dan Ratusan”</b></p><div class="cert-score" id="certScore">100</div><b id="certPredicate">Predikat: Sangat Memuaskan!</b><p id="certCorrect">Benar 10 dari 10 soal</p><p>Mata Pelajaran: Matematika<br>Kelas 3 SD • Kurikulum Merdeka</p><div style="margin-top:35px">Guru Matematika Kelas 3<br><b>SD Global Mandiri Patrol</b></div></div><div class="no-print" style="text-align:center;margin-top:18px"><button class="green" onclick="window.print()">🖨️ Cetak / Simpan PDF</button> <button class="secondary" onclick="restartQuiz()">Ulangi Kuis</button> <button onclick="go('home')">Kembali ke Menu Utama</button></div></div></section>
-<section id="references" class="screen"><div class="panel"><span class="pill">INFORMASI MEDIA</span><h2 class="section-head">Referensi & Profil Pengembang</h2><h3>Pengembang Media</h3><p><b>Guru Matematika Kelas 3</b><br>SD GLOBAL MANDIRI PATROL</p><ul><li>Instansi: SD Global Mandiri Patrol</li><li>Mata Pelajaran: Matematika (Fase B)</li><li>Sasaran Pengguna: Peserta Didik Kelas 3 SD</li><li>Teknologi: HTML5, CSS3, JavaScript, Web Speech & Audio API</li></ul><h3>Daftar Referensi Materi</h3><ol><li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (2022). <i>Belajar Bersama Temanmu Matematika untuk Sekolah Dasar Kelas III Volume 1 & 2.</i> Jakarta: Pusat Perbukuan.</li><li>Susanto, dkk. (2022). <i>Buku Panduan Guru Matematika untuk SD/MI Kelas III (Kurikulum Merdeka).</i> Jakarta: Kemendikbudristek.</li><li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. Capaian Pembelajaran Matematika Fase B jenjang Sekolah Dasar.</li></ol><button class="secondary" onclick="go('home')">← Kembali ke Menu Utama</button></div></section>
-</main>
-<footer>© 2026 Multimedia Pembelajaran Interaktif Matematika Kelas 3 • SD GLOBAL MANDIRI PATROL</footer>
-<script>
-const screens=[...document.querySelectorAll('.screen')];
-function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
-let soundOn=true;
-function speak(t){if(!soundOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.94;speechSynthesis.speak(u)}
-function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊 Suara':'🔇 Suara';if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel()}
-function tab(n,btn){document.querySelectorAll('.lesson').forEach((x,i)=>x.classList.toggle('active',i===n));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-let appleTurn=0;function shareApples(){if(appleTurn>=6)return;let id=appleTurn%2?'plate2':'plate1';document.getElementById(id).textContent+='🍎 ';appleTurn++;if(appleTurn===6)speak('Setiap piring mendapat tiga apel. Enam dibagi dua sama dengan tiga.')}
-function resetApples(){appleTurn=0;document.getElementById('plate1').textContent='';document.getElementById('plate2').textContent=''}
-let challenge=9,warehouse=[],targets=[[],[],[]],selected=-1;
-function initBlocks(n){warehouse=[];targets=[[],[],[]];selected=-1;let h=Math.floor(n/100),t=Math.floor(n%100/10),u=n%10;for(let i=0;i<h;i++)warehouse.push(100);for(let i=0;i<t;i++)warehouse.push(10);for(let i=0;i<u;i++)warehouse.push(1);renderLab()}
-function newChallenge(){challenge=[9,12,24,36,48,60, ninety()][Math.floor(Math.random()*6)];document.getElementById('challengeText').textContent=challenge;initBlocks(challenge)}
-function ninety(){return  ninetyValue= ninetyValue||90}let ninetyValue=90;
-function renderLab(){let w=document.getElementById('warehouseBlocks');w.innerHTML='';warehouse.forEach((v,i)=>{let b=document.createElement('button');b.className='block '+(v===100?'hundred':v===10?'ten':'unit')+(selected===i?' selected':'');b.textContent=v;b.onclick=()=>{selected=i;renderLab()};w.appendChild(b)});for(let k=0;k<3;k++){let el=document.getElementById('target'+k);el.innerHTML='';targets[k].forEach(v=>{let b=document.createElement('span');b.className='block '+(v===100?'hundred':v===10?'ten':'unit');b.textContent=v;el.appendChild(b)});document.getElementById('sum'+k).textContent='Jumlah: '+targets[k].reduce((a,b)=>a+b,0)}document.getElementById('remaining').textContent='Sisa nilai: '+warehouse.reduce((a,b)=>a+b,0)}
-function putBlock(k){if(selected<0){document.getElementById('labFeedback').textContent='Pilih blok dari gudang terlebih dahulu.';return}targets[k].push(warehouse.splice(selected,1)[0]);selected=-1;renderLab()}
-function breakBlock(){if(selected<0){document.getElementById('labFeedback').textContent='Pilih satu blok puluhan atau ratusan dahulu.';return}let v=warehouse[selected];if(v===1){document.getElementById('labFeedback').textContent='Blok satuan tidak dapat dipecah lagi.';return}warehouse.splice(selected,1,...Array(10).fill(v/10));selected=-1;renderLab();document.getElementById('labFeedback').textContent='Blok berhasil dipecah menjadi 10 blok bernilai lebih kecil.'}
-function resetLab(){initBlocks(challenge);document.getElementById('labFeedback').textContent='Simulasi diulang. Ayo bagikan dengan adil!'}
-function checkLab(){let sums=targets.map(a=>a.reduce((x,y)=>x+y,0)),remain=warehouse.reduce((a,b)=>a+b,0);let f=document.getElementById('labFeedback');if(remain===0&&sums.every(x=>x===challenge/3))f.textContent='Hebat! Semua kelompok mendapat '+(challenge/3)+' secara adil. Tantangan berhasil!';else f.textContent='Belum tepat. Pastikan semua blok dibagikan dan jumlah setiap kelompok sama.'}
-initBlocks(9);
-const questions=[
-{c:'Satuan',q:'6 ÷ 2 = ...',o:['2','3','4','5'],a:1,e:'Enam benda dibagi menjadi dua kelompok. Setiap kelompok mendapat tiga.'},
-{c:'Satuan',q:'Jika 8 kue dibagikan sama rata kepada 4 anak, setiap anak mendapat ... kue.',o:['2','3','4','5'],a:0,e:'8 ÷ 4 = 2.'},
-{c:'Satuan',q:'Pengurangan berulang untuk 9 ÷ 3 adalah ...',o:['9 − 2 − 2 − 2','9 − 3 − 3 − 3 = 0','9 − 4 − 4','9 − 1 − 1'],a:1,e:'Tiga dikurangi berulang sebanyak tiga kali hingga nol.'},
-{c:'Puluhan',q:'48 ÷ 2 = ...',o:['22','23','24','26'],a:2,e:'40 ÷ 2 = 20 dan 8 ÷ 2 = 4. Jadi 24.'},
-{c:'Puluhan',q:'70 ÷ 10 = ...',o:['5','6','7','8'],a:2,e:'Tujuh puluhan dibagi sepuluh menghasilkan tujuh.'},
-{c:'Puluhan',q:'Bilangan 36 terdiri dari ...',o:['3 puluhan dan 6 satuan','6 puluhan dan 3 satuan','3 ratusan dan 6 satuan','36 puluhan'],a:0,e:'Angka 3 menempati puluhan dan angka 6 menempati satuan.'},
-{c:'Ratusan',q:'600 ÷ 2 = ...',o:['200','250','300','400'],a:2,e:'Enam ratus dibagi dua sama dengan tiga ratus.'},
-{c:'Ratusan',q:'369 ÷ 3 = ...',o:['123','133','113','129'],a:0,e:'369 dibagi 3 menghasilkan 123.'},
-{c:'Ratusan',q:'1 ratusan dapat ditukar menjadi ... puluhan.',o:['2','5','10','100'],a:2,e:'Nilai 100 sama dengan 10 kelompok puluhan.'},
-{c:'Cerita',q:'Ada 24 pensil dibagikan sama rata kepada 3 kelompok. Setiap kelompok mendapat ... pensil.',o:['6','7','8','9'],a:2,e:'24 ÷ 3 = 8 pensil.'}
-];
-let qIndex=0,score=0,answered=false,student='';
-function startQuiz(){student=document.getElementById('studentName').value.trim();if(!student){alert('Silakan tulis nama lengkap terlebih dahulu.');return}qIndex=0;score=0;go('quiz');showQuestion()}
-function showQuestion(){answered=false;let q=questions[qIndex];document.getElementById('qCount').textContent=`Soal ${qIndex+1} dari 10`;document.getElementById('scoreNow').textContent=score;document.getElementById('progressBar').style.width=(qIndex/10*100)+'%';document.getElementById('qCategory').textContent=q.c.toUpperCase();document.getElementById('questionText').textContent=q.q;document.getElementById('feedback').innerHTML='';let box=document.getElementById('options');box.innerHTML='';q.o.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>answer(i,b);box.appendChild(b)});let next=document.getElementById('nextBtn');next.disabled=true;next.textContent=qIndex===9?'Lihat Hasil & Sertifikat →':'Soal Berikutnya →'}
-function answer(i,btn){if(answered)return;answered=true;let q=questions[qIndex],correct=i===q.a;if(correct)score++;document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('chosen')});document.getElementById('scoreNow').textContent=score;document.getElementById('feedback').innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Jawaban benar!':'Belum tepat.'} ${q.e}</div>`;document.getElementById('nextBtn').disabled=false}
-function nextQuestion(){if(qIndex<9){qIndex++;showQuestion()}else{finishQuiz()}}
-function finishQuiz(){let percent=score*10;document.getElementById('certName').textContent=student;document.getElementById('certScore').textContent=percent;document.getElementById('certCorrect').textContent=`Benar ${score} dari 10 soal`;document.getElementById('certPredicate').textContent='Predikat: '+(percent>=80?'Sangat Memuaskan!':percent>=60?'Baik!':'Tetap Semangat Belajar!');document.getElementById('progressBar').style.width='100%';go('certificateScreen')}
-function restartQuiz(){document.getElementById('studentName').value=student;go('quizIntro')}
-</script>
-</body></html>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Custom Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div id="toast-content" class="bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl font-bold flex items-center gap-3 border-2 border-yellow-400">
+      <i id="toast-icon" class="fas fa-info-circle text-yellow-400 text-xl"></i>
+      <span id="toast-text">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR (Hidden on Splash Screen) -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm px-3 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- School Brand -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('menu')">
+        <!-- Mini SVG Logo -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#0284C7" stroke="#FACC15" stroke-width="6"/>
+          <path d="M25 62 L50 32 L75 62 Z" fill="#FACC15"/>
+          <rect x="35" y="55" width="30" height="22" rx="4" fill="#FFFFFF"/>
+          <circle cx="50" cy="24" r="7" fill="#10B981"/>
+        </svg>
+        <div>
+          <span class="block text-xs font-extrabold text-sky-600 tracking-wider uppercase">SD GLOBAL MANDIRI PATROL</span>
+          <span class="font-title text-base sm:text-lg font-bold text-slate-800 leading-tight">Matematika Kelas 3</span>
+        </div>
+      </div>
+
+      <!-- Navigation Action Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('menu')" class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-3.5 py-2 rounded-xl text-sm flex items-center gap-1.5" title="Menu Utama">
+          <i class="fas fa-home"></i>
+          <span class="hidden sm:inline">Menu Utama</span>
+        </button>
+
+        <button onclick="navigateTo('petunjuk')" class="btn-3d bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-1.5" title="Bantuan & Petunjuk">
+          <i class="fas fa-question-circle"></i>
+          <span class="hidden md:inline">Petunjuk</span>
+        </button>
+
+        <button id="btn-toggle-sfx" onclick="toggleAudioSetting()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-1.5" title="Suara & Efek Audio">
+          <i id="icon-sfx" class="fas fa-volume-up"></i>
+          <span class="hidden md:inline" id="label-sfx">Suara Aktif</span>
+        </button>
+
+        <button onclick="stopSpeech()" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-1.5" title="Hentikan Suara Narasi">
+          <i class="fas fa-stop-circle"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+    <!-- =====================================================================
+         1. SPLASH SCREEN / TITLE PAGE
+    ====================================================================== -->
+    <section id="page-splash" class="page-section my-auto">
+      <div class="bg-white rounded-3xl shadow-2xl border-4 border-sky-300 overflow-hidden relative p-6 sm:p-10 text-center">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-16 -left-16 w-48 h-48 bg-yellow-200 rounded-full opacity-50 pointer-events-none"></div>
+        <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-sky-200 rounded-full opacity-60 pointer-events-none"></div>
+
+        <!-- Institution Header & Custom SVG Logo -->
+        <div class="relative z-10 flex flex-col items-center justify-center mb-6">
+          <div class="bg-sky-50 border-2 border-sky-200 px-5 py-2.5 rounded-full inline-flex items-center gap-3 shadow-sm mb-4">
+            <svg class="w-11 h-11" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284C7"/>
+                  <stop offset="100%" stop-color="#0369A1"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 8 L106 26 V62 C106 89 86 107 60 115 C34 107 14 89 14 62 V26 Z" fill="url(#shieldGrad)" stroke="#FACC15" stroke-width="5"/>
+              <!-- Open Book -->
+              <path d="M32 68 Q46 62 60 70 Q74 62 88 68 V86 Q74 80 60 88 Q46 80 32 86 Z" fill="#FFFFFF"/>
+              <!-- Rising Star / Sun -->
+              <circle cx="60" cy="44" r="13" fill="#FACC15"/>
+              <path d="M60 24 V28 M60 60 V64 M40 44 H44 M76 44 H80 M46 30 L49 33 M71 55 L74 58 M74 30 L71 33 M49 55 L46 58" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="text-left">
+              <p class="text-xs font-extrabold text-sky-700 tracking-widest uppercase">Yayasan Pendidikan Mandiri</p>
+              <h2 class="font-title text-base sm:text-xl font-bold text-slate-800">SD GLOBAL MANDIRI PATROL</h2>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2 mb-3">
+            <span class="bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1 rounded-full text-sm border border-emerald-300">
+              <i class="fas fa-calculator mr-1"></i> Mata Pelajaran: Matematika
+            </span>
+            <span class="bg-amber-100 text-amber-800 font-extrabold px-4 py-1 rounded-full text-sm border border-amber-300">
+              <i class="fas fa-graduation-cap mr-1"></i> Kelas 3 Sekolah Dasar (Fase B)
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Illustration (Base-10 Blocks, Division Mascot & Math Symbols) -->
+        <div class="relative z-10 max-w-2xl mx-auto my-4">
+          <svg class="w-full h-48 sm:h-56 mx-auto animate-float" viewBox="0 0 600 220">
+            <!-- Soft Cloud Backdrop -->
+            <ellipse cx="300" cy="185" rx="230" ry="22" fill="#E0F2FE"/>
+            
+            <!-- Hundred Block (100) -->
+            <g transform="translate(85, 55) rotate(-6)">
+              <rect x="0" y="0" width="85" height="85" rx="10" fill="#F97316" stroke="#9A3412" stroke-width="4"/>
+              <line x1="28" y1="0" x2="28" y2="85" stroke="#FDBA74" stroke-width="2"/>
+              <line x1="56" y1="0" x2="56" y2="85" stroke="#FDBA74" stroke-width="2"/>
+              <line x1="0" y1="28" x2="85" y2="28" stroke="#FDBA74" stroke-width="2"/>
+              <line x1="0" y1="56" x2="85" y2="56" stroke="#FDBA74" stroke-width="2"/>
+              <text x="42" y="50" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="bold" font-size="22">100</text>
+            </g>
+
+            <!-- Ten Rod (10) -->
+            <g transform="translate(195, 45) rotate(5)">
+              <rect x="0" y="0" width="28" height="95" rx="7" fill="#10B981" stroke="#065F46" stroke-width="4"/>
+              <line x1="0" y1="24" x2="28" y2="24" stroke="#6EE7B7" stroke-width="2"/>
+              <line x1="0" y1="48" x2="28" y2="48" stroke="#6EE7B7" stroke-width="2"/>
+              <line x1="0" y1="72" x2="28" y2="72" stroke="#6EE7B7" stroke-width="2"/>
+              <text x="14" y="54" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="bold" font-size="14">10</text>
+            </g>
+
+            <!-- Friendly Owl / Robot Math Mascot in Center -->
+            <g transform="translate(250, 22)">
+              <!-- Body -->
+              <rect x="10" y="30" width="90" height="105" rx="40" fill="#0284C7" stroke="#075985" stroke-width="4"/>
+              <!-- Belly -->
+              <ellipse cx="55" cy="95" rx="30" ry="32" fill="#FEF08A"/>
+              <text x="55" y="106" text-anchor="middle" fill="#0284C7" font-family="Fredoka" font-weight="bold" font-size="34">÷</text>
+              <!-- Eyes -->
+              <circle cx="38" cy="52" r="14" fill="#FFFFFF" stroke="#075985" stroke-width="3"/>
+              <circle cx="72" cy="52" r="14" fill="#FFFFFF" stroke="#075985" stroke-width="3"/>
+              <circle cx="40" cy="52" r="6" fill="#1E293B"/>
+              <circle cx="70" cy="52" r="6" fill="#1E293B"/>
+              <circle cx="42" cy="50" r="2" fill="#FFF"/>
+              <circle cx="72" cy="50" r="2" fill="#FFF"/>
+              <!-- Beak / Smile -->
+              <polygon points="50,62 60,62 55,72" fill="#F97316"/>
+              <!-- Graduation Cap -->
+              <polygon points="55,6 15,22 55,36 95,22" fill="#1E293B"/>
+              <line x1="88" y1="24" x2="94" y2="42" stroke="#FACC15" stroke-width="3"/>
+            </g>
+
+            <!-- Unit Cube (1) -->
+            <g transform="translate(385, 85) rotate(-8)">
+              <rect x="0" y="0" width="44" height="44" rx="8" fill="#38BDF8" stroke="#075985" stroke-width="4"/>
+              <text x="22" y="29" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="bold" font-size="22">1</text>
+            </g>
+
+            <!-- Division Symbol Badge -->
+            <g transform="translate(455, 50) rotate(10)">
+              <circle cx="38" cy="38" r="36" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+              <text x="38" y="52" text-anchor="middle" fill="#854D0E" font-family="Fredoka" font-weight="bold" font-size="44">÷</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <h1 class="font-title text-3xl sm:text-5xl font-bold text-slate-800 mb-3 leading-tight">
+            Petualangan Pembagian:<br>
+            <span class="text-sky-600">Satuan</span>, <span class="text-emerald-600">Puluhan</span>, dan <span class="text-orange-500">Ratusan</span>
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg font-semibold mb-7">
+            Ayo belajar membagi bilangan dengan adil menggunakan Blok Nilai Tempat yang seru, interaktif, dan menyenangkan!
+          </p>
+
+          <!-- Start Button -->
+          <button onclick="startApp()" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-title text-xl sm:text-2xl font-bold px-10 py-4 rounded-2xl inline-flex items-center gap-3 shadow-lg">
+            <i class="fas fa-play-circle text-2xl sm:text-3xl"></i>
+            <span>Mulai Belajar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. MENU UTAMA (MAIN HUB)
+    ====================================================================== -->
+    <section id="page-menu" class="page-section hidden">
+      <div class="text-center mb-6">
+        <span class="bg-sky-100 text-sky-800 font-extrabold px-4 py-1.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+          Pusat Navigasi Belajar
+        </span>
+        <h1 class="font-title text-3xl sm:text-4xl font-bold text-slate-800 mt-2">
+          Pilih Pulau Petualanganmu! 🏝️
+        </h1>
+        <p class="text-slate-600 font-semibold mt-1">Klik salah satu kartu di bawah ini untuk mulai menjelajah.</p>
+      </div>
+
+      <!-- Grid of 7 Navigation Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1: Petunjuk Penggunaan -->
+        <div onclick="navigateTo('petunjuk')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-sky-300 hover:border-sky-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-compass"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-sky-600 uppercase">Langkah 1</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Petunjuk Penggunaan</h3>
+            <p class="text-sm text-slate-500 font-semibold">Cara memakai tombol & fitur aplikasi</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Tujuan Pembelajaran -->
+        <div onclick="navigateTo('tujuan')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-amber-300 hover:border-amber-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-amber-600 uppercase">Langkah 2</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Tujuan Pembelajaran</h3>
+            <p class="text-sm text-slate-500 font-semibold">Target kompetensi yang akan dikuasai</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Materi Belajar -->
+        <div onclick="navigateTo('materi')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-emerald-300 hover:border-emerald-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-emerald-600 uppercase">Langkah 3</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Materi Belajar</h3>
+            <p class="text-sm text-slate-500 font-semibold">Konsep satuan, puluhan, ratusan & porogapit</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Simulasi Interaktif -->
+        <div onclick="navigateTo('simulasi')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-orange-300 hover:border-orange-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-cubes"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-orange-600 uppercase">Langkah 4</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Simulasi Interaktif</h3>
+            <p class="text-sm text-slate-500 font-semibold">Laboratorium Blok Nilai Tempat</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Kuis Evaluasi -->
+        <div onclick="navigateTo('kuis')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-purple-300 hover:border-purple-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-purple-600 uppercase">Langkah 5</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Kuis Evaluasi</h3>
+            <p class="text-sm text-slate-500 font-semibold">10 Tantangan soal & Sertifikat Digital</p>
+          </div>
+        </div>
+
+        <!-- Card 6: Rangkuman -->
+        <div onclick="navigateTo('rangkuman')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-teal-300 hover:border-teal-500 flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-teal-600 uppercase">Langkah 6</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Rangkuman</h3>
+            <p class="text-sm text-slate-500 font-semibold">Catatan penting inti pembelajaran</p>
+          </div>
+        </div>
+
+        <!-- Card 7: Referensi & Profil Pengembang -->
+        <div onclick="navigateTo('profil')" class="btn-3d cursor-pointer bg-white rounded-3xl p-5 border-4 border-rose-300 hover:border-rose-500 flex items-center gap-4 sm:col-span-2 lg:col-span-3 lg:w-1/2 lg:mx-auto group">
+          <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-rose-600 uppercase">Informasi Media</span>
+            <h3 class="font-title text-xl font-bold text-slate-800">Referensi & Profil Pengembang</h3>
+            <p class="text-sm text-slate-500 font-semibold">Sumber belajar & Guru Matematika SD Global Mandiri Patrol</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PETUNJUK PENGGUNAAN
+    ====================================================================== -->
+    <section id="page-petunjuk" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl">
+              <i class="fas fa-compass"></i>
+            </div>
+            <div>
+              <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Petunjuk Penggunaan Media</h2>
+              <p class="text-slate-500 font-semibold text-sm">Kenali fungsi tombol agar belajar semakin mudah!</p>
+            </div>
+          </div>
+          <button onclick="speakText('Halo anak-anak hebat! Ini adalah halaman petunjuk penggunaan. Gunakan tombol Menu Utama untuk kembali memilih materi. Gunakan tombol suara untuk mendengarkan penjelasan, dan ikuti langkah di layar untuk mencoba simulasi serta kuis.')" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-2.5 rounded-xl flex items-center gap-2">
+            <i class="fas fa-volume-up"></i>
+            <span>Dengarkan Narasi</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-4">
+            <div class="bg-amber-400 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold">
+              <i class="fas fa-home"></i>
+            </div>
+            <div>
+              <h4 class="font-title text-lg font-bold text-slate-800">Tombol Menu Utama (Home)</h4>
+              <p class="text-sm text-slate-600 font-semibold">Berada di bagian atas layar untuk kembali ke halaman pilihan pulau belajar kapan saja.</p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-4">
+            <div class="bg-emerald-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold">
+              <i class="fas fa-volume-up"></i>
+            </div>
+            <div>
+              <h4 class="font-title text-lg font-bold text-slate-800">Tombol Suara & Narasi</h4>
+              <p class="text-sm text-slate-600 font-semibold">Klik tombol <b>Bacakan Materi</b> atau <b>Dengarkan Narasi</b> agar teks dibacakan dengan suara yang ramah.</p>
+            </div>
+          </div>
+
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 flex items-start gap-4">
+            <div class="bg-orange-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold">
+              <i class="fas fa-cubes"></i>
+            </div>
+            <div>
+              <h4 class="font-title text-lg font-bold text-slate-800">Cara Bermain Simulasi</h4>
+              <p class="text-sm text-slate-600 font-semibold">Klik blok Ratusan, Puluhan, atau Satuan untuk memilihnya, lalu klik keranjang tujuan untuk membaginya sama rata.</p>
+            </div>
+          </div>
+
+          <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 flex items-start gap-4">
+            <div class="bg-purple-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div>
+              <h4 class="font-title text-lg font-bold text-slate-800">Kuis & Sertifikat</h4>
+              <p class="text-sm text-slate-600 font-semibold">Tulis namamu sebelum memulai kuis, jawab 10 soal dengan teliti, dan dapatkan sertifikat digital di akhir!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="navigateTo('tujuan')" class="btn-3d bg-sky-600 hover:bg-sky-700 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <span>Lanjut ke Tujuan Pembelajaran</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. KOMPETENSI & TUJUAN PEMBELAJARAN
+    ====================================================================== -->
+    <section id="page-tujuan" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <div>
+              <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Kompetensi & Tujuan Pembelajaran</h2>
+              <p class="text-slate-500 font-semibold text-sm">Kurikulum Merdeka • Fase B • Kelas 3 SD</p>
+            </div>
+          </div>
+          <button onclick="speakText('Tujuan pembelajaran kita hari ini adalah: Murid dapat membagi bilangan satuan, puluhan, dan ratusan dengan konsep pengelompokan yang adil serta memahami langkah pembagian berdasarkan nilai tempat.')" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl flex items-center gap-2">
+            <i class="fas fa-volume-up"></i>
+            <span>Dengarkan Narasi</span>
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Capaian Pembelajaran -->
+          <div class="bg-sky-50 border-l-8 border-sky-500 rounded-2xl p-5">
+            <h3 class="font-title text-lg font-bold text-sky-800 mb-1">
+              <i class="fas fa-award mr-2"></i>Capaian Pembelajaran (CP Fase B - Elemen Bilangan)
+            </h3>
+            <p class="text-slate-700 font-semibold leading-relaxed">
+              Peserta didik dapat melakukan operasi perkalian dan pembagian bilangan cacah sampai 100 menggunakan benda-benda konkret, gambar, dan simbol matematika, serta mengembangkan pemahaman nilai tempat untuk menyelesaikan masalah sehari-hari.
+            </p>
+          </div>
+
+          <!-- Tujuan Pembelajaran Utama -->
+          <div class="bg-amber-50 border-l-8 border-amber-500 rounded-2xl p-5">
+            <h3 class="font-title text-lg font-bold text-amber-800 mb-1">
+              <i class="fas fa-star mr-2"></i>Tujuan Pembelajaran (TP)
+            </h3>
+            <p class="text-slate-800 text-lg font-extrabold">
+              "Murid dapat membagi bilangan satuan, puluhan, dan ratusan secara adil menggunakan benda konkret/blok nilai tempat maupun cara bersusun."
+            </p>
+          </div>
+
+          <!-- Indikator Ketercapaian (IKTP) -->
+          <div class="bg-emerald-50 border-l-8 border-emerald-500 rounded-2xl p-5">
+            <h3 class="font-title text-lg font-bold text-emerald-800 mb-3">
+              <i class="fas fa-check-circle mr-2"></i>Indikator Ketercapaian Tujuan Pembelajaran (IKTP)
+            </h3>
+            <ul class="space-y-2.5 text-slate-700 font-semibold">
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                <span>Murid mampu menjelaskan pembagian sebagai pengelompokan benda yang sama banyak atau pengurangan berulang sampai habis.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                <span>Murid mampu menghitung hasil pembagian bilangan <b>satuan</b> dengan tepat.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                <span>Murid mampu menghitung hasil pembagian bilangan <b>puluhan</b> menggunakan batang puluhan dan kubus satuan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                <span>Murid mampu menghitung hasil pembagian bilangan <b>ratusan</b> dengan bantuan keping ratusan serta cara pembagian bersusun sederhana.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex justify-between mt-6">
+          <button onclick="navigateTo('petunjuk')" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-title font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            <span>Kembali</span>
+          </button>
+          <button onclick="navigateTo('materi')" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <span>Mulai Belajar Materi</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PENYAJIAN MATERI INTERAKTIF (MULTI-TAB & STEP-BY-STEP)
+    ====================================================================== -->
+    <section id="page-materi" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-emerald-300 p-5 sm:p-8">
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <div>
+              <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Materi Belajar Pembagian</h2>
+              <p class="text-slate-500 font-semibold text-sm">Pilih tab topik di bawah dan klik tombol animasi untuk melihat caranya!</p>
+            </div>
+          </div>
+          <button onclick="readCurrentMateriTab()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl flex items-center gap-2">
+            <i class="fas fa-volume-up"></i>
+            <span>Bacakan Materi Ini</span>
+          </button>
+        </div>
+
+        <!-- Topic Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+          <button onclick="switchMateriTab(0)" id="tab-materi-0" class="materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-sky-500 text-white">
+            1. Konsep Dasar
+          </button>
+          <button onclick="switchMateriTab(1)" id="tab-materi-1" class="materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-slate-100 text-slate-700">
+            2. Membagi Satuan
+          </button>
+          <button onclick="switchMateriTab(2)" id="tab-materi-2" class="materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-slate-100 text-slate-700">
+            3. Membagi Puluhan
+          </button>
+          <button onclick="switchMateriTab(3)" id="tab-materi-3" class="materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-slate-100 text-slate-700">
+            4. Membagi Ratusan
+          </button>
+        </div>
+
+        <!-- TAB 0: KONSEP DASAR PEMBAGIAN -->
+        <div id="content-materi-0" class="materi-content">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <span class="bg-sky-100 text-sky-800 font-extrabold px-3 py-1 rounded-full text-xs">Konsep Utama</span>
+              <h3 class="font-title text-2xl font-bold text-slate-800">Apa itu Pembagian (÷)?</h3>
+              <p class="text-slate-700 font-semibold leading-relaxed">
+                <b>Pembagian</b> adalah membagi sekumpulan benda menjadi beberapa kelompok yang <b>sama banyak (adil)</b>. Pembagian juga merupakan <b>pengurangan berulang</b> dengan bilangan yang sama sampai habis (nol).
+              </p>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+                <p class="font-title font-bold text-amber-800 text-lg mb-1">Contoh Cerita:</p>
+                <p class="text-slate-700 font-semibold">
+                  Ibu memiliki <b>6 buah apel</b> dan ingin membagikannya sama banyak ke dalam <b>2 piring</b>. Berapa apel di setiap piring?
+                </p>
+                <div class="mt-3 bg-white p-3 rounded-xl border border-amber-200 font-bold text-slate-800">
+                  Pengurangan berulang: <span class="text-rose-600">6 - 2 - 2 - 2 = 0</span> (ada 3 kali pengurangan)<br>
+                  Kalimat pembagian: <span class="text-sky-600 text-xl font-title">6 ÷ 2 = 3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Apple Animation Box -->
+            <div class="bg-sky-50 border-4 border-sky-200 rounded-3xl p-5 text-center">
+              <h4 class="font-title text-lg font-bold text-sky-900 mb-2">Animasi Membagi 6 Apel ke 2 Piring</h4>
+              <p id="apple-anim-status" class="text-sm font-bold text-slate-600 mb-4">Klik tombol di bawah untuk membagikan apel satu per satu!</p>
+              
+              <!-- Source Apples -->
+              <div id="apple-pool" class="min-h-[56px] bg-white rounded-2xl p-3 border-2 border-dashed border-sky-300 flex justify-center items-center gap-3 mb-4 text-3xl">
+                <span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span>
+              </div>
+
+              <!-- 2 Plates -->
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-sm">
+                  <p class="text-xs font-extrabold text-sky-700 mb-2">Piring 1</p>
+                  <div id="plate-1" class="min-h-[48px] flex justify-center items-center gap-1 text-3xl"></div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-sm">
+                  <p class="text-xs font-extrabold text-sky-700 mb-2">Piring 2</p>
+                  <div id="plate-2" class="min-h-[48px] flex justify-center items-center gap-1 text-3xl"></div>
+                </div>
+              </div>
+
+              <div class="flex justify-center gap-3">
+                <button onclick="animateApples()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+                  <i class="fas fa-magic mr-1"></i> Bagikan Apel!
+                </button>
+                <button onclick="resetApples()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm">
+                  <i class="fas fa-redo mr-1"></i> Ulangi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: MEMBAGI SATUAN -->
+        <div id="content-materi-1" class="materi-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <span class="bg-blue-100 text-blue-800 font-extrabold px-3 py-1 rounded-full text-xs">Nilai Tempat: Satuan (1 - 9)</span>
+              <h3 class="font-title text-2xl font-bold text-slate-800">Membagi Bilangan Satuan</h3>
+              <p class="text-slate-700 font-semibold leading-relaxed">
+                Bilangan satuan adalah bilangan yang terdiri dari 1 angka (1 sampai 9). Kita dapat menggunakan <b>Kubus Satuan berwarna biru (bernilai 1)</b> untuk membaginya ke dalam kelompok.
+              </p>
+              <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 space-y-2">
+                <p class="font-title text-lg font-bold text-blue-900">Contoh: 8 ÷ 2 = ?</p>
+                <p class="text-sm text-slate-700 font-semibold">
+                  1. Siapkan <b>8 kubus satuan</b>.<br>
+                  2. Bagikan ke dalam <b>2 kotak</b> secara bergantian dan sama banyak.<br>
+                  3. Hitung isi di dalam 1 kotak: terdapat <b>4 kubus satuan</b>.<br>
+                  Jadi, <span class="text-blue-700 font-extrabold text-lg">8 ÷ 2 = 4</span>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Unit Cube Demo -->
+            <div class="bg-blue-50 border-4 border-blue-200 rounded-3xl p-5 text-center">
+              <h4 class="font-title text-lg font-bold text-blue-900 mb-3">Visualisasi 8 Kubus Satuan ÷ 2 Kotak</h4>
+              <div class="grid grid-cols-2 gap-4 my-4">
+                <div class="bg-white p-4 rounded-2xl border-2 border-blue-300">
+                  <p class="text-xs font-extrabold text-blue-600 mb-2">Kelompok A</p>
+                  <div id="satuan-box-a" class="flex flex-wrap justify-center gap-2 min-h-[40px] items-center">
+                    <div class="block-one">1</div><div class="block-one">1</div><div class="block-one">1</div><div class="block-one">1</div>
+                  </div>
+                  <p class="mt-2 font-title font-bold text-blue-800">Isi = 4</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border-2 border-blue-300">
+                  <p class="text-xs font-extrabold text-blue-600 mb-2">Kelompok B</p>
+                  <div id="satuan-box-b" class="flex flex-wrap justify-center gap-2 min-h-[40px] items-center">
+                    <div class="block-one">1</div><div class="block-one">1</div><div class="block-one">1</div><div class="block-one">1</div>
+                  </div>
+                  <p class="mt-2 font-title font-bold text-blue-800">Isi = 4</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-blue-200 font-title text-xl font-bold text-slate-800">
+                8 Satuan ÷ 2 = <span class="text-emerald-600">4 Satuan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MEMBAGI PULUHAN -->
+        <div id="content-materi-2" class="materi-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <span class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-full text-xs">Nilai Tempat: Puluhan (10 - 99)</span>
+              <h3 class="font-title text-2xl font-bold text-slate-800">Membagi Bilangan Puluhan</h3>
+              <p class="text-slate-700 font-semibold leading-relaxed">
+                Untuk membagi puluhan, kita menggunakan <b>Batang Puluhan berwarna hijau (bernilai 10)</b> dan <b>Kubus Satuan biru (bernilai 1)</b>. Bagi puluhannya terlebih dahulu, baru bagi satuannya!
+              </p>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+                <p class="font-title text-lg font-bold text-emerald-900">Contoh: 48 ÷ 2 = ?</p>
+                <p class="text-sm text-slate-700 font-semibold">
+                  • Bilangan <b>48</b> terdiri dari <b>4 Batang Puluhan (40)</b> dan <b>8 Kubus Satuan (8)</b>.<br>
+                  • Bagi Puluhan: <b>4 puluhan ÷ 2 = 2 puluhan (20)</b>.<br>
+                  • Bagi Satuan: <b>8 satuan ÷ 2 = 4 satuan (4)</b>.<br>
+                  • Gabungkan: <b>20 + 4 = 24</b>!
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Tens Demo -->
+            <div class="bg-emerald-50 border-4 border-emerald-200 rounded-3xl p-5 text-center">
+              <h4 class="font-title text-lg font-bold text-emerald-900 mb-3">Visualisasi 48 ÷ 2 dengan Blok Nilai Tempat</h4>
+              <div class="grid grid-cols-2 gap-4 my-3">
+                <div class="bg-white p-4 rounded-2xl border-2 border-emerald-300">
+                  <p class="text-xs font-extrabold text-emerald-700 mb-2">Keranjang 1</p>
+                  <div class="flex justify-center items-end gap-1.5 mb-2">
+                    <div class="block-ten">10</div>
+                    <div class="block-ten">10</div>
+                    <div class="grid grid-cols-2 gap-1 ml-1">
+                      <div class="block-one">1</div><div class="block-one">1</div>
+                      <div class="block-one">1</div><div class="block-one">1</div>
+                    </div>
+                  </div>
+                  <p class="font-title font-bold text-emerald-800 text-sm">2 Puluhan + 4 Satuan = 24</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border-2 border-emerald-300">
+                  <p class="text-xs font-extrabold text-emerald-700 mb-2">Keranjang 2</p>
+                  <div class="flex justify-center items-end gap-1.5 mb-2">
+                    <div class="block-ten">10</div>
+                    <div class="block-ten">10</div>
+                    <div class="grid grid-cols-2 gap-1 ml-1">
+                      <div class="block-one">1</div><div class="block-one">1</div>
+                      <div class="block-one">1</div><div class="block-one">1</div>
+                    </div>
+                  </div>
+                  <p class="font-title font-bold text-emerald-800 text-sm">2 Puluhan + 4 Satuan = 24</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200 font-title text-lg font-bold text-slate-800">
+                48 ÷ 2 = <span class="text-emerald-600 text-2xl">24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MEMBAGI RATUSAN & POROGAPIT INTERAKTIF -->
+        <div id="content-materi-3" class="materi-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div class="space-y-3">
+              <span class="bg-orange-100 text-orange-800 font-extrabold px-3 py-1 rounded-full text-xs">Nilai Tempat: Ratusan (100 - 999)</span>
+              <h3 class="font-title text-2xl font-bold text-slate-800">Membagi Bilangan Ratusan</h3>
+              <p class="text-slate-700 font-semibold text-sm leading-relaxed">
+                Untuk membagi ratusan, kita memakai <b>Keping Ratusan oranye (100)</b>, <b>Batang Puluhan hijau (10)</b>, dan <b>Kubus Satuan biru (1)</b>. Mulailah membagi dari nilai tempat paling besar: <b>Ratusan → Puluhan → Satuan</b>.
+              </p>
+
+              <!-- Visual 600 / 2 -->
+              <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3.5">
+                <p class="font-title font-bold text-orange-900 mb-2">Contoh Cepat: 600 ÷ 2 = 300</p>
+                <div class="flex items-center justify-around bg-white p-2.5 rounded-xl border border-orange-200">
+                  <div class="text-center">
+                    <div class="flex gap-1 justify-center">
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                    </div>
+                    <span class="text-xs font-extrabold text-orange-700">Kelompok 1 (300)</span>
+                  </div>
+                  <span class="font-title font-bold text-slate-400">+</span>
+                  <div class="text-center">
+                    <div class="flex gap-1 justify-center">
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                      <div class="block-hundred" style="width:36px;height:36px;font-size:10px;">100</div>
+                    </div>
+                    <span class="text-xs font-extrabold text-orange-700">Kelompok 2 (300)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Step-by-Step Porogapit (369 ÷ 3) -->
+            <div class="bg-amber-50 border-4 border-amber-300 rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-title text-lg font-bold text-amber-900">Cara Bersusun: 369 ÷ 3</h4>
+                <span id="porogapit-badge" class="bg-amber-200 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">Langkah 1 / 4</span>
+              </div>
+
+              <!-- Porogapit Visual Display -->
+              <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 flex flex-col sm:flex-row items-center gap-4">
+                <div class="font-mono text-2xl font-bold text-slate-800 bg-slate-50 px-5 py-3 rounded-xl border border-slate-200 shrink-0">
+                  <div class="text-right text-emerald-600 border-b-2 border-slate-800 pb-1" id="poro-quotient">1__</div>
+                  <div class="flex items-center">
+                    <span class="text-orange-600 pr-2 border-r-2 border-slate-800">3</span>
+                    <span class="pl-2 tracking-widest">369</span>
+                  </div>
+                  <div class="text-left pl-6 text-base text-slate-600 mt-1" id="poro-work">
+                    3  <span class="text-xs text-slate-400">(1×3)</span><br>
+                    -- -<br>
+                    0
+                  </div>
+                </div>
+
+                <div class="flex-1 text-left">
+                  <p id="poro-explanation" class="text-sm font-bold text-slate-700 leading-relaxed">
+                    <b>Langkah 1 (Bagi Ratusan):</b><br>
+                    3 ratusan ÷ 3 = <b>1 ratusan</b>. Tulis angka <span class="text-emerald-600 font-extrabold">1</span> di atas. Lalu 1 × 3 = 3, kurangkan 3 - 3 = 0.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center mt-4">
+                <button onclick="prevPorogapitStep()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm">
+                  <i class="fas fa-chevron-left mr-1"></i> Sebelumnya
+                </button>
+                <button onclick="nextPorogapitStep()" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-sm">
+                  Langkah Berikutnya <i class="fas fa-chevron-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="flex justify-between mt-6 pt-4 border-t-2 border-slate-100">
+          <button onclick="navigateTo('tujuan')" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-title font-bold px-5 py-2.5 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            <span>Tujuan</span>
+          </button>
+          <button onclick="navigateTo('simulasi')" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-title font-bold px-6 py-2.5 rounded-2xl flex items-center gap-2">
+            <span>Coba Laboratorium Simulasi</span>
+            <i class="fas fa-cubes"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. AKTIVITAS INTERAKTIF / SIMULASI BLOK NILAI TEMPAT
+    ====================================================================== -->
+    <section id="page-simulasi" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-orange-300 p-5 sm:p-7">
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl">
+              <i class="fas fa-cubes"></i>
+            </div>
+            <div>
+              <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Laboratorium Blok Nilai Tempat</h2>
+              <p class="text-slate-500 font-semibold text-sm">Klik/tarik blok ke keranjang secara adil! Gunakan tombol "Pecah Blok" jika perlu.</p>
+            </div>
+          </div>
+
+          <!-- Level / Problem Selector -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sim-problem-select" onchange="loadSimProblem()" class="bg-orange-50 border-2 border-orange-300 text-slate-800 font-bold rounded-xl px-3 py-2 text-sm focus:outline-none">
+              <option value="0">Level 1 (Satuan): 9 ÷ 3</option>
+              <option value="1">Level 2 (Puluhan): 46 ÷ 2</option>
+              <option value="2">Level 3 (Puluhan Tukar): 34 ÷ 2</option>
+              <option value="3">Level 4 (Ratusan): 246 ÷ 2</option>
+              <option value="4">Level 5 (Ratusan Tukar): 140 ÷ 2</option>
+              <option value="5">Level 6 (Ratusan Lengkap): 369 ÷ 3</option>
+            </select>
+            <button onclick="loadSimProblem()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-sm" title="Reset Simulasi">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem Banner & Break-Down Tools -->
+        <div class="bg-gradient-to-r from-sky-50 to-orange-50 border-2 border-sky-200 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-sky-700 uppercase">Tantangan Pembagian:</span>
+            <h3 id="sim-question-title" class="font-title text-2xl sm:text-3xl font-bold text-slate-800">
+              Bagilah <span class="text-orange-600">9</span> menjadi <span class="text-sky-600">3</span> kelompok sama banyak!
+            </h3>
+          </div>
+
+          <!-- Regrouping / Exchange Tools -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exchangeBlock(100)" class="btn-3d bg-orange-100 hover:bg-orange-200 text-orange-800 border border-orange-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <i class="fas fa-exchange-alt"></i>
+              <span>Pecah 1 Ratusan → 10 Puluhan</span>
+            </button>
+            <button onclick="exchangeBlock(10)" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <i class="fas fa-exchange-alt"></i>
+              <span>Pecah 1 Puluhan → 10 Satuan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bank / Pool of Blocks -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-title font-bold text-slate-700 text-base">
+              <i class="fas fa-box-open text-orange-500 mr-1.5"></i>Gudang Blok Tersisa (Sisa Nilai: <span id="sim-pool-total" class="text-orange-600">0</span>)
+            </span>
+            <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              Tips: Klik blok untuk memilih, lalu klik keranjang tujuan!
+            </span>
+          </div>
+          <div id="sim-pool" class="min-h-[95px] bg-slate-50 border-3 border-dashed border-slate-300 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+            <!-- Dynamic blocks rendered here -->
+          </div>
+        </div>
+
+        <!-- Baskets / Groups -->
+        <div id="sim-baskets-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <!-- Dynamic baskets rendered here -->
+        </div>
+
+        <!-- Check Answer Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t-2 border-slate-100">
+          <button onclick="navigateTo('materi')" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-title font-bold px-5 py-2.5 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            <span>Materi</span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <button onclick="checkSimAnswer()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-title text-lg font-bold px-7 py-3 rounded-2xl flex items-center gap-2 shadow-md">
+              <i class="fas fa-check-circle"></i>
+              <span>Periksa Hasil Pembagian</span>
+            </button>
+            <button onclick="navigateTo('kuis')" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-title font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+              <span>Lanjut Kuis</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. RANGKUMAN MATERI
+    ====================================================================== -->
+    <section id="page-rangkuman" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-teal-300 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-teal-500 text-white flex items-center justify-center text-2xl">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <div>
+              <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Rangkuman Pembelajaran</h2>
+              <p class="text-slate-500 font-semibold text-sm">Poin-poin penting yang harus selalu kamu ingat!</p>
+            </div>
+          </div>
+          <button onclick="speakText('Mari kita ingat rangkuman hari ini! Pertama, pembagian adalah membagi benda menjadi kelompok yang sama banyak. Kedua, saat membagi bilangan ratusan atau puluhan, mulailah dari nilai tempat terbesar yaitu ratusan, lalu puluhan, kemudian satuan. Ketiga, jika blok tidak cukup dibagi, kita bisa menukar satu ratusan menjadi sepuluh puluhan, atau satu puluhan menjadi sepuluh satuan.')" class="btn-3d bg-teal-500 hover:bg-teal-600 text-white font-bold px-4 py-2.5 rounded-xl flex items-center gap-2">
+            <i class="fas fa-volume-up"></i>
+            <span>Dengarkan Rangkuman</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-full bg-sky-500 text-white font-title font-bold flex items-center justify-center">1</span>
+              <h3 class="font-title text-xl font-bold text-sky-900">Arti Pembagian (÷)</h3>
+            </div>
+            <p class="text-slate-700 font-semibold">
+              Pembagian berarti <b>berbagi sama banyak (adil)</b> ke setiap kelompok atau melakukan <b>pengurangan berulang</b> sampai hasilnya 0.
+            </p>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-full bg-emerald-500 text-white font-title font-bold flex items-center justify-center">2</span>
+              <h3 class="font-title text-xl font-bold text-emerald-900">Urutan Nilai Tempat</h3>
+            </div>
+            <p class="text-slate-700 font-semibold">
+              Saat membagi bilangan besar (puluhan dan ratusan), bagi mulai dari nilai tempat paling kiri (terbesar): <b>Ratusan → Puluhan → Satuan</b>.
+            </p>
+          </div>
+
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-full bg-orange-500 text-white font-title font-bold flex items-center justify-center">3</span>
+              <h3 class="font-title text-xl font-bold text-orange-900">Menukar (Memecah) Blok</h3>
+            </div>
+            <p class="text-slate-700 font-semibold">
+              Jika tidak cukup dibagi langsung, pecahkan blok:<br>
+              • <b>1 Ratusan (100) = 10 Puluhan</b><br>
+              • <b>1 Puluhan (10) = 10 Satuan</b>
+            </p>
+          </div>
+
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-full bg-amber-500 text-white font-title font-bold flex items-center justify-center">4</span>
+              <h3 class="font-title text-xl font-bold text-amber-900">Hubungan dengan Perkalian</h3>
+            </div>
+            <p class="text-slate-700 font-semibold">
+              Pembagian adalah kebalikan dari perkalian. Jika <b>24 ÷ 3 = 8</b>, maka <b>8 × 3 = 24</b>. Kamu bisa mengecek jawabanmu dengan perkalian!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button onclick="navigateTo('simulasi')" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-title font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            <span>Simulasi</span>
+          </button>
+          <button onclick="navigateTo('kuis')" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <span>Uji Kemampuan di Kuis</span>
+            <i class="fas fa-trophy"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. LATIHAN & EVALUASI (KUIS INTERAKTIF + SERTIFIKAT DIGITAL)
+    ====================================================================== -->
+    <section id="page-kuis" class="page-section hidden">
+      <!-- STEP A: QUIZ INTRO / STUDENT NAME INPUT -->
+      <div id="quiz-intro" class="bg-white rounded-3xl shadow-xl border-4 border-purple-300 p-6 sm:p-10 max-w-2xl mx-auto text-center">
+        <div class="w-20 h-20 rounded-3xl bg-purple-100 text-purple-600 flex items-center justify-center text-4xl mx-auto mb-4">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <h2 class="font-title text-3xl font-bold text-slate-800 mb-2">Kuis Petualangan Pembagian</h2>
+        <p class="text-slate-600 font-semibold mb-6">
+          Terdapat <b>10 soal</b> seru tentang pembagian satuan, puluhan, ratusan, dan soal cerita. Ketik nama lengkapmu untuk dicetak di Sertifikat Digital!
+        </p>
+
+        <div class="max-w-md mx-auto mb-6 text-left">
+          <label for="student-name-input" class="block font-title font-bold text-slate-700 mb-2">Nama Lengkap Siswa:</label>
+          <input type="text" id="student-name-input" placeholder="Contoh: Ahmad Fauzan Kelas 3A" class="w-full px-4 py-3.5 rounded-2xl border-3 border-purple-300 focus:border-purple-600 focus:outline-none font-bold text-slate-800 text-lg bg-purple-50/50" />
+        </div>
+
+        <button onclick="startQuiz()" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-title text-xl font-bold px-8 py-4 rounded-2xl inline-flex items-center gap-2">
+          <i class="fas fa-rocket"></i>
+          <span>Mulai Mengerjakan Kuis</span>
+        </button>
+      </div>
+
+      <!-- STEP B: ACTIVE QUIZ QUESTION -->
+      <div id="quiz-active" class="hidden bg-white rounded-3xl shadow-xl border-4 border-purple-300 p-6 sm:p-8 max-w-3xl mx-auto">
+        <!-- Progress Header -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="quiz-progress-text" class="font-title font-bold text-purple-700 text-lg">Soal 1 dari 10</span>
+          <span id="quiz-score-badge" class="bg-amber-100 text-amber-800 font-extrabold px-4 py-1 rounded-full text-sm">Skor: 0</span>
+        </div>
+        <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden mb-6 border border-slate-200">
+          <div id="quiz-progress-bar" class="bg-purple-500 h-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-5 mb-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="quiz-category-badge" class="inline-block bg-purple-200 text-purple-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Satuan</span>
+              <h3 id="quiz-question-text" class="font-title text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                Pertanyaan akan muncul di sini...
+              </h3>
+            </div>
+            <button onclick="speakCurrentQuizQuestion()" class="btn-3d bg-purple-500 text-white w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="Bacakan Soal">
+              <i class="fas fa-volume-up"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Options Container (Multiple Choice) -->
+        <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Short Answer Input Container (For fill-in questions) -->
+        <div id="quiz-short-container" class="hidden mb-5">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="number" id="quiz-short-input" placeholder="Ketik jawaban angkanya..." class="flex-1 px-4 py-3.5 rounded-2xl border-3 border-purple-300 focus:border-purple-600 focus:outline-none font-title font-bold text-xl text-slate-800" />
+            <button id="btn-submit-short" onclick="submitShortAnswer()" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-title font-bold px-6 py-3.5 rounded-2xl text-lg">
+              Jawab <i class="fas fa-paper-plane ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="quiz-feedback" class="hidden rounded-2xl p-4 mb-5 border-2">
+          <div class="flex items-start gap-3">
+            <i id="quiz-feedback-icon" class="fas fa-check-circle text-2xl mt-0.5"></i>
+            <div>
+              <h4 id="quiz-feedback-title" class="font-title font-bold text-lg">Hebat! Jawabanmu Benar!</h4>
+              <p id="quiz-feedback-desc" class="text-sm font-semibold mt-0.5">Penjelasan jawaban di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Button -->
+        <div class="flex justify-end">
+          <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="hidden btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <span>Soal Berikutnya</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP C: QUIZ RESULT & DIGITAL CERTIFICATE -->
+      <div id="quiz-result" class="hidden max-w-3xl mx-auto">
+        <!-- Digital Certificate Card -->
+        <div class="bg-gradient-to-br from-amber-50 via-white to-sky-50 rounded-3xl shadow-2xl border-8 border-double border-amber-400 p-6 sm:p-10 text-center relative overflow-hidden mb-6">
+          <div class="flex justify-center mb-3">
+            <div class="bg-sky-600 text-white px-4 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase">
+              SD GLOBAL MANDIRI PATROL
+            </div>
+          </div>
+          <h2 class="font-title text-3xl sm:text-4xl font-bold text-amber-600 mb-1">SERTIFIKAT PENGHARGAAN</h2>
+          <p class="text-slate-500 font-bold text-sm mb-4">Diberikan dengan bangga kepada:</p>
+
+          <div class="inline-block border-b-4 border-sky-400 px-8 pb-2 mb-4">
+            <h3 id="cert-student-name" class="font-title text-2xl sm:text-4xl font-bold text-slate-800">Nama Siswa</h3>
+          </div>
+
+          <p class="text-slate-700 font-semibold max-w-xl mx-auto mb-5">
+            Telah berhasil menyelesaikan Evaluasi Pembelajaran Matematika Kelas 3 SD materi <b>"Pembagian Bilangan Satuan, Puluhan, dan Ratusan"</b> dengan perolehan nilai:
+          </p>
+
+          <!-- Score & Stars -->
+          <div class="bg-white rounded-2xl border-2 border-amber-200 p-4 max-w-md mx-auto mb-5 shadow-sm">
+            <div id="cert-stars" class="text-3xl sm:text-4xl text-amber-400 mb-1">
+              ⭐⭐⭐
+            </div>
+            <div class="font-title text-4xl sm:text-5xl font-bold text-sky-600" id="cert-score">100</div>
+            <p id="cert-predicate" class="font-extrabold text-emerald-600 text-sm mt-1">Predikat: Sangat Memuaskan!</p>
+            <p id="cert-detail" class="text-xs text-slate-500 font-bold mt-1">Benar 10 dari 10 soal</p>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-end text-xs text-slate-500 font-bold pt-4 border-t border-slate-200">
+            <div class="text-left">
+              <p>Mata Pelajaran: Matematika</p>
+              <p>Kelas 3 SD • Kurikulum Merdeka</p>
+            </div>
+            <div class="text-right">
+              <p>Guru Matematika Kelas 3</p>
+              <p class="text-slate-800 font-extrabold">SD Global Mandiri Patrol</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="resetQuiz()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-900 font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-redo"></i>
+            <span>Ulangi Kuis</span>
+          </button>
+          <button onclick="navigateTo('menu')" class="btn-3d bg-sky-600 hover:bg-sky-700 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-home"></i>
+            <span>Kembali ke Menu Utama</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. REFERENSI & PROFIL PENGEMBANG
+    ====================================================================== -->
+    <section id="page-profil" class="page-section hidden">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-rose-300 p-6 sm:p-8">
+        <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-4 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div>
+            <h2 class="font-title text-2xl sm:text-3xl font-bold text-slate-800">Referensi & Profil Pengembang</h2>
+            <p class="text-slate-500 font-semibold text-sm">Informasi pengembang media dan daftar pustaka pembelajaran</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Developer Profile -->
+          <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-3xl shadow-md shrink-0">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div>
+                <span class="bg-sky-200 text-sky-900 text-xs font-extrabold px-3 py-0.5 rounded-full">Pengembang Media</span>
+                <h3 class="font-title text-xl font-bold text-slate-800 mt-1">Guru Matematika Kelas 3</h3>
+                <p class="text-sky-700 font-extrabold text-sm">SD GLOBAL MANDIRI PATROL</p>
+              </div>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 font-semibold">
+              <li><i class="fas fa-school text-sky-600 w-5"></i> <b>Instansi:</b> SD Global Mandiri Patrol</li>
+              <li><i class="fas fa-book text-sky-600 w-5"></i> <b>Mata Pelajaran:</b> Matematika (Fase B)</li>
+              <li><i class="fas fa-users text-sky-600 w-5"></i> <b>Sasaran Pengguna:</b> Peserta Didik Kelas 3 SD</li>
+              <li><i class="fas fa-laptop-code text-sky-600 w-5"></i> <b>Teknologi:</b> HTML5, CSS3, JavaScript, Web Speech & Audio API</li>
+            </ul>
+          </div>
+
+          <!-- References -->
+          <div class="bg-rose-50/60 border-2 border-rose-200 rounded-3xl p-6">
+            <h3 class="font-title text-xl font-bold text-rose-900 mb-3">
+              <i class="fas fa-bookmark mr-2"></i>Daftar Referensi Materi
+            </h3>
+            <ul class="space-y-3 text-sm text-slate-700 font-semibold">
+              <li class="bg-white p-3 rounded-xl border border-rose-100">
+                <b>1. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (2022).</b> <i>Belajar Bersama Temanmu Matematika untuk Sekolah Dasar Kelas III Volume 1 & 2.</i> Jakarta: Pusat Perbukuan.
+              </li>
+              <li class="bg-white p-3 rounded-xl border border-rose-100">
+                <b>2. Susanto, dkk. (2022).</b> <i>Buku Panduan Guru Matematika untuk SD/MI Kelas III (Kurikulum Merdeka).</i> Jakarta: Kemendikbudristek.
+              </li>
+              <li class="bg-white p-3 rounded-xl border border-rose-100">
+                <b>3. Badan Standar, Kurikulum, dan Asesmen Pendidikan.</b> <i>Capaian Pembelajaran Matematika Fase B jenjang Sekolah Dasar.</i>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex justify-end mt-6">
+          <button onclick="navigateTo('menu')" class="btn-3d bg-sky-600 hover:bg-sky-700 text-white font-title font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-home"></i>
+            <span>Kembali ke Menu Utama</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-3 text-xs font-bold text-slate-500">
+    © 2026 Multimedia Pembelajaran Interaktif Matematika Kelas 3 • <span class="text-sky-700">SD GLOBAL MANDIRI PATROL</span>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC (WEB AUDIO SFX, SPEECH SYNTHESIS, SIMULATION, QUIZ)
+  ====================================================================== -->
+  <script>
+    /* -------------------------------------------------------------------
+       1. SOUND EFFECTS (WEB AUDIO API) & SPEECH SYNTHESIS (BAHASA INDONESIA)
+    -------------------------------------------------------------------- */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSFX(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'pop') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(400, now);
+          osc.frequency.exponentialRampToValueAtTime(650, now + 0.1);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'correct') {
+          // Cheerful major arpeggio
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.09);
+            g.gain.setValueAtTime(0.18, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+            o.start(now + i * 0.09);
+            o.stop(now + i * 0.09 + 0.25);
+          });
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {
+        console.warn('Audio error:', e);
+      }
+    }
+
+    function toggleAudioSetting() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('icon-sfx');
+      const label = document.getElementById('label-sfx');
+      const btn = document.getElementById('btn-toggle-sfx');
+      if (soundEnabled) {
+        icon.className = 'fas fa-volume-up';
+        label.textContent = 'Suara Aktif';
+        btn.classList.replace('bg-slate-400', 'bg-emerald-500');
+        playSFX('click');
+        showToast('Efek suara & narasi diaktifkan!', 'success');
+      } else {
+        stopSpeech();
+        icon.className = 'fas fa-volume-mute';
+        label.textContent = 'Suara Mati';
+        btn.classList.replace('bg-emerald-500', 'bg-slate-400');
+        showToast('Suara dinonaktifkan.', 'info');
+      }
+    }
+
+    function speakText(text) {
+      if (!soundEnabled) {
+        showToast('Aktifkan tombol Suara terlebih dahulu untuk mendengarkan narasi.', 'info');
+        return;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'id-ID';
+        utterance.rate = 0.96;
+        utterance.pitch = 1.08;
+
+        // Try picking Indonesian voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang.includes('id'));
+        if (idVoice) utterance.voice = idVoice;
+
+        window.speechSynthesis.speak(utterance);
+        showToast('Membacakan narasi...', 'info');
+      } else {
+        showToast('Browser kamu tidak mendukung fitur suara teks otomatis.', 'info');
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       2. TOAST NOTIFICATION & CONFETTI CELEBRATION
+    -------------------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      const icon = document.getElementById('toast-icon');
+      text.textContent = msg;
+
+      if (type === 'success') {
+        icon.className = 'fas fa-check-circle text-emerald-400 text-xl';
+      } else if (type === 'error') {
+        icon.className = 'fas fa-exclamation-circle text-rose-400 text-xl';
+      } else {
+        icon.className = 'fas fa-info-circle text-yellow-400 text-xl';
+      }
+
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FACC15', '#38BDF8', '#10B981', '#F97316', '#A855F7', '#F43F5E'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 2.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 120) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    /* -------------------------------------------------------------------
+       3. SPA PAGE NAVIGATION
+    -------------------------------------------------------------------- */
+    function startApp() {
+      playSFX('correct');
+      document.getElementById('top-navbar').classList.remove('hidden');
+      navigateTo('menu');
+      speakText('Selamat datang di Petualangan Pembagian Kelas 3 SD Global Mandiri Patrol! Silakan pilih pulau petualanganmu.');
+    }
+
+    function navigateTo(pageId) {
+      playSFX('click');
+      stopSpeech();
+      const pages = document.querySelectorAll('.page-section');
+      pages.forEach(p => p.classList.add('hidden'));
+
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (pageId === 'simulasi') {
+        loadSimProblem();
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       4. MATERI TABS & INTERACTIVE DEMONSTRATIONS
+    -------------------------------------------------------------------- */
+    let currentMateriTab = 0;
+    const materiNarrations = [
+      "Pembagian adalah membagi sekumpulan benda menjadi beberapa kelompok yang sama banyak atau adil. Pembagian juga merupakan pengurangan berulang sampai habis. Contohnya, enam apel dibagi ke dua piring menghasilkan tiga apel di setiap piring.",
+      "Membagi bilangan satuan. Bilangan satuan adalah angka satu sampai sembilan. Kita memakai kubus satuan berwarna biru. Contohnya delapan dibagi dua sama dengan empat kubus satuan di setiap kelompok.",
+      "Membagi bilangan puluhan. Gunakan batang puluhan berwarna hijau yang bernilai sepuluh, dan kubus satuan biru. Untuk membagi empat puluh delapan dengan dua, kita bagi empat puluhan menjadi dua puluhan, dan delapan satuan menjadi empat satuan. Hasilnya dua puluh empat.",
+      "Membagi bilangan ratusan. Gunakan keping ratusan berwarna oranye yang bernilai seratus. Mulailah membagi dari nilai tempat paling besar yaitu ratusan, lalu puluhan, kemudian satuan."
+    ];
+
+    function switchMateriTab(index) {
+      playSFX('click');
+      stopSpeech();
+      currentMateriTab = index;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('tab-materi-' + i);
+        const content = document.getElementById('content-materi-' + i);
+        if (i === index) {
+          btn.className = 'materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-sky-500 text-white';
+          content.classList.remove('hidden');
+        } else {
+          btn.className = 'materi-tab btn-3d py-3 px-3 rounded-2xl font-title font-bold text-sm sm:text-base bg-slate-100 text-slate-700';
+          content.classList.add('hidden');
+        }
+      }
+    }
+
+    function readCurrentMateriTab() {
+      speakText(materiNarrations[currentMateriTab]);
+    }
+
+    // Apple Animation in Tab 0
+    let appleAnimInterval = null;
+    function animateApples() {
+      resetApples();
+      playSFX('click');
+      let count = 0;
+      const pool = document.getElementById('apple-pool');
+      const p1 = document.getElementById('plate-1');
+      const p2 = document.getElementById('plate-2');
+      const status = document.getElementById('apple-anim-status');
+
+      appleAnimInterval = setInterval(() => {
+        if (count >= 6) {
+          clearInterval(appleAnimInterval);
+          status.innerHTML = '<span class="text-emerald-600">Selesai! Setiap piring berisi 3 apel (6 ÷ 2 = 3).</span>';
+          playSFX('correct');
+          return;
+        }
+        playSFX('pop');
+        if (pool.firstElementChild) pool.removeChild(pool.firstElementChild);
+        const apple = document.createElement('span');
+        apple.textContent = '🍎';
+        if (count % 2 === 0) {
+          p1.appendChild(apple);
+        } else {
+          p2.appendChild(apple);
+        }
+        count++;
+        status.textContent = `Membagikan apel ke-${count}...`;
+      }, 450);
+    }
+
+    function resetApples() {
+      clearInterval(appleAnimInterval);
+      document.getElementById('apple-pool').innerHTML = '<span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span>';
+      document.getElementById('plate-1').innerHTML = '';
+      document.getElementById('plate-2').innerHTML = '';
+      document.getElementById('apple-anim-status').textContent = 'Klik tombol di bawah untuk membagikan apel satu per satu!';
+    }
+
+    // Porogapit Step-by-Step in Tab 3 (369 ÷ 3)
+    let poroStep = 1;
+    const poroStepsData = [
+      {
+        badge: 'Langkah 1 / 4',
+        quotient: '1__',
+        work: '3  <span class="text-xs text-slate-400">(1×3)</span><br>-- -<br>0',
+        desc: '<b>Langkah 1 (Bagi Ratusan):</b><br>3 ratusan ÷ 3 = <b>1 ratusan</b>. Tulis angka <span class="text-emerald-600 font-extrabold">1</span> di atas. Lalu 1 × 3 = 3, kurangkan 3 - 3 = 0.'
+      },
+      {
+        badge: 'Langkah 2 / 4',
+        quotient: '12_',
+        work: '06 <span class="text-xs text-slate-400">(turun 6)</span><br> 6 <span class="text-xs text-slate-400">(2×3)</span><br>-- -<br> 0',
+        desc: '<b>Langkah 2 (Bagi Puluhan):</b><br>Turunkan angka <b>6 puluhan</b>. Hitung 6 ÷ 3 = <b>2 puluhan</b>. Tulis angka <span class="text-emerald-600 font-extrabold">2</span> di atas. Lalu 2 × 3 = 6, sisa 0.'
+      },
+      {
+        badge: 'Langkah 3 / 4',
+        quotient: '123',
+        work: '009 <span class="text-xs text-slate-400">(turun 9)</span><br>  9 <span class="text-xs text-slate-400">(3×3)</span><br>--- -<br>  0',
+        desc: '<b>Langkah 3 (Bagi Satuan):</b><br>Turunkan angka <b>9 satuan</b>. Hitung 9 ÷ 3 = <b>3 satuan</b>. Tulis angka <span class="text-emerald-600 font-extrabold">3</span> di atas. Lalu 3 × 3 = 9, sisa 0 (habis).'
+      },
+      {
+        badge: 'Langkah 4 / 4 (Selesai)',
+        quotient: '123',
+        work: 'Sisa = 0<br><span class="text-emerald-600 font-bold text-sm">Hasil = 123</span>',
+        desc: '<b>Kesimpulan Akhir:</b><br>Karena sisanya sudah 0, pembagian selesai! Jadi, hasil dari <span class="text-orange-600 font-extrabold">369 ÷ 3 = 123</span>.'
+      }
+    ];
+
+    function renderPorogapit() {
+      const data = poroStepsData[poroStep - 1];
+      document.getElementById('porogapit-badge').textContent = data.badge;
+      document.getElementById('poro-quotient').textContent = data.quotient;
+      document.getElementById('poro-work').innerHTML = data.work;
+      document.getElementById('poro-explanation').innerHTML = data.desc;
+    }
+
+    function nextPorogapitStep() {
+      playSFX('click');
+      if (poroStep < 4) {
+        poroStep++;
+        renderPorogapit();
+      } else {
+        showToast('Kamu sudah sampai di langkah terakhir!', 'success');
+      }
+    }
+
+    function prevPorogapitStep() {
+      playSFX('click');
+      if (poroStep > 1) {
+        poroStep--;
+        renderPorogapit();
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       5. LABORATORIUM SIMULASI BLOK NILAI TEMPAT
+    -------------------------------------------------------------------- */
+    const simProblems = [
+      { dividend: 9, divisor: 3, h: 0, t: 0, o: 9 },
+      { dividend: 46, divisor: 2, h: 0, t: 4, o: 6 },
+      { dividend: 34, divisor: 2, h: 0, t: 3, o: 4 },
+      { dividend: 246, divisor: 2, h: 2, t: 4, o: 6 },
+      { dividend: 140, divisor: 2, h: 1, t: 4, o: 0 },
+      { dividend: 369, divisor: 3, h: 3, t: 6, o: 9 },
+    ];
+
+    let simState = {
+      dividend: 9,
+      divisor: 3,
+      pool: [],      // array of block values: 100, 10, 1
+      baskets: [],   // array of arrays of block values
+      selectedIndex: null // index in pool
+    };
+
+    function loadSimProblem() {
+      const idx = parseInt(document.getElementById('sim-problem-select').value, 10);
+      const prob = simProblems[idx];
+      simState.dividend = prob.dividend;
+      simState.divisor = prob.divisor;
+      simState.pool = [];
+      simState.selectedIndex = null;
+
+      for (let i = 0; i < prob.h; i++) simState.pool.push(100);
+      for (let i = 0; i < prob.t; i++) simState.pool.push(10);
+      for (let i = 0; i < prob.o; i++) simState.pool.push(1);
+
+      simState.baskets = Array.from({ length: prob.divisor }, () => []);
+
+      document.getElementById('sim-question-title').innerHTML =
+        `Bagilah <span class="text-orange-600">${prob.dividend}</span> menjadi <span class="text-sky-600">${prob.divisor}</span> kelompok sama banyak!`;
+
+      renderSimUI();
+    }
+
+    function createBlockElement(val, isSelected, onClickFn, titleText) {
+      const el = document.createElement('div');
+      if (val === 100) {
+        el.className = 'block-hundred' + (isSelected ? ' selected-block' : '');
+        el.textContent = '100';
+      } else if (val === 10) {
+        el.className = 'block-ten' + (isSelected ? ' selected-block' : '');
+        el.textContent = '10';
+      } else {
+        el.className = 'block-one' + (isSelected ? ' selected-block' : '');
+        el.textContent = '1';
+      }
+      el.title = titleText;
+      el.onclick = (e) => {
+        e.stopPropagation();
+        onClickFn();
+      };
+      return el;
+    }
+
+    function renderSimUI() {
+      const poolEl = document.getElementById('sim-pool');
+      poolEl.innerHTML = '';
+
+      // Sort pool descending (100 -> 10 -> 1)
+      simState.pool.sort((a, b) => b - a);
+      const poolSum = simState.pool.reduce((acc, v) => acc + v, 0);
+      document.getElementById('sim-pool-total').textContent = poolSum;
+
+      if (simState.pool.length === 0) {
+        poolEl.innerHTML = '<span class="text-emerald-600 font-bold text-sm"><i class="fas fa-check-circle mr-1"></i>Semua blok sudah dibagikan ke keranjang! Klik "Periksa Hasil Pembagian".</span>';
+      } else {
+        simState.pool.forEach((val, idx) => {
+          const blockEl = createBlockElement(
+            val,
+            simState.selectedIndex === idx,
+            () => selectPoolBlock(idx),
+            `Klik untuk memilih blok ${val}`
+          );
+          poolEl.appendChild(blockEl);
+        });
+      }
+
+      // Render Baskets
+      const basketsContainer = document.getElementById('sim-baskets-container');
+      basketsContainer.innerHTML = '';
+
+      simState.baskets.forEach((basketItems, bIdx) => {
+        basketItems.sort((a, b) => b - a);
+        const total = basketItems.reduce((a, b) => a + b, 0);
+
+        const card = document.createElement('div');
+        card.className = 'bg-sky-50/70 hover:bg-sky-100/80 border-3 border-sky-300 rounded-2xl p-4 cursor-pointer transition-colors flex flex-col justify-between min-h-[160px]';
+        card.onclick = () => dropToBasket(bIdx);
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between border-b border-sky-200 pb-2 mb-3';
+        header.innerHTML = `
+          <span class="font-title font-bold text-sky-900"><i class="fas fa-shopping-basket text-sky-600 mr-1.5"></i>Keranjang ${bIdx + 1}</span>
+          <span class="bg-white border border-sky-300 text-sky-800 font-extrabold px-3 py-0.5 rounded-full text-sm">Jumlah: ${total}</span>
+        `;
+
+        const itemsBox = document.createElement('div');
+        itemsBox.className = 'flex flex-wrap items-end gap-2 min-h-[70px]';
+
+        if (basketItems.length === 0) {
+          itemsBox.innerHTML = '<span class="text-xs text-slate-400 font-bold italic">Klik di sini untuk menaruh blok terpilih</span>';
+        } else {
+          basketItems.forEach((val, itemIdx) => {
+            const bEl = createBlockElement(
+              val,
+              false,
+              () => returnBlockToPool(bIdx, itemIdx),
+              'Klik untuk mengembalikan blok ke gudang'
+            );
+            itemsBox.appendChild(bEl);
+          });
+        }
+
+        card.appendChild(header);
+        card.appendChild(itemsBox);
+        basketsContainer.appendChild(card);
+      });
+    }
+
+    function selectPoolBlock(idx) {
+      playSFX('pop');
+      if (simState.selectedIndex === idx) {
+        simState.selectedIndex = null;
+      } else {
+        simState.selectedIndex = idx;
+      }
+      renderSimUI();
+    }
+
+    function dropToBasket(bIdx) {
+      if (simState.pool.length === 0) {
+        showToast('Semua blok di gudang sudah habis dibagikan!', 'info');
+        return;
+      }
+      // If user didn't explicitly click a block, auto-select the first block in pool for effortless play!
+      const targetIdx = simState.selectedIndex !== null ? simState.selectedIndex : 0;
+      const val = simState.pool.splice(targetIdx, 1)[0];
+      simState.baskets[bIdx].push(val);
+      simState.selectedIndex = null;
+      playSFX('pop');
+      renderSimUI();
+    }
+
+    function returnBlockToPool(bIdx, itemIdx) {
+      const val = simState.baskets[bIdx].splice(itemIdx, 1)[0];
+      simState.pool.push(val);
+      playSFX('click');
+      renderSimUI();
+    }
+
+    function exchangeBlock(blockValue) {
+      const idx = simState.pool.indexOf(blockValue);
+      if (idx === -1) {
+        showToast(`Tidak ada blok ${blockValue} di gudang untuk dipecah!`, 'error');
+        playSFX('wrong');
+        return;
+      }
+      simState.pool.splice(idx, 1);
+      const smaller = blockValue === 100 ? 10 : 1;
+      for (let i = 0; i < 10; i++) {
+        simState.pool.push(smaller);
+      }
+      simState.selectedIndex = null;
+      playSFX('correct');
+      showToast(`Berhasil! 1 blok ${blockValue} dipecah menjadi 10 blok ${smaller}.`, 'success');
+      renderSimUI();
+    }
+
+    function checkSimAnswer() {
+      if (simState.pool.length > 0) {
+        playSFX('wrong');
+        showToast('Masih ada blok tersisa di gudang! Bagikan semuanya terlebih dahulu.', 'error');
+        return;
+      }
+
+      const expected = simState.dividend / simState.divisor;
+      const allEqual = simState.baskets.every(
+        basket => basket.reduce((a, b) => a + b, 0) === expected
+      );
+
+      if (allEqual) {
+        playSFX('correct');
+        launchConfetti();
+        showToast(`Luar Biasa! ${simState.dividend} ÷ ${simState.divisor} = ${expected}. Semua keranjang sama banyak!`, 'success');
+        speakText(`Hebat sekali! Kamu berhasil membagi ${simState.dividend} menjadi ${simState.divisor} kelompok yang sama banyak, masing-masing bernilai ${expected}.`);
+      } else {
+        playSFX('wrong');
+        showToast('Belum sama banyak! Coba periksa kembali jumlah di setiap keranjang.', 'error');
+        speakText('Belum sama banyak. Coba atur kembali blok di setiap keranjang agar jumlahnya adil.');
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       6. KUIS INTERAKTIF (10 SOAL + UMPAN BALIK + SERTIFIKAT)
+    -------------------------------------------------------------------- */
+    const quizQuestions = [
+      {
+        category: 'Konsep Pembagian',
+        type: 'mc',
+        question: 'Bentuk pembagian dari pengurangan berulang 15 - 5 - 5 - 5 = 0 adalah ...',
+        options: ['15 ÷ 3 = 5', '15 ÷ 5 = 3', '15 ÷ 5 = 5', '10 ÷ 5 = 2'],
+        answer: '15 ÷ 5 = 3',
+        explanation: 'Angka 15 dikurangi 5 sebanyak 3 kali sampai habis (0), maka 15 ÷ 5 = 3.'
+      },
+      {
+        category: 'Membagi Satuan',
+        type: 'mc',
+        question: 'Ibu memiliki 8 kue donat dan dibagikan sama banyak kepada 4 anaknya. Setiap anak mendapat ... kue.',
+        options: ['2 kue', '3 kue', '4 kue', '6 kue'],
+        answer: '2 kue',
+        explanation: '8 satuan dibagi ke dalam 4 kelompok sama banyak menghasilkan 2 satuan (8 ÷ 4 = 2).'
+      },
+      {
+        category: 'Membagi Puluhan',
+        type: 'mc',
+        question: 'Hasil dari 60 ÷ 3 adalah ...',
+        options: ['10', '20', '30', '40'],
+        answer: '20',
+        explanation: '6 batang puluhan dibagi 3 kelompok menghasilkan 2 batang puluhan di tiap kelompok, yaitu 20.'
+      },
+      {
+        category: 'Membagi Puluhan',
+        type: 'mc',
+        question: 'Hitunglah hasil dari 48 ÷ 2 = ...',
+        options: ['22', '24', '26', '42'],
+        answer: '24',
+        explanation: '4 puluhan ÷ 2 = 2 puluhan (20), dan 8 satuan ÷ 2 = 4 satuan. Jadi 20 + 4 = 24.'
+      },
+      {
+        category: 'Membagi Puluhan (Tukar Blok)',
+        type: 'short',
+        question: 'Berapakah hasil dari 36 ÷ 3? (Ketik angkanya saja)',
+        answer: '12',
+        explanation: '3 puluhan ÷ 3 = 10, dan 6 satuan ÷ 3 = 2. Jadi 10 + 2 = 12.'
+      },
+      {
+        category: 'Membagi Ratusan',
+        type: 'mc',
+        question: '8 keping ratusan (800) dibagikan sama rata ke dalam 4 kotak. Setiap kotak berisi ...',
+        options: ['100', '200', '300', '400'],
+        answer: '200',
+        explanation: '8 ratusan ÷ 4 = 2 ratusan, yaitu 200.'
+      },
+      {
+        category: 'Membagi Ratusan',
+        type: 'mc',
+        question: 'Hasil dari pembagian 642 ÷ 2 adalah ...',
+        options: ['312', '321', '324', '231'],
+        answer: '321',
+        explanation: '600 ÷ 2 = 300, 40 ÷ 2 = 20, dan 2 ÷ 2 = 1. Gabungkan semuanya menjadi 321.'
+      },
+      {
+        category: 'Membagi Ratusan',
+        type: 'short',
+        question: 'Hitunglah hasil dari 484 ÷ 4 = ...',
+        answer: '121',
+        explanation: '4 ratusan ÷ 4 = 100, 8 puluhan ÷ 4 = 20, dan 4 satuan ÷ 4 = 1. Hasilnya adalah 121.'
+      },
+      {
+        category: 'Soal Cerita Ratusan',
+        type: 'mc',
+        question: 'SD Global Mandiri Patrol menyumbangkan 390 buku tulis untuk 3 panti asuhan sama banyak. Setiap panti asuhan menerima ... buku.',
+        options: ['110 buku', '120 buku', '130 buku', '190 buku'],
+        answer: '130 buku',
+        explanation: '390 ÷ 3: 300 ÷ 3 = 100 dan 90 ÷ 3 = 30. Jadi setiap panti menerima 130 buku.'
+      },
+      {
+        category: 'Tantangan Ratusan',
+        type: 'mc',
+        question: 'Jika 1 keping ratusan (100) dipecah menjadi puluhan, lalu dibagikan ke 2 kelompok sama banyak, maka setiap kelompok mendapat ...',
+        options: ['5 puluhan (50)', '2 puluhan (20)', '10 puluhan (100)', '25 satuan (25)'],
+        answer: '5 puluhan (50)',
+        explanation: '1 ratusan = 10 puluhan. Jika 10 puluhan dibagi 2 kelompok, masing-masing mendapat 5 puluhan (50).'
+      }
+    ];
+
+    let quizState = {
+      studentName: '',
+      currentIdx: 0,
+      score: 0,
+      answered: false
+    };
+
+    function startQuiz() {
+      const nameInput = document.getElementById('student-name-input').value.trim();
+      if (!nameInput) {
+        playSFX('wrong');
+        showToast('Tuliskan nama lengkapmu terlebih dahulu ya!', 'error');
+        document.getElementById('student-name-input').focus();
+        return;
+      }
+      playSFX('click');
+      quizState.studentName = nameInput;
+      quizState.currentIdx = 0;
+      quizState.score = 0;
+      quizState.answered = false;
+
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizState.currentIdx];
+      quizState.answered = false;
+
+      document.getElementById('quiz-progress-text').textContent = `Soal ${quizState.currentIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${quizState.score}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizState.currentIdx + 1) / quizQuestions.length) * 100}%`;
+
+      document.getElementById('quiz-category-badge').textContent = q.category;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-quiz-next').classList.add('hidden');
+
+      const optContainer = document.getElementById('quiz-options-container');
+      const shortContainer = document.getElementById('quiz-short-container');
+
+      if (q.type === 'mc') {
+        optContainer.classList.remove('hidden');
+        shortContainer.classList.add('hidden');
+        optContainer.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt-btn btn-3d bg-white hover:bg-purple-50 border-3 border-slate-200 hover:border-purple-400 rounded-2xl p-4 text-left font-bold text-slate-800 flex items-center gap-3 transition-all';
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 font-title font-bold flex items-center justify-center shrink-0">${letters[i]}</span>
+            <span class="text-base sm:text-lg">${opt}</span>
+          `;
+          btn.onclick = () => handleMCAnswer(opt, btn);
+          optContainer.appendChild(btn);
+        });
+      } else {
+        optContainer.classList.add('hidden');
+        shortContainer.classList.remove('hidden');
+        const input = document.getElementById('quiz-short-input');
+        input.value = '';
+        input.disabled = false;
+        document.getElementById('btn-submit-short').disabled = false;
+      }
+    }
+
+    function speakCurrentQuizQuestion() {
+      const q = quizQuestions[quizState.currentIdx];
+      speakText(q.question);
+    }
+
+    function handleMCAnswer(selectedOpt, clickedBtn) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const q = quizQuestions[quizState.currentIdx];
+      const isCorrect = selectedOpt === q.answer;
+      const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.includes(q.answer)) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        }
+      });
+
+      if (!isCorrect) {
+        clickedBtn.classList.remove('border-slate-200', 'bg-white');
+        clickedBtn.classList.add('border-rose-500', 'bg-rose-50');
+      }
+
+      showQuizFeedback(isCorrect, q.explanation);
+    }
+
+    function submitShortAnswer() {
+      if (quizState.answered) return;
+      const input = document.getElementById('quiz-short-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Ketik jawabanmu terlebih dahulu!', 'error');
+        return;
+      }
+      quizState.answered = true;
+      input.disabled = true;
+      document.getElementById('btn-submit-short').disabled = true;
+
+      const q = quizQuestions[quizState.currentIdx];
+      const isCorrect = val === q.answer;
+      showQuizFeedback(isCorrect, q.explanation);
+    }
+
+    function showQuizFeedback(isCorrect, explanation) {
+      const fbBox = document.getElementById('quiz-feedback');
+      const fbIcon = document.getElementById('quiz-feedback-icon');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbDesc = document.getElementById('quiz-feedback-desc');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+      if (isCorrect) {
+        quizState.score += 10;
+        document.getElementById('quiz-score-badge').textContent = `Skor: ${quizState.score}`;
+        playSFX('correct');
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+        fbIcon.className = 'fas fa-check-circle text-emerald-500 text-2xl mt-0.5';
+        fbTitle.textContent = 'Hebat! Jawabanmu Benar (+10 Poin)';
+      } else {
+        playSFX('wrong');
+        fbBox.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+        fbIcon.className = 'fas fa-times-circle text-rose-500 text-2xl mt-0.5';
+        fbTitle.textContent = 'Ups, Kurang Tepat! Ayo Pelajari Penjelasannya:';
+      }
+
+      fbDesc.textContent = explanation;
+      const nextBtn = document.getElementById('btn-quiz-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.querySelector('span').textContent =
+        quizState.currentIdx === quizQuestions.length - 1 ? 'Lihat Sertifikat & Hasil' : 'Soal Berikutnya';
+    }
+
+    function nextQuizQuestion() {
+      playSFX('click');
+      stopSpeech();
+      if (quizState.currentIdx < quizQuestions.length - 1) {
+        quizState.currentIdx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const score = quizState.score;
+      const correctCount = score / 10;
+
+      document.getElementById('cert-student-name').textContent = quizState.studentName;
+      document.getElementById('cert-score').textContent = score;
+      document.getElementById('cert-detail').textContent = `Menjawab benar ${correctCount} dari ${quizQuestions.length} soal`;
+
+      let stars = '⭐';
+      let predicate = 'Terus Semangat Berlatih!';
+      if (score >= 90) {
+        stars = '⭐⭐⭐⭐⭐';
+        predicate = 'Predikat: Istimewa (Master Pembagian!)';
+      } else if (score >= 70) {
+        stars = '⭐⭐⭐⭐';
+        predicate = 'Predikat: Sangat Baik!';
+      } else if (score >= 50) {
+        stars = '⭐⭐⭐';
+        predicate = 'Predikat: Cukup Baik!';
+      }
+
+      document.getElementById('cert-stars').textContent = stars;
+      document.getElementById('cert-predicate').textContent = predicate;
+
+      if (score >= 70) {
+        playSFX('correct');
+        launchConfetti();
+      }
+      speakText(`Selamat ${quizState.studentName}! Kamu telah menyelesaikan kuis dengan skor ${score}. ${predicate}`);
+    }
+
+    function resetQuiz() {
+      playSFX('click');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-intro').classList.remove('hidden');
+    }
+
+    // Preload voices on window load
+    window.addEventListener('load', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
