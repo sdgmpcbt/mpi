@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Indonesia Kelas 2 - SD Global Mandiri Patrol</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito (ramah anak SD dan sangat terbaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .tab-btn {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 14px rgba(14, 116, 144, 0.25);
+    }
+    .card-bounce {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-bounce:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s ease-out forwards;
+    }
+    /* Konfeti CSS */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 9999;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    /* Gaya cetak khusus tiket & poster */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-amber-200">
+
+  <!-- Notifikasi Toast / Message Box Ramah Anak (Pengganti alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border-4 border-amber-300 bg-white p-4 shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-3xl">🌟</span>
+      <div>
+        <h4 id="toast-title" class="font-display text-lg font-bold text-sky-700">Hebat Sekali!</h4>
+        <p id="toast-msg" class="text-sm font-semibold text-slate-600">Jawabanmu benar!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Sekolah & Identitas MPI -->
+  <header class="sticky top-0 z-40 border-b-4 border-sky-200 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo SVG SD Global Mandiri Patrol -->
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 text-white shadow-md">
+          <svg class="h-8 w-8" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="white" stroke-width="3" fill="#0284c7"/>
+            <path d="M12 36 C22 26, 42 26, 52 36" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18 44 C26 37, 38 37, 46 44" stroke="#86efac" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="20" r="5" fill="#fde047"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-amber-800">
+            SD GLOBAL MANDIRI PATROL • KELAS 2 SD
+          </span>
+          <h1 class="text-lg font-bold text-sky-900 sm:text-xl">
+            MPI Bahasa Indonesia: Jelajah Wisata Nusantara
+          </h1>
+        </div>
+      </div>
+
+      <!-- Kontrol Suara & Skor Bintang Siswa -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="sound-toggle" onclick="toggleSound()" class="flex items-center gap-1.5 rounded-xl border-2 border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 sm:text-sm" title="Aktifkan/Matikan Efek Suara">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline">Suara Aktif</span>
+        </button>
+        <div class="flex items-center gap-1.5 rounded-xl border-2 border-amber-300 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 sm:text-sm">
+          <span>⭐ Bintangku:</span>
+          <span id="total-stars" class="rounded-lg bg-amber-400 px-2 py-0.5 text-white">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab Utama (7 Modul Pembelajaran) -->
+    <nav class="border-t border-slate-100 bg-sky-50/80 px-2 py-2.5">
+      <div class="mx-auto flex max-w-6xl gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="switchTab('beranda')" id="tab-beranda" class="tab-btn active shrink-0 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-bold text-white sm:text-sm">
+          🏠 1. Beranda
+        </button>
+        <button onclick="switchTab('pantun')" id="tab-pantun" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          🎭 2. Pantun & Percakapan
+        </button>
+        <button onclick="switchTab('bacaan')" id="tab-bacaan" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          📖 3. Cerita & Bacaan
+        </button>
+        <button onclick="switchTab('ajakan')" id="tab-ajakan" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          🗣️ 4. Kalimat Ajakan
+        </button>
+        <button onclick="switchTab('formulir')" id="tab-formulir" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          📝 5. Formulir Wisata
+        </button>
+        <button onclick="switchTab('poster')" id="tab-poster" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          🎨 6. Kreasi Poster
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-kuis" class="tab-btn shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-100 sm:text-sm">
+          🏆 7. Kuis & Sertifikat
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         MODUL 1: BERANDA & TUJUAN PEMBELAJARAN
+    ========================================================== -->
+    <section id="sec-beranda" class="animate-pop space-y-6">
+      <div class="overflow-hidden rounded-3xl border-4 border-white bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 p-6 text-white shadow-xl sm:p-8">
+        <div class="grid items-center gap-6 md:grid-cols-12">
+          <div class="space-y-4 md:col-span-7">
+            <span class="inline-block rounded-full bg-white/20 px-4 py-1 text-xs font-extrabold uppercase tracking-wider backdrop-blur-sm sm:text-sm">
+              Selamat Datang Siswa Hebat Kelas 2!
+            </span>
+            <h2 class="text-3xl font-bold leading-tight sm:text-4xl">
+              Jelajah Wisata Kalimantan &amp; Danau Toba
+            </h2>
+            <p class="text-base font-medium text-sky-50 sm:text-lg">
+              Assalamualaikum dan salam semangat! Bersama Ibu/Bapak Guru <strong>SD Global Mandiri Patrol</strong>, mari kita belajar Bahasa Indonesia sambil berpetualang mengenal keindahan alam Nusantara dengan bahasa yang santun dan benar.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('pantun')" class="rounded-2xl bg-amber-400 px-6 py-3.5 font-display text-base font-bold text-slate-900 shadow-lg transition hover:scale-105 hover:bg-amber-300 active:scale-95 sm:text-lg">
+                🚀 Mulai Petualangan Belajar!
+              </button>
+              <button onclick="switchTab('kuis')" class="rounded-2xl border-2 border-white/70 bg-white/15 px-5 py-3.5 font-display text-base font-bold text-white backdrop-blur-sm transition hover:bg-white/25">
+                🏆 Langsung ke Kuis
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Gabungan Wisata Danau Toba & Hutan Kalimantan -->
+          <div class="md:col-span-5">
+            <div class="animate-float rounded-3xl border-4 border-white/40 bg-sky-100 p-3 shadow-inner">
+              <svg viewBox="0 0 400 270" class="h-auto w-full rounded-2xl">
+                <!-- Langit & Matahari -->
+                <rect width="400" height="270" fill="#bae6fd"/>
+                <circle cx="330" cy="52" r="28" fill="#fde047"/>
+                <circle cx="330" cy="52" r="35" fill="#fde047" opacity="0.3"/>
+                <!-- Awan -->
+                <g fill="#ffffff" opacity="0.9">
+                  <circle cx="80" cy="50" r="16"/><circle cx="98" cy="46" r="20"/><circle cx="118" cy="52" r="15"/>
+                  <circle cx="210" cy="40" r="14"/><circle cx="226" cy="36" r="18"/><circle cx="242" cy="42" r="13"/>
+                </g>
+                <!-- Pegunungan Danau Toba -->
+                <polygon points="0,165 85,75 180,165" fill="#15803d"/>
+                <polygon points="110,165 215,65 320,165" fill="#166534"/>
+                <polygon points="240,165 335,85 400,165" fill="#14532d"/>
+                <!-- Air Danau & Sungai -->
+                <rect x="0" y="160" width="400" height="110" fill="#0284c7"/>
+                <path d="M20 185 Q90 178 160 185" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M210 210 Q290 202 370 210" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <!-- Perahu Tradisional -->
+                <path d="M120 198 L195 198 L182 214 L133 214 Z" fill="#b45309"/>
+                <polygon points="158,155 158,195 185,195" fill="#fef08a"/>
+                <line x1="158" y1="152" x2="158" y2="198" stroke="#78350f" stroke-width="3"/>
+                <!-- Daratan Hutan Kalimantan di Kanan -->
+                <path d="M255 270 Q280 190 400 195 L400 270 Z" fill="#22c55e"/>
+                <!-- Pohon Tropis Kalimantan -->
+                <rect x="330" y="165" width="10" height="40" fill="#78350f"/>
+                <circle cx="335" cy="155" r="24" fill="#15803d"/>
+                <circle cx="320" cy="162" r="16" fill="#16a34a"/>
+                <circle cx="350" cy="162" r="16" fill="#16a34a"/>
+                <!-- Papan Selamat Datang -->
+                <rect x="28" y="205" width="84" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                <text x="70" y="221" font-size="9" font-weight="bold" text-anchor="middle" fill="#92400e">DANAU TOBA</text>
+                <text x="70" y="233" font-size="9" font-weight="bold" text-anchor="middle" fill="#065f46">&amp; KALIMANTAN</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Tujuan Pembelajaran -->
+      <div class="rounded-3xl border-2 border-sky-200 bg-white p-6 shadow-md sm:p-8">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-2xl">🎯</span>
+          <div>
+            <h3 class="text-2xl font-bold text-sky-900">Tujuan Pembelajaran Kita Hari Ini</h3>
+            <p class="text-sm font-semibold text-slate-500">Klik kartu mana saja untuk langsung belajar materinya!</p>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div onclick="switchTab('pantun')" class="card-bounce cursor-pointer rounded-2xl border-2 border-pink-200 bg-pink-50/70 p-4">
+            <div class="mb-2 text-3xl">🎭</div>
+            <h4 class="font-display text-lg font-bold text-pink-900">1. Pantun &amp; Percakapan</h4>
+            <p class="text-sm text-slate-600">Memahami isi pantun wisata dan mempraktikkan percakapan santun bersama teman.</p>
+          </div>
+
+          <div onclick="switchTab('bacaan')" class="card-bounce cursor-pointer rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4">
+            <div class="mb-2 text-3xl">🔍</div>
+            <h4 class="font-display text-lg font-bold text-sky-900">2. Informasi Penting</h4>
+            <p class="text-sm text-slate-600">Menemukan informasi <em>Apa, Di mana, Siapa,</em> dan <em>Bagaimana</em> dari bacaan wisata.</p>
+          </div>
+
+          <div onclick="switchTab('ajakan')" class="card-bounce cursor-pointer rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4">
+            <div class="mb-2 text-3xl">🤝</div>
+            <h4 class="font-display text-lg font-bold text-emerald-900">3. Kalimat Ajakan Santun</h4>
+            <p class="text-sm text-slate-600">Menggunakan kata <strong>Ayo, Mari,</strong> dan <strong>Yuk</strong> dengan sopan dan tanda seru (!).</p>
+          </div>
+
+          <div onclick="switchTab('formulir')" class="card-bounce cursor-pointer rounded-2xl border-2 border-amber-200 bg-amber-50/70 p-4">
+            <div class="mb-2 text-3xl">🪪</div>
+            <h4 class="font-display text-lg font-bold text-amber-900">4. Mengisi Formulir</h4>
+            <p class="text-sm text-slate-600">Menulis data diri pada formulir pendaftaran karya wisata secara lengkap dan benar.</p>
+          </div>
+
+          <div onclick="switchTab('poster')" class="card-bounce cursor-pointer rounded-2xl border-2 border-purple-200 bg-purple-50/70 p-4">
+            <div class="mb-2 text-3xl">🖼️</div>
+            <h4 class="font-display text-lg font-bold text-purple-900">5. Membuat Poster Wisata</h4>
+            <p class="text-sm text-slate-600">Berkreasi membuat poster ajakan menjaga kebersihan dan keindahan tempat wisata.</p>
+          </div>
+
+          <div onclick="switchTab('kuis')" class="card-bounce cursor-pointer rounded-2xl border-2 border-teal-200 bg-teal-50/70 p-4">
+            <div class="mb-2 text-3xl">🏅</div>
+            <h4 class="font-display text-lg font-bold text-teal-900">6. Duta Wisata Cilik</h4>
+            <p class="text-sm text-slate-600">Menjawab kuis evaluasi akhir dan mendapatkan sertifikat bintang SD Global Mandiri Patrol.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 2: PANTUN & PERCAKAPAN WISATA
+    ========================================================== -->
+    <section id="sec-pantun" class="hidden animate-pop space-y-6">
+      <!-- Bagian A: Pantun Berirama -->
+      <div class="rounded-3xl border-2 border-pink-200 bg-white p-6 shadow-md sm:p-8">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="rounded-full bg-pink-100 px-3 py-1 text-xs font-extrabold text-pink-800">KEGIATAN 1 • MEMAHAMI PANTUN</span>
+            <h2 class="mt-1 text-2xl font-bold text-pink-950">Pantun Wisata Nusantara</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="highlightPantun()" class="rounded-xl bg-pink-600 px-4 py-2 text-sm font-bold text-white shadow hover:bg-pink-700">
+              ✨ Baca &amp; Sorot Rima (a-b-a-b)
+            </button>
+            <button onclick="resetPantun()" class="rounded-xl border border-pink-200 bg-pink-50 px-3 py-2 text-sm font-bold text-pink-800 hover:bg-pink-100">
+              🔄 Ulangi
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Kartu Pantun -->
+          <div class="rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-amber-50 p-5">
+            <div id="pantun-lines" class="space-y-2.5 text-lg font-bold text-slate-800">
+              <p id="p-line-0" class="rounded-xl px-3 py-2 transition-all">1. Jalan-jalan ke kota Pat<span class="rhyme-tag rounded bg-pink-200 px-1 text-pink-900">rol</span>,</p>
+              <p id="p-line-1" class="rounded-xl px-3 py-2 transition-all">2. Membeli mangga rasanya ma<span class="rhyme-tag rounded bg-sky-200 px-1 text-sky-900">nis</span>.</p>
+              <p id="p-line-2" class="rounded-xl px-3 py-2 transition-all">3. Ayo ke Danau Toba dan Kalimantan <span class="rhyme-tag rounded bg-pink-200 px-1 text-pink-900">elok</span>,</p>
+              <p id="p-line-3" class="rounded-xl px-3 py-2 transition-all">4. Alamnya indah dan sangat har<span class="rhyme-tag rounded bg-sky-200 px-1 text-sky-900">monis</span>!</p>
+            </div>
+            <div class="mt-4 rounded-xl bg-white/90 p-3 text-xs font-semibold text-slate-600">
+              💡 <strong>Ingat ya:</strong> Baris 1 dan 2 disebut <em>sampiran</em>. Baris 3 dan 4 disebut <em>isi pantun</em> (pesan utama pantun).
+            </div>
+          </div>
+
+          <!-- Latihan Isi Pantun -->
+          <div class="flex flex-col justify-between rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-5">
+            <div>
+              <h3 class="font-display text-lg font-bold text-amber-900">🎯 Tebak Isi Pantun</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">
+                Apa pesan yang disampaikan pada bagian <strong>isi pantun</strong> di samping?
+              </p>
+              <div class="mt-3 space-y-2">
+                <button onclick="checkPantunQuiz(false, this)" class="w-full rounded-xl border-2 border-slate-200 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-amber-400">
+                  A. Mengajak membeli buah mangga di pasar Patrol.
+                </button>
+                <button onclick="checkPantunQuiz(true, this)" class="w-full rounded-xl border-2 border-slate-200 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-amber-400">
+                  B. Mengajak berwisata ke Danau Toba dan Kalimantan yang indah.
+                </button>
+                <button onclick="checkPantunQuiz(false, this)" class="w-full rounded-xl border-2 border-slate-200 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-amber-400">
+                  C. Melarang teman-teman pergi berjalan-jalan.
+                </button>
+              </div>
+            </div>
+            <p id="pantun-feedback" class="mt-3 text-sm font-extrabold text-emerald-700"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian B: Simulasi Percakapan Interaktif Raka & Nadia -->
+      <div class="rounded-3xl border-2 border-sky-200 bg-white p-6 shadow-md sm:p-8">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800">KEGIATAN 2 • BERMAIN PERAN PERCAKAPAN</span>
+            <h2 class="mt-1 text-2xl font-bold text-sky-950">Percakapan Santun: Raka &amp; Nadia</h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="nextDialog()" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white shadow hover:bg-sky-700">
+              💬 Lanjutkan Dialog (<span id="dialog-step-label">1/4</span>)
+            </button>
+            <button onclick="resetDialog()" class="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm font-bold text-sky-800 hover:bg-sky-100">
+              🔄 Awal
+            </button>
+          </div>
+        </div>
+
+        <!-- Panggung Karakter Raka & Nadia -->
+        <div class="grid items-center gap-4 rounded-2xl border-2 border-sky-100 bg-gradient-to-b from-sky-50 to-emerald-50 p-5 md:grid-cols-12">
+          <!-- Karakter Raka -->
+          <div class="flex flex-col items-center text-center md:col-span-3">
+            <svg viewBox="0 0 120 120" class="h-24 w-24 rounded-full border-4 border-sky-400 bg-white p-1 shadow">
+              <circle cx="60" cy="60" r="55" fill="#e0f2fe"/>
+              <!-- Rambut & Wajah Raka -->
+              <circle cx="60" cy="54" r="24" fill="#fed7aa"/>
+              <path d="M36 48 Q60 22 84 48 Q75 34 60 36 Q45 34 36 48 Z" fill="#1e293b"/>
+              <circle cx="52" cy="52" r="2.5" fill="#1e293b"/>
+              <circle cx="68" cy="52" r="2.5" fill="#1e293b"/>
+              <path d="M53 62 Q60 68 67 62" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Seragam Merah Putih -->
+              <path d="M32 108 Q60 82 88 108 Z" fill="#dc2626"/>
+              <polygon points="50,86 60,96 70,86" fill="#ffffff"/>
+            </svg>
+            <span class="mt-2 rounded-full bg-sky-600 px-3 py-0.5 text-xs font-bold text-white">Raka (Kelas 2)</span>
+          </div>
+
+          <!-- Gelembung Dialog -->
+          <div class="space-y-3 md:col-span-6">
+            <div id="dialog-container" class="space-y-3">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Karakter Nadia -->
+          <div class="flex flex-col items-center text-center md:col-span-3">
+            <svg viewBox="0 0 120 120" class="h-24 w-24 rounded-full border-4 border-pink-400 bg-white p-1 shadow">
+              <circle cx="60" cy="60" r="55" fill="#fce7f3"/>
+              <!-- Kerudung / Rambut Nadia -->
+              <path d="M32 62 Q32 26 60 26 Q88 26 88 62 L92 92 L28 92 Z" fill="#f472b6"/>
+              <circle cx="60" cy="55" r="21" fill="#fed7aa"/>
+              <circle cx="52" cy="53" r="2.5" fill="#1e293b"/>
+              <circle cx="68" cy="53" r="2.5" fill="#1e293b"/>
+              <path d="M53 63 Q60 69 67 63" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Seragam -->
+              <path d="M32 108 Q60 85 88 108 Z" fill="#dc2626"/>
+            </svg>
+            <span class="mt-2 rounded-full bg-pink-600 px-3 py-0.5 text-xs font-bold text-white">Nadia (Kelas 2)</span>
+          </div>
+        </div>
+
+        <!-- Pertanyaan Pemahaman Percakapan -->
+        <div class="mt-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4">
+          <p class="font-display text-base font-bold text-emerald-950">
+            🗣️ Pertanyaan Pemahaman Percakapan: Sikap santun apa yang disepakati Raka dan Nadia saat berwisata?
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button onclick="checkDialogQuestion(true, this)" class="rounded-xl border-2 border-emerald-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-emerald-100">
+              ✅ Menjaga kebersihan dan menyapa warga dengan ramah
+            </button>
+            <button onclick="checkDialogQuestion(false, this)" class="rounded-xl border-2 border-emerald-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-emerald-100">
+              ❌ Memetik bunga sembarangan dan membuang plastik ke sungai
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 3: CERITA & BACAAN WISATA (INFORMASI PENTING)
+    ========================================================== -->
+    <section id="sec-bacaan" class="hidden animate-pop space-y-6">
+      <div class="rounded-3xl border-2 border-sky-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800">KEGIATAN 3 • MEMBACA &amp; MENEMUKAN INFORMASI PENTING</span>
+        <h2 class="mt-1 text-2xl font-bold text-sky-950">Cerita Wisata Indonesia</h2>
+        <p class="text-sm font-semibold text-slate-600">Bacalah kedua cerita berikut dengan cermat, lalu temukan informasi penting di bawahnya!</p>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <!-- Kartu Bacaan 1: Danau Toba -->
+          <article class="overflow-hidden rounded-3xl border-2 border-sky-200 bg-sky-50/50 shadow-sm">
+            <div class="bg-sky-200 p-3">
+              <svg viewBox="0 0 360 170" class="h-44 w-full rounded-2xl">
+                <rect width="360" height="170" fill="#bae6fd"/>
+                <circle cx="55" cy="40" r="20" fill="#fde047"/>
+                <polygon points="0,115 95,40 190,115" fill="#15803d"/>
+                <polygon points="140,115 245,35 360,115" fill="#166534"/>
+                <rect x="0" y="110" width="360" height="60" fill="#0284c7"/>
+                <!-- Pulau Samosir -->
+                <ellipse cx="185" cy="128" rx="70" ry="16" fill="#22c55e"/>
+                <!-- Rumah Adat Batak Mini -->
+                <polygon points="165,118 185,100 205,118" fill="#78350f"/>
+                <rect x="172" y="118" width="26" height="10" fill="#fef3c7"/>
+              </svg>
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-sky-900">1. Keindahan Danau Toba &amp; Pulau Samosir</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">
+                <strong>Danau Toba</strong> terletak di Provinsi <strong>Sumatra Utara</strong>. Danau ini sangat luas dan dikelilingi bukit-bukit hijau yang sejuk. Di tengah Danau Toba terdapat sebuah pulau bernama <strong>Pulau Samosir</strong>. Pengunjung bisa naik kapal feri untuk menyeberang ke sana. Saat berwisata, pengunjung harus menjaga kebersihan air danau dan berbicara sopan kepada penduduk setempat.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu Bacaan 2: Hutan & Sungai Kalimantan -->
+          <article class="overflow-hidden rounded-3xl border-2 border-emerald-200 bg-emerald-50/50 shadow-sm">
+            <div class="bg-emerald-200 p-3">
+              <svg viewBox="0 0 360 170" class="h-44 w-full rounded-2xl">
+                <rect width="360" height="170" fill="#dcfce7"/>
+                <!-- Hutan Lebat -->
+                <circle cx="50" cy="65" r="38" fill="#15803d"/>
+                <circle cx="120" cy="55" r="42" fill="#166534"/>
+                <circle cx="240" cy="60" r="40" fill="#15803d"/>
+                <circle cx="315" cy="68" r="36" fill="#166534"/>
+                <rect x="44" y="85" width="12" height="45" fill="#78350f"/>
+                <rect x="234" y="85" width="12" height="45" fill="#78350f"/>
+                <!-- Sungai Kalimantan -->
+                <path d="M0 120 Q180 105 360 125 L360 170 L0 170 Z" fill="#0ea5e9"/>
+                <!-- Perahu Kelotok -->
+                <rect x="135" y="128" width="85" height="16" rx="5" fill="#d97706"/>
+                <rect x="150" y="118" width="55" height="11" rx="3" fill="#fef3c7"/>
+              </svg>
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-emerald-900">2. Petualangan Hutan &amp; Sungai Kalimantan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">
+                Pulau <strong>Kalimantan</strong> terkenal memiliki hutan hujan tropis yang lebat dan sungai-sungai besar. Di kawasan konservasi <strong>Tanjung Puting</strong>, wisatawan dapat menyusuri sungai menggunakan perahu kayu bernama <strong>klotok</strong>. Di sana kita bisa melihat <strong>orangutan</strong> dan <strong>bekantan</strong> yang dilindungi. Wisatawan wajib mengikuti arahan pemandu dan tidak memberi makan satwa liar sembarangan.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Latihan Interaktif Menemukan Informasi Penting (ADIKSIMBA) -->
+        <div class="mt-8 rounded-3xl border-2 border-amber-300 bg-amber-50/70 p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-amber-950">🔎 Ayo Temukan Informasi Penting dari Bacaan!</h3>
+          <p class="text-sm font-semibold text-slate-600">Pilih jawaban yang paling tepat berdasarkan dua cerita di atas:</p>
+
+          <div id="reading-questions" class="mt-4 grid gap-4 md:grid-cols-2">
+            <!-- Soal 1: DI MANA -->
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <span class="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-extrabold text-sky-800">Pertanyaan: DI MANA</span>
+              <p class="mt-1 font-bold text-slate-800">1. Di mana letak Danau Toba?</p>
+              <div class="mt-2 space-y-1.5">
+                <button onclick="answerReading(1, false, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-sky-50">A. Jawa Barat</button>
+                <button onclick="answerReading(1, true, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-sky-50">B. Sumatra Utara</button>
+              </div>
+            </div>
+
+            <!-- Soal 2: APA -->
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">Pertanyaan: APA</span>
+              <p class="mt-1 font-bold text-slate-800">2. Apa nama perahu kayu untuk menyusuri sungai di Kalimantan?</p>
+              <div class="mt-2 space-y-1.5">
+                <button onclick="answerReading(2, true, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-emerald-50">A. Perahu Klotok</button>
+                <button onclick="answerReading(2, false, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-emerald-50">B. Kereta Cepat</button>
+              </div>
+            </div>
+
+            <!-- Soal 3: SIAPA / SATWA -->
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <span class="rounded-md bg-pink-100 px-2 py-0.5 text-xs font-extrabold text-pink-800">Pertanyaan: APA / SIAPA</span>
+              <p class="mt-1 font-bold text-slate-800">3. Satwa langka apa yang dilindungi di hutan Kalimantan?</p>
+              <div class="mt-2 space-y-1.5">
+                <button onclick="answerReading(3, false, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-pink-50">A. Penguin dan Beruang Kutub</button>
+                <button onclick="answerReading(3, true, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-pink-50">B. Orangutan dan Bekantan</button>
+              </div>
+            </div>
+
+            <!-- Soal 4: BAGAIMANA -->
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <span class="rounded-md bg-purple-100 px-2 py-0.5 text-xs font-extrabold text-purple-800">Pertanyaan: BAGAIMANA</span>
+              <p class="mt-1 font-bold text-slate-800">4. Bagaimana sikap yang baik saat berada di tempat wisata?</p>
+              <div class="mt-2 space-y-1.5">
+                <button onclick="answerReading(4, true, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-purple-50">A. Menjaga kebersihan &amp; mengikuti aturan pemandu</button>
+                <button onclick="answerReading(4, false, this)" class="w-full rounded-xl border border-slate-200 p-2.5 text-left text-sm font-semibold hover:bg-purple-50">B. Memberi makan satwa liar sembarangan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 4: KALIMAT AJAKAN YANG SANTUN
+    ========================================================== -->
+    <section id="sec-ajakan" class="hidden animate-pop space-y-6">
+      <div class="rounded-3xl border-2 border-emerald-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">KEGIATAN 4 • BERBAHASA SANTUN</span>
+        <h2 class="mt-1 text-2xl font-bold text-emerald-950">Menggunakan Kalimat Ajakan yang Santun</h2>
+
+        <!-- Kotak Penjelasan Konsep -->
+        <div class="mt-4 grid gap-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/80 p-5 md:grid-cols-3">
+          <div class="rounded-xl bg-white p-4 shadow-sm">
+            <span class="text-2xl">💬</span>
+            <h3 class="mt-1 font-bold text-emerald-900">Apa itu Kalimat Ajakan?</h3>
+            <p class="mt-1 text-sm text-slate-600">Kalimat yang digunakan untuk mengajak orang lain melakukan hal baik bersama-sama dengan sopan.</p>
+          </div>
+          <div class="rounded-xl bg-white p-4 shadow-sm">
+            <span class="text-2xl">✨</span>
+            <h3 class="mt-1 font-bold text-sky-900">Kata Kunci Ajakan</h3>
+            <p class="mt-1 text-sm text-slate-600">Biasanya diawali kata: <strong class="text-sky-700">Ayo</strong>, <strong class="text-emerald-700">Mari</strong>, atau <strong class="text-amber-700">Yuk</strong>, dan diakhiri tanda seru (<strong>!</strong>).</p>
+          </div>
+          <div class="rounded-xl bg-white p-4 shadow-sm">
+            <span class="text-2xl">🌟</span>
+            <h3 class="mt-1 font-bold text-amber-900">Contoh Santun</h3>
+            <p class="mt-1 text-sm text-slate-600"><em>"Mari kita buang sampah pada tempatnya agar Danau Toba tetap bersih!"</em></p>
+          </div>
+        </div>
+
+        <!-- Game Pilih Kalimat Paling Santun -->
+        <div class="mt-6 space-y-4">
+          <h3 class="text-xl font-bold text-slate-800">🎮 Tantangan 1: Pilih Kalimat Ajakan yang Paling Santun!</h3>
+
+          <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4">
+            <p class="font-bold text-slate-800">Situasi 1: Kamu melihat teman hendak membuang botol plastik di tepi Danau Toba.</p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              <button onclick="checkAjakanChoice(false, this)" class="rounded-xl border-2 border-slate-300 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-rose-400">
+                "Hei, jangan buang botol di situ, bodoh!"
+              </button>
+              <button onclick="checkAjakanChoice(true, this)" class="rounded-xl border-2 border-slate-300 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-emerald-500">
+                "Ayo, kita buang botol plastiknya ke tempat sampah agar danau tetap bersih!"
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4">
+            <p class="font-bold text-slate-800">Situasi 2: Kamu ingin mengajak teman-teman mengenal hutan Kalimantan.</p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              <button onclick="checkAjakanChoice(true, this)" class="rounded-xl border-2 border-slate-300 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-emerald-500">
+                "Mari kita jaga kelestarian hutan Kalimantan agar satwa langka tetap lestari!"
+              </button>
+              <button onclick="checkAjakanChoice(false, this)" class="rounded-xl border-2 border-slate-300 bg-white p-3 text-left text-sm font-bold text-slate-700 hover:border-rose-400">
+                "Cepat ikut aku ke hutan sekarang juga!"
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latihan Menyusun Kalimat Ajakan Mandiri -->
+        <div class="mt-6 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-5">
+          <h3 class="text-lg font-bold text-sky-950">✍️ Tantangan 2: Lengkapi Kalimat Ajakanmu Sendiri</h3>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <select id="ajakan-prefix" class="rounded-xl border-2 border-sky-300 bg-white px-3 py-2.5 text-sm font-bold text-sky-900">
+              <option value="Ayo,">Ayo,</option>
+              <option value="Mari">Mari</option>
+              <option value="Yuk,">Yuk,</option>
+            </select>
+            <input id="ajakan-body" type="text" placeholder="ketik lanjutan ajakanmu, misal: kita jaga kebersihan tempat wisata!" class="min-w-[240px] flex-1 rounded-xl border-2 border-sky-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 focus:border-sky-600 focus:outline-none" />
+            <button onclick="validateCustomAjakan()" class="rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-sky-700">
+              Periksa Kalimatku
+            </button>
+          </div>
+          <p id="custom-ajakan-result" class="mt-3 text-sm font-bold text-emerald-700"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 5: FORMULIR WISATA SEDERHANA & CETAK TIKET
+    ========================================================== -->
+    <section id="sec-formulir" class="hidden animate-pop space-y-6">
+      <div class="rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800">KEGIATAN 5 • MENULIS DATA DIRI</span>
+        <h2 class="mt-1 text-2xl font-bold text-amber-950">Formulir Pendaftaran Karya Wisata Kelas 2</h2>
+        <p class="text-sm font-semibold text-slate-600">Isilah formulir di bawah ini dengan ejaan yang rapi dan huruf kapital yang benar pada awal nama!</p>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-12">
+          <!-- Form Input Siswa -->
+          <div class="space-y-4 rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-5 lg:col-span-6">
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">1. Nama Lengkap Peserta Didik:</label>
+              <input id="form-nama" type="text" placeholder="Contoh: Arsyila Putri Pratama" class="mt-1 w-full rounded-xl border-2 border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-amber-500 focus:outline-none" oninput="updateTicketPreview()" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">2. Kelas &amp; Sekolah:</label>
+              <input id="form-kelas" type="text" value="Kelas 2 - SD Global Mandiri Patrol" class="mt-1 w-full rounded-xl border-2 border-amber-300 bg-amber-100/70 px-4 py-2.5 text-sm font-bold text-slate-700" oninput="updateTicketPreview()" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">3. Pilihan Tujuan Wisata Utama:</label>
+              <select id="form-tujuan" class="mt-1 w-full rounded-xl border-2 border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800" onchange="updateTicketPreview()">
+                <option value="Danau Toba & Pulau Samosir (Sumatra Utara)">Danau Toba &amp; Pulau Samosir (Sumatra Utara)</option>
+                <option value="Hutan Konservasi & Sungai Kalimantan">Hutan Konservasi &amp; Sungai Kalimantan</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">4. Alat Transportasi yang Dipilih:</label>
+              <select id="form-transport" class="mt-1 w-full rounded-xl border-2 border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800" onchange="updateTicketPreview()">
+                <option value="Pesawat Terbang & Kapal Feri">Pesawat Terbang &amp; Kapal Feri</option>
+                <option value="Pesawat Terbang & Perahu Klotok">Pesawat Terbang &amp; Perahu Klotok</option>
+                <option value="Bus Pariwisata Sekolah">Bus Pariwisata Sekolah</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">5. Janji / Kalimat Ajakan Menjaga Alam:</label>
+              <input id="form-janji" type="text" value="Mari kita jaga kebersihan tempat wisata!" class="mt-1 w-full rounded-xl border-2 border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800" oninput="updateTicketPreview()" />
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="submitTicketForm()" class="rounded-xl bg-amber-500 px-5 py-3 text-sm font-extrabold text-slate-900 shadow hover:bg-amber-400">
+                🎫 Buat Kartu Tiket Wisata
+              </button>
+              <button onclick="printTicket()" class="rounded-xl border-2 border-sky-600 bg-sky-600 px-5 py-3 text-sm font-extrabold text-white shadow hover:bg-sky-700">
+                🖨️ Cetak Tiket
+              </button>
+            </div>
+          </div>
+
+          <!-- Pratinjau Kartu Tiket Wisata -->
+          <div class="flex flex-col justify-center lg:col-span-6">
+            <div id="print-area" class="overflow-hidden rounded-3xl border-4 border-dashed border-sky-400 bg-gradient-to-br from-sky-50 via-white to-amber-50 p-6 shadow-lg">
+              <div class="flex items-center justify-between border-b-2 border-sky-200 pb-3">
+                <div>
+                  <span class="rounded-md bg-sky-600 px-2.5 py-0.5 text-xs font-extrabold text-white">TIKET KARYA WISATA</span>
+                  <h3 class="mt-1 text-xl font-bold text-sky-950">SD GLOBAL MANDIRI PATROL</h3>
+                </div>
+                <span class="text-4xl">✈️</span>
+              </div>
+
+              <div class="mt-4 space-y-2.5 text-sm">
+                <div class="flex justify-between border-b border-slate-200 pb-1.5">
+                  <span class="font-bold text-slate-500">Nama Penumpang:</span>
+                  <span id="tiket-nama" class="font-extrabold text-slate-900">Arsyila Putri Pratama</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-1.5">
+                  <span class="font-bold text-slate-500">Kelas:</span>
+                  <span id="tiket-kelas" class="font-extrabold text-sky-800">Kelas 2 - SD Global Mandiri Patrol</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-1.5">
+                  <span class="font-bold text-slate-500">Tujuan Wisata:</span>
+                  <span id="tiket-tujuan" class="text-right font-extrabold text-emerald-700">Danau Toba &amp; Pulau Samosir (Sumatra Utara)</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-1.5">
+                  <span class="font-bold text-slate-500">Transportasi:</span>
+                  <span id="tiket-transport" class="font-extrabold text-slate-800">Pesawat Terbang &amp; Kapal Feri</span>
+                </div>
+                <div class="rounded-xl bg-amber-100/80 p-3 text-center">
+                  <span class="block text-xs font-bold uppercase text-amber-800">Pesan Santun Wisatawan:</span>
+                  <p id="tiket-janji" class="mt-0.5 font-display text-base font-bold text-amber-950">"Mari kita jaga kebersihan tempat wisata!"</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs font-bold text-slate-400">
+                <span>KODE: SDGMP-KLS2-2026</span>
+                <span>✅ Disetujui Guru Bahasa Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 6: KREASI POSTER WISATA DIGITAL
+    ========================================================== -->
+    <section id="sec-poster" class="hidden animate-pop space-y-6">
+      <div class="rounded-3xl border-2 border-purple-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-extrabold text-purple-800">KEGIATAN 6 • BERKARYA POSTER</span>
+        <h2 class="mt-1 text-2xl font-bold text-purple-950">Studio Poster Wisata Cilik</h2>
+        <p class="text-sm font-semibold text-slate-600">Rancang poster ajakan wisata yang menarik dan santun untuk dipajang di mading kelas!</p>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-12">
+          <!-- Panel Pengaturan Poster -->
+          <div class="space-y-4 rounded-2xl border-2 border-purple-200 bg-purple-50/50 p-5 lg:col-span-5">
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">1. Pilih Latar Pemandangan:</label>
+              <div class="mt-1.5 grid grid-cols-2 gap-2">
+                <button onclick="setPosterBg('toba')" id="btn-bg-toba" class="rounded-xl border-2 border-sky-600 bg-sky-100 px-3 py-2 text-xs font-extrabold text-sky-900">
+                  🏞️ Danau Toba
+                </button>
+                <button onclick="setPosterBg('kalimantan')" id="btn-bg-kalimantan" class="rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700">
+                  🌴 Hutan Kalimantan
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">2. Judul Poster (Singkat &amp; Jelas):</label>
+              <input id="poster-title-input" type="text" value="AYO JELAJAH DANAU TOBA!" maxlength="32" class="mt-1 w-full rounded-xl border-2 border-purple-300 bg-white px-3.5 py-2 text-sm font-extrabold text-slate-800" oninput="renderPoster()" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">3. Kalimat Ajakan Santun:</label>
+              <textarea id="poster-slogan-input" rows="2" maxlength="85" class="mt-1 w-full rounded-xl border-2 border-purple-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-800" oninput="renderPoster()">Mari kita jaga kebersihan dan keindahan alam Indonesia bersama-sama!</textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">4. Tambah / Hapus Stiker Lucu:</label>
+              <div class="mt-1.5 flex flex-wrap gap-2">
+                <button onclick="toggleSticker('⛵')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Perahu">⛵</button>
+                <button onclick="toggleSticker('🦧')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Orangutan">🦧</button>
+                <button onclick="toggleSticker('🌳')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Pohon">🌳</button>
+                <button onclick="toggleSticker('🗑️')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Tempat Sampah">🗑️</button>
+                <button onclick="toggleSticker('☀️')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Matahari">☀️</button>
+                <button onclick="toggleSticker('🌺')" class="rounded-xl border border-purple-300 bg-white px-3 py-1.5 text-lg hover:bg-purple-100" title="Bunga">🌺</button>
+              </div>
+              <p class="mt-1 text-xs text-slate-500">Klik ikon untuk menampilkan/menyembunyikan stiker di poster.</p>
+            </div>
+
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700">5. Nama Pembuat Poster:</label>
+              <input id="poster-author-input" type="text" value="Siswa Kelas 2 - SD Global Mandiri Patrol" class="mt-1 w-full rounded-xl border-2 border-purple-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700" oninput="renderPoster()" />
+            </div>
+
+            <button onclick="celebratePoster()" class="w-full rounded-xl bg-purple-600 px-5 py-3 text-sm font-extrabold text-white shadow hover:bg-purple-700">
+              🌟 Pamerkan Posterkuku!
+            </button>
+          </div>
+
+          <!-- Kanvas Pratinjau Poster -->
+          <div class="flex items-center justify-center lg:col-span-7">
+            <div id="poster-canvas" class="relative flex w-full max-w-md flex-col justify-between overflow-hidden rounded-3xl border-8 border-amber-300 bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-200 p-6 text-center shadow-2xl" style="min-height: 460px;">
+              <!-- Header Poster -->
+              <div class="z-10 rounded-2xl bg-white/90 px-4 py-3 shadow-md backdrop-blur-sm">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-700">SD GLOBAL MANDIRI PATROL</span>
+                <h3 id="poster-title-view" class="mt-0.5 font-display text-2xl font-bold text-rose-600 sm:text-3xl">
+                  AYO JELAJAH DANAU TOBA!
+                </h3>
+              </div>
+
+              <!-- Ilustrasi Tengah Poster -->
+              <div class="relative my-4 flex flex-col items-center justify-center">
+                <div id="poster-illustration" class="w-full">
+                  <!-- Diisi SVG Dinamis -->
+                </div>
+                <!-- Baris Stiker Aktif -->
+                <div id="poster-stickers-view" class="mt-2 flex flex-wrap justify-center gap-3 text-4xl drop-shadow">
+                  <span>⛵</span><span>🌳</span><span>☀️</span>
+                </div>
+              </div>
+
+              <!-- Kalimat Ajakan & Pembuat -->
+              <div class="z-10 space-y-2 rounded-2xl border-2 border-amber-300 bg-amber-50/95 p-4 shadow">
+                <p id="poster-slogan-view" class="font-display text-base font-bold text-slate-800 sm:text-lg">
+                  "Mari kita jaga kebersihan dan keindahan alam Indonesia bersama-sama!"
+                </p>
+                <p id="poster-author-view" class="text-xs font-extrabold text-emerald-800">
+                  Karya: Siswa Kelas 2 - SD Global Mandiri Patrol
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODUL 7: KUIS EVALUASI AKHIR & SERTIFIKAT BINTANG
+    ========================================================== -->
+    <section id="sec-kuis" class="hidden animate-pop space-y-6">
+      <div class="rounded-3xl border-2 border-teal-200 bg-white p-6 shadow-md sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="rounded-full bg-teal-100 px-3 py-1 text-xs font-extrabold text-teal-800">KEGIATAN 7 • EVALUASI AKHIR</span>
+            <h2 class="mt-1 text-2xl font-bold text-teal-950">Kuis Duta Wisata Cilik</h2>
+            <p class="text-sm font-semibold text-slate-600">Jawablah 5 pertanyaan berikut untuk mendapatkan Sertifikat Bintangmu!</p>
+          </div>
+          <div class="rounded-2xl bg-teal-50 px-4 py-2 text-right">
+            <span class="text-xs font-bold text-teal-700">Skor Evaluasi</span>
+            <p id="quiz-score-display" class="font-display text-2xl font-bold text-teal-900">0 / 100</p>
+          </div>
+        </div>
+
+        <!-- Daftar 5 Soal Evaluasi -->
+        <div id="final-quiz-list" class="mt-6 space-y-4">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <!-- Panel Sertifikat Penghargaan -->
+        <div id="certificate-box" class="mt-8 hidden rounded-3xl border-8 border-double border-amber-400 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-6 text-center shadow-xl sm:p-8">
+          <div class="text-5xl">🏆</div>
+          <p class="mt-2 text-xs font-extrabold uppercase tracking-widest text-sky-700">SERTIFIKAT PENGHARGAAN BELAJAR</p>
+          <h3 class="mt-1 font-display text-2xl font-bold text-amber-900 sm:text-3xl">Duta Wisata Cilik SD Global Mandiri Patrol</h3>
+          <p class="mt-3 text-sm font-semibold text-slate-600">Diberikan dengan bangga kepada:</p>
+          <p id="cert-student-name" class="mt-1 font-display text-2xl font-bold text-sky-800 underline decoration-amber-400 decoration-4">
+            Siswa Hebat Kelas 2
+          </p>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-700">
+            Telah berhasil menyelesaikan pembelajaran Bahasa Indonesia tema <strong>Jelajah Wisata Kalimantan &amp; Danau Toba</strong> dengan bahasa yang santun, percaya diri, dan penuh semangat!
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-4">
+            <span class="rounded-full bg-emerald-100 px-4 py-1.5 text-xs font-extrabold text-emerald-800">⭐⭐⭐⭐⭐ Predikat: Sangat Baik</span>
+            <button onclick="resetFinalQuiz()" class="rounded-xl border-2 border-sky-600 bg-white px-4 py-1.5 text-xs font-extrabold text-sky-700 hover:bg-sky-50">
+              🔄 Ulangi Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-sky-200 bg-white/80 py-5 text-center text-xs font-bold text-slate-500">
+    <p>Multimedia Pembelajaran Interaktif (MPI) Bahasa Indonesia Kelas 2 SD</p>
+    <p class="mt-0.5 text-sky-700">SD Global Mandiri Patrol • Belajar Santun, Ceria, dan Cinta Tanah Air</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIF (AUDIO, KUIS, DIALOG, POSTER, TIKET)
+  ========================================================== -->
+  <script>
+    // State Aplikasi
+    let soundEnabled = true;
+    let totalStars = 0;
+    const earnedKeys = new Set();
+
+    // Web Audio API untuk efek suara ceria tanpa file eksternal
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'error') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.setValueAtTime(210, now + 0.15);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {
+        // Abaikan jika browser membatasi audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      const label = document.querySelector('#sound-toggle span:last-child');
+      if (label) label.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+    }
+
+    function addStar(key, amount = 1) {
+      if (!earnedKeys.has(key)) {
+        earnedKeys.add(key);
+        totalStars += amount;
+        document.getElementById('total-stars').textContent = totalStars;
+      }
+    }
+
+    // Efek Konfeti Ceria
+    function launchConfetti() {
+      const colors = ['#f59e0b', '#0ea5e9', '#10b981', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3000);
+      }
+    }
+
+    // Notifikasi Toast
+    let toastTimer;
+    function showToast(icon, title, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // Navigasi Tab
+    const tabs = ['beranda', 'pantun', 'bacaan', 'ajakan', 'formulir', 'poster', 'kuis'];
+    function switchTab(tabName) {
+      playTone('click');
+      tabs.forEach(t => {
+        const sec = document.getElementById('sec-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.classList.add('active', 'bg-sky-600', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('active', 'bg-sky-600', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 2: PANTUN & PERCAKAPAN
+    // ==========================================
+    let pantunTimer;
+    function highlightPantun() {
+      playTone('click');
+      resetPantun();
+      const colors = ['bg-pink-100', 'bg-sky-100', 'bg-amber-200', 'bg-emerald-200'];
+      let step = 0;
+      pantunTimer = setInterval(() => {
+        if (step < 4) {
+          const el = document.getElementById('p-line-' + step);
+          el.classList.add(colors[step], 'scale-[1.02]');
+          playTone('click');
+          step++;
+        } else {
+          clearInterval(pantunTimer);
+          addStar('pantun-read', 1);
+          showToast('🎭', 'Pantun Dibaca!', 'Baris 3 & 4 yang berwarna kuning & hijau adalah ISI PANTUN.');
+        }
+      }, 650);
+    }
+
+    function resetPantun() {
+      clearInterval(pantunTimer);
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('p-line-' + i);
+        el.classList.remove('bg-pink-100', 'bg-sky-100', 'bg-amber-200', 'bg-emerald-200', 'scale-[1.02]');
+      }
+    }
+
+    function checkPantunQuiz(isCorrect, btn) {
+      const fb = document.getElementById('pantun-feedback');
+      if (isCorrect) {
+        playTone('success');
+        launchConfetti();
+        addStar('pantun-quiz', 2);
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        fb.textContent = '🎉 Tepat sekali! Isi pantun mengajak berwisata ke Danau Toba & Kalimantan.';
+        showToast('⭐', 'Jawaban Benar!', 'Kamu hebat memahami isi pantun!');
+      } else {
+        playTone('error');
+        btn.classList.add('border-rose-400', 'bg-rose-50');
+        fb.textContent = '🤔 Coba perhatikan baris ke-3 dan ke-4 pantun di samping, ya!';
+      }
+    }
+
+    // Simulasi Percakapan Raka & Nadia
+    const dialogs = [
+      { speaker: 'Raka', side: 'left', text: 'Halo Nadia! Lihat foto sungai dan hutan Kalimantan di buku ini, indah sekali ya!' },
+      { speaker: 'Nadia', side: 'right', text: 'Iya, Raka! Di Danau Toba juga pemandangannya luas dan udaranya sejuk sekali.' },
+      { speaker: 'Raka', side: 'left', text: 'Mari kita ajak teman-teman menjaga kebersihan dan menyapa warga dengan ramah saat berwisata!' },
+      { speaker: 'Nadia', side: 'right', text: 'Setuju, Raka! Yuk, kita catat informasi pentingnya dulu sebelum membuat poster.' }
+    ];
+    let dialogIndex = 1;
+
+    function renderDialog() {
+      const container = document.getElementById('dialog-container');
+      container.innerHTML = '';
+      for (let i = 0; i < dialogIndex; i++) {
+        const d = dialogs[i];
+        const bubble = document.createElement('div');
+        bubble.className = d.side === 'left'
+          ? 'animate-pop rounded-2xl rounded-tl-none border-2 border-sky-300 bg-white p-3.5 shadow-sm'
+          : 'animate-pop rounded-2xl rounded-tr-none border-2 border-pink-300 bg-pink-50 p-3.5 text-right shadow-sm';
+        bubble.innerHTML = `
+          <span class="text-xs font-extrabold ${d.side === 'left' ? 'text-sky-700' : 'text-pink-700'}">${d.speaker}:</span>
+          <p class="text-sm font-bold text-slate-800">"${d.text}"</p>
+        `;
+        container.appendChild(bubble);
+      }
+      document.getElementById('dialog-step-label').textContent = `${dialogIndex}/${dialogs.length}`;
+    }
+
+    function nextDialog() {
+      if (dialogIndex < dialogs.length) {
+        dialogIndex++;
+        playTone('click');
+        renderDialog();
+        if (dialogIndex === dialogs.length) {
+          addStar('dialog-complete', 1);
+          showToast('💬', 'Percakapan Selesai!', 'Raka dan Nadia berbicara dengan sangat santun.');
+        }
+      } else {
+        showToast('✨', 'Semua Dialog Terbaca', 'Klik tombol Awal untuk mengulang percakapan.');
+      }
+    }
+
+    function resetDialog() {
+      dialogIndex = 1;
+      renderDialog();
+    }
+
+    function checkDialogQuestion(isCorrect, btn) {
+      if (isCorrect) {
+        playTone('success');
+        launchConfetti();
+        addStar('dialog-quiz', 2);
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        showToast('🌟', 'Hebat!', 'Menjaga kebersihan dan bersikap ramah adalah sikap terpuji.');
+      } else {
+        playTone('error');
+        btn.classList.add('bg-rose-100', 'border-rose-400');
+        showToast('🙈', 'Kurang Tepat', 'Saat berwisata kita tidak boleh merusak alam ya.');
+      }
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 3: BACAAN & INFORMASI PENTING
+    // ==========================================
+    function answerReading(num, isCorrect, btn) {
+      if (isCorrect) {
+        playTone('success');
+        addStar('reading-' + num, 1);
+        btn.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-950');
+        showToast('✅', 'Informasi Ditemukan!', 'Jawaban nomor ' + num + ' benar sekali!');
+      } else {
+        playTone('error');
+        btn.classList.add('border-rose-400', 'bg-rose-50');
+        showToast('📖', 'Yuk Baca Lagi!', 'Coba cek kembali teks bacaan di atas ya.');
+      }
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 4: KALIMAT AJAKAN SANTUN
+    // ==========================================
+    function checkAjakanChoice(isCorrect, btn) {
+      if (isCorrect) {
+        playTone('success');
+        launchConfetti();
+        addStar('ajakan-choice-' + btn.innerText.slice(0, 8), 1);
+        btn.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-950');
+        showToast('🤝', 'Bahasa Santun!', 'Kalimat ajakanmu sopan dan menyejukkan hati.');
+      } else {
+        playTone('error');
+        btn.classList.add('border-rose-400', 'bg-rose-50');
+        showToast('⚠️', 'Kurang Santun', 'Gunakan kata Ayo, Mari, atau Yuk dengan sopan ya.');
+      }
+    }
+
+    function validateCustomAjakan() {
+      const prefix = document.getElementById('ajakan-prefix').value;
+      const body = document.getElementById('ajakan-body').value.trim();
+      const res = document.getElementById('custom-ajakan-result');
+
+      if (body.length < 5) {
+        playTone('error');
+        res.className = 'mt-3 text-sm font-bold text-rose-600';
+        res.textContent = '✏️ Tuliskan lanjutan kalimat ajakanmu dulu ya, Nak!';
+        return;
+      }
+
+      let formatted = `${prefix} ${body}`;
+      if (!formatted.endsWith('!')) formatted += '!';
+
+      playTone('success');
+      launchConfetti();
+      addStar('custom-ajakan', 2);
+      res.className = 'mt-3 text-sm font-extrabold text-emerald-700';
+      res.textContent = `🌟 Bagus sekali! Kalimat ajakan santunmu: "${formatted}"`;
+      showToast('🎉', 'Kalimat Ajakan Berhasil!', 'Kamu sudah mahir membuat kalimat ajakan.');
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 5: FORMULIR & TIKET WISATA
+    // ==========================================
+    function updateTicketPreview() {
+      const nama = document.getElementById('form-nama').value.trim() || 'Arsyila Putri Pratama';
+      const kelas = document.getElementById('form-kelas').value.trim() || 'Kelas 2 - SD Global Mandiri Patrol';
+      const tujuan = document.getElementById('form-tujuan').value;
+      const transport = document.getElementById('form-transport').value;
+      const janji = document.getElementById('form-janji').value.trim() || 'Mari kita jaga kebersihan tempat wisata!';
+
+      document.getElementById('tiket-nama').textContent = nama;
+      document.getElementById('tiket-kelas').textContent = kelas;
+      document.getElementById('tiket-tujuan').textContent = tujuan;
+      document.getElementById('tiket-transport').textContent = transport;
+      document.getElementById('tiket-janji').textContent = `"${janji}"`;
+      document.getElementById('cert-student-name').textContent = nama;
+    }
+
+    function submitTicketForm() {
+      const nama = document.getElementById('form-nama').value.trim();
+      if (!nama) {
+        playTone('error');
+        showToast('📝', 'Nama Belum Diisi', 'Silakan tulis nama lengkapmu terlebih dahulu ya!');
+        return;
+      }
+      updateTicketPreview();
+      playTone('success');
+      launchConfetti();
+      addStar('form-ticket', 2);
+      showToast('🎫', 'Tiket Wisata Siap!', 'Formulir berhasil diisi dengan lengkap dan rapi.');
+    }
+
+    function printTicket() {
+      updateTicketPreview();
+      window.print();
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 6: STUDIO POSTER WISATA
+    // ==========================================
+    let posterTheme = 'toba';
+    let activeStickers = ['⛵', '🌳', '☀️'];
+
+    function setPosterBg(theme) {
+      posterTheme = theme;
+      playTone('click');
+      const btnToba = document.getElementById('btn-bg-toba');
+      const btnKal = document.getElementById('btn-bg-kalimantan');
+      const canvas = document.getElementById('poster-canvas');
+
+      if (theme === 'toba') {
+        btnToba.className = 'rounded-xl border-2 border-sky-600 bg-sky-100 px-3 py-2 text-xs font-extrabold text-sky-900';
+        btnKal.className = 'rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700';
+        canvas.className = 'relative flex w-full max-w-md flex-col justify-between overflow-hidden rounded-3xl border-8 border-amber-300 bg-gradient-to-b from-sky-400 via-sky-200 to-cyan-200 p-6 text-center shadow-2xl';
+      } else {
+        btnKal.className = 'rounded-xl border-2 border-emerald-600 bg-emerald-100 px-3 py-2 text-xs font-extrabold text-emerald-900';
+        btnToba.className = 'rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700';
+        canvas.className = 'relative flex w-full max-w-md flex-col justify-between overflow-hidden rounded-3xl border-8 border-emerald-400 bg-gradient-to-b from-amber-200 via-emerald-200 to-teal-300 p-6 text-center shadow-2xl';
+      }
+      renderPoster();
+    }
+
+    function toggleSticker(emoji) {
+      playTone('click');
+      if (activeStickers.includes(emoji)) {
+        activeStickers = activeStickers.filter(s => s !== emoji);
+      } else {
+        activeStickers.push(emoji);
+      }
+      renderPoster();
+    }
+
+    function renderPoster() {
+      const title = document.getElementById('poster-title-input').value || 'AYO JELAJAH WISATA INDONESIA!';
+      const slogan = document.getElementById('poster-slogan-input').value || 'Mari kita jaga kebersihan tempat wisata!';
+      const author = document.getElementById('poster-author-input').value || 'Siswa Kelas 2 - SD Global Mandiri Patrol';
+
+      document.getElementById('poster-title-view').textContent = title;
+      document.getElementById('poster-slogan-view').textContent = `"${slogan}"`;
+      document.getElementById('poster-author-view').textContent = 'Karya: ' + author;
+
+      const ill = document.getElementById('poster-illustration');
+      if (posterTheme === 'toba') {
+        ill.innerHTML = `
+          <svg viewBox="0 0 320 130" class="mx-auto h-32 w-full rounded-2xl border-2 border-white/70 bg-sky-100 shadow-inner">
+            <polygon points="0,95 85,25 170,95" fill="#15803d"/>
+            <polygon points="120,95 220,20 320,95" fill="#166534"/>
+            <rect x="0" y="90" width="320" height="40" fill="#0284c7"/>
+            <ellipse cx="165" cy="105" rx="60" ry="12" fill="#22c55e"/>
+          </svg>
+        `;
+      } else {
+        ill.innerHTML = `
+          <svg viewBox="0 0 320 130" class="mx-auto h-32 w-full rounded-2xl border-2 border-white/70 bg-emerald-100 shadow-inner">
+            <circle cx="55" cy="52" r="34" fill="#15803d"/>
+            <circle cx="130" cy="45" r="38" fill="#166534"/>
+            <circle cx="215" cy="48" r="35" fill="#15803d"/>
+            <circle cx="280" cy="55" r="32" fill="#166534"/>
+            <path d="M0 92 Q160 80 320 96 L320 130 L0 130 Z" fill="#0ea5e9"/>
+          </svg>
+        `;
+      }
+
+      const stickerContainer = document.getElementById('poster-stickers-view');
+      stickerContainer.innerHTML = activeStickers.map(s => `<span class="animate-pop">${s}</span>`).join('');
+    }
+
+    function celebratePoster() {
+      playTone('success');
+      launchConfetti();
+      addStar('poster-created', 3);
+      showToast('🎨', 'Poster Luar Biasa!', 'Postermu sangat menarik, rapi, dan santun!');
+    }
+
+    // ==========================================
+    // LOGIKA MODUL 7: KUIS EVALUASI AKHIR
+    // ==========================================
+    const finalQuestions = [
+      {
+        q: '1. Bagian pantun yang berisi pesan utama atau nasihat terdapat pada baris ke-...',
+        options: ['1 dan 2 (Sampiran)', '3 dan 4 (Isi Pantun)', '1 saja'],
+        answer: 1
+      },
+      {
+        q: '2. Di tengah Danau Toba terdapat sebuah pulau indah bernama...',
+        options: ['Pulau Samosir', 'Pulau Komodo', 'Pulau Bali'],
+        answer: 0
+      },
+      {
+        q: '3. Satwa langka yang hidup di hutan konservasi Kalimantan adalah...',
+        options: ['Orangutan dan Bekantan', 'Cenderawasih', 'Harimau Sumatra'],
+        answer: 0
+      },
+      {
+        q: '4. Manakah kalimat ajakan yang paling santun saat mengajak teman menjaga kebersihan?',
+        options: ['Cepat buang sampahmu sekarang!', 'Mari kita buang sampah di tempatnya agar wisata tetap bersih!', 'Jangan kotori tempat ini!'],
+        answer: 1
+      },
+      {
+        q: '5. Saat mengisi formulir wisata, penulisan nama lengkap sebaiknya diawali dengan...',
+        options: ['Huruf kapital (huruf besar)', 'Angka semua', 'Tanda tanya (?)'],
+        answer: 0
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function renderFinalQuiz() {
+      const list = document.getElementById('final-quiz-list');
+      list.innerHTML = '';
+      finalQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50/70 p-4';
+        let btnsHtml = item.options.map((opt, oIdx) => {
+          const isSelected = quizAnswers[idx] === oIdx;
+          let style = 'border-slate-200 bg-white text-slate-700 hover:border-teal-400';
+          if (isSelected) {
+            style = oIdx === item.answer
+              ? 'border-emerald-500 bg-emerald-100 text-emerald-950'
+              : 'border-rose-400 bg-rose-100 text-rose-900';
+          }
+          return `
+            <button onclick="selectFinalAnswer(${idx}, ${oIdx})" class="w-full rounded-xl border-2 p-3 text-left text-sm font-bold transition ${style}">
+              ${String.fromCharCode(65 + oIdx)}. ${opt}
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <p class="font-bold text-slate-800">${item.q}</p>
+          <div class="mt-2.5 grid gap-2 sm:grid-cols-3">${btnsHtml}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function selectFinalAnswer(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+      const isCorrect = oIdx === finalQuestions[qIdx].answer;
+      if (isCorrect) {
+        playTone('success');
+        addStar('final-q-' + qIdx, 2);
+      } else {
+        playTone('error');
+      }
+      renderFinalQuiz();
+      evaluateFinalScore();
+    }
+
+    function evaluateFinalScore() {
+      let correctCount = 0;
+      finalQuestions.forEach((q, idx) => {
+        if (quizAnswers[idx] === q.answer) correctCount++;
+      });
+      const score = correctCount * 20;
+      document.getElementById('quiz-score-display').textContent = `${score} / 100`;
+
+      if (Object.keys(quizAnswers).length === finalQuestions.length) {
+        const certBox = document.getElementById('certificate-box');
+        certBox.classList.remove('hidden');
+        const studentName = document.getElementById('form-nama').value.trim() || 'Siswa Hebat Kelas 2';
+        document.getElementById('cert-student-name').textContent = studentName;
+        if (score >= 60) {
+          launchConfetti();
+          showToast('🏆', 'Selamat Duta Wisata Cilik!', `Skor akhirmu ${score}! Sertifikatmu sudah terbit di bawah.`);
+        }
+      }
+    }
+
+    function resetFinalQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score-display').textContent = '0 / 100';
+      document.getElementById('certificate-box').classList.add('hidden');
+      renderFinalQuiz();
+    }
+
+    // Inisialisasi awal saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDialog();
+      renderPoster();
+      renderFinalQuiz();
+    });
+  </script>
+</body>
+</html>

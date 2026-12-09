@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Pendidikan Pancasila Kelas 2 - SD Global Mandiri Patrol</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (judul bulat ramah anak) & Nunito (teks bacaan jelas kelas 2) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 52%, #dcfce7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Efek membal ramah anak */
+    .btn-bounce {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .btn-bounce:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .btn-bounce:active {
+      transform: scale(0.96);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s ease-out forwards;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    .animate-sway {
+      transform-origin: bottom center;
+      animation: sway 3s ease-in-out infinite;
+    }
+    /* Konfeti perayaan */
+    .confetti-piece {
+      position: fixed;
+      width: 11px;
+      height: 15px;
+      top: -20px;
+      z-index: 9999;
+      border-radius: 4px;
+      pointer-events: none;
+      animation: confettiFall 2.5s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    /* Drag and drop highlight */
+    .drop-zone-active {
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+      transform: scale(1.02);
+    }
+    /* Sembunyikan scrollbar horizontal tipis */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Pengaturan Cetak Piagam */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-print-area, #certificate-print-area * {
+        visibility: visible;
+      }
+      #certificate-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-amber-200">
+
+  <!-- Toast / Kotak Pesan Ramah Anak (Pengganti alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-3xl border-4 border-amber-300 bg-white p-4 shadow-2xl transition-all">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-3xl">🌟</span>
+      <div>
+        <h4 id="toast-title" class="text-lg font-bold text-sky-800">Hebat Sekali!</h4>
+        <p id="toast-msg" class="text-sm font-bold text-slate-600">Kamu anak yang rukun!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PETUNJUK PENGGUNAAN (Dapat dibuka dari Splash Screen maupun Header)
+  ========================================================================== -->
+  <div id="modal-petunjuk" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div class="animate-pop max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-4 border-amber-300 bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-center justify-between border-b-2 border-amber-100 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">🧭</span>
+          <div>
+            <h3 class="text-2xl font-bold text-sky-900">Petunjuk Penggunaan MPI</h3>
+            <p class="text-xs font-bold text-slate-500">Panduan tombol navigasi untuk siswa kelas 2 SD</p>
+          </div>
+        </div>
+        <button onclick="togglePetunjukModal(false)" class="btn-bounce rounded-2xl bg-rose-100 px-4 py-2 text-sm font-extrabold text-rose-700 hover:bg-rose-200">
+          ✖ Tutup
+        </button>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-sky-100 bg-sky-50/70 p-3.5">
+          <span class="text-2xl">🏠</span>
+          <div>
+            <h4 class="font-bold text-sky-900">Menu Utama</h4>
+            <p class="text-xs font-semibold text-slate-600">Kembali ke papan menu utama untuk memilih kegiatan belajar dan melihat bintangmu.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-amber-100 bg-amber-50/70 p-3.5">
+          <span class="text-2xl">🎯</span>
+          <div>
+            <h4 class="font-bold text-amber-900">Tujuan Belajar</h4>
+            <p class="text-xs font-semibold text-slate-600">Melihat Capaian Pembelajaran (CP) dan tujuan yang akan kamu kuasai hari ini.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-emerald-100 bg-emerald-50/70 p-3.5">
+          <span class="text-2xl">📚</span>
+          <div>
+            <h4 class="font-bold text-emerald-900">Materi &amp; Cerita</h4>
+            <p class="text-xs font-semibold text-slate-600">Membaca 4 topik persahabatan, mendengarkan narasi, dan menonton cerita animasi.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-purple-100 bg-purple-50/70 p-3.5">
+          <span class="text-2xl">🎮</span>
+          <div>
+            <h4 class="font-bold text-purple-900">Aktivitas Seru</h4>
+            <p class="text-xs font-semibold text-slate-600">Bermain pilah sikap sahabat, petualangan pilihan sikap, dan menghias Pohon Persahabatan.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-pink-100 bg-pink-50/70 p-3.5">
+          <span class="text-2xl">📝</span>
+          <div>
+            <h4 class="font-bold text-pink-900">Rangkuman</h4>
+            <p class="text-xs font-semibold text-slate-600">Membaca kembali inti sari pelajaran persahabatan dengan ringkas dan mudah.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-teal-100 bg-teal-50/70 p-3.5">
+          <span class="text-2xl">🏆</span>
+          <div>
+            <h4 class="font-bold text-teal-900">Kuis &amp; Piagam</h4>
+            <p class="text-xs font-semibold text-slate-600">Menjawab 6 soal kuis berhadiah skor, bintang, dan Piagam Sahabat Rukun.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-orange-100 bg-orange-50/70 p-3.5">
+          <span class="text-2xl">🗣️</span>
+          <div>
+            <h4 class="font-bold text-orange-900">Tombol Bacakan Suara</h4>
+            <p class="text-xs font-semibold text-slate-600">Klik ikon speaker di tiap halaman agar komputer membacakan teks untukmu.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-2xl border-2 border-indigo-100 bg-indigo-50/70 p-3.5">
+          <span class="text-2xl">👩‍🏫</span>
+          <div>
+            <h4 class="font-bold text-indigo-900">Profil &amp; Referensi</h4>
+            <p class="text-xs font-semibold text-slate-600">Melihat sumber buku Kurikulum Merdeka dan profil Guru SD Global Mandiri Patrol.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button onclick="togglePetunjukModal(false)" class="btn-bounce rounded-2xl bg-sky-600 px-8 py-3 font-display text-base font-bold text-white shadow-lg hover:bg-sky-700">
+          👍 Aku Mengerti, Ayo Lanjut!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       1. BAGIAN PENDAHULUAN: SPLASH SCREEN / TITLE PAGE
+  ========================================================================== -->
+  <section id="splash-screen" class="flex min-h-screen flex-col items-center justify-center px-4 py-8">
+    <div class="animate-pop w-full max-w-5xl overflow-hidden rounded-[2.2rem] border-8 border-white bg-gradient-to-br from-sky-500 via-cyan-500 to-emerald-500 p-6 text-white shadow-2xl sm:p-10">
+      <!-- Bar Atas Identitas Sekolah -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-white/25 pb-5">
+        <div class="flex items-center gap-3.5">
+          <!-- Logo SVG Khusus SD Global Mandiri Patrol -->
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border-4 border-amber-300 bg-white shadow-md">
+            <svg viewBox="0 0 80 80" class="h-12 w-12">
+              <circle cx="40" cy="40" r="34" fill="#0284c7"/>
+              <path d="M16 46 Q40 24 64 46" stroke="#fde047" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M22 56 Q40 40 58 56" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="40" cy="23" r="7" fill="#fde047"/>
+              <path d="M35 23 L39 27 L46 19" stroke="#0369a1" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block rounded-full bg-amber-300 px-3 py-0.5 text-xs font-extrabold tracking-wider text-slate-900">
+              SD GLOBAL MANDIRI PATROL
+            </span>
+            <p class="mt-1 text-sm font-bold text-sky-50 sm:text-base">
+              Mata Pelajaran: <strong>Pendidikan Pancasila</strong> • <strong>Kelas 2 SD</strong>
+            </p>
+          </div>
+        </div>
+
+        <button onclick="togglePetunjukModal(true)" class="btn-bounce flex items-center gap-2 rounded-2xl border-2 border-white bg-white/20 px-4 py-2.5 text-sm font-extrabold text-white backdrop-blur-sm hover:bg-white/30">
+          <span>🧭</span> Petunjuk Media
+        </button>
+      </div>
+
+      <!-- Konten Utama Splash Screen -->
+      <div class="mt-7 grid items-center gap-8 lg:grid-cols-12">
+        <div class="space-y-4 text-center lg:col-span-7 lg:text-left">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+            <span>🇮🇩</span> Bhinneka Tunggal Ika • Kurikulum Merdeka
+          </div>
+          <h1 class="text-4xl font-bold leading-tight drop-shadow sm:text-5xl">
+            Indahnya Persahabatan &amp; Hidup Rukun
+          </h1>
+          <p class="text-base font-semibold leading-relaxed text-sky-50 sm:text-lg">
+            Halo anak-anak hebat Kelas 2! Mari belajar bersama tentang arti persahabatan, saling menyayangi, menghargai perbedaan, tolong-menolong, bekerja sama, dan hidup rukun di sekolah.
+          </p>
+
+          <!-- Tombol Aksi Utama Splash Screen -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-3 lg:justify-start">
+            <button onclick="enterMainApp('menu')" class="btn-bounce flex items-center gap-2.5 rounded-2xl bg-amber-400 px-8 py-4 font-display text-xl font-bold text-slate-900 shadow-xl hover:bg-amber-300">
+              <span>🚀</span> MULAI BELAJAR
+            </button>
+            <button onclick="enterMainApp('tujuan')" class="btn-bounce rounded-2xl border-2 border-white bg-white/15 px-5 py-4 font-display text-base font-bold text-white backdrop-blur-sm hover:bg-white/25">
+              🎯 Tujuan Belajar
+            </button>
+            <button onclick="togglePetunjukModal(true)" class="btn-bounce rounded-2xl border-2 border-amber-200 bg-emerald-600/80 px-5 py-4 font-display text-base font-bold text-white hover:bg-emerald-600">
+              📖 Petunjuk
+            </button>
+          </div>
+        </div>
+
+        <!-- Ilustrasi SVG Anak-Anak Indonesia Ceria Bergandengan Tangan -->
+        <div class="lg:col-span-5">
+          <div class="animate-float rounded-3xl border-4 border-white/50 bg-sky-100 p-4 shadow-inner">
+            <svg viewBox="0 0 380 280" class="h-auto w-full rounded-2xl">
+              <!-- Latar Taman Sekolah -->
+              <rect width="380" height="280" fill="#bae6fd"/>
+              <circle cx="320" cy="48" r="26" fill="#fde047"/>
+              <circle cx="320" cy="48" r="34" fill="#fde047" opacity="0.35"/>
+              <!-- Awan -->
+              <g fill="#ffffff" opacity="0.9">
+                <circle cx="70" cy="48" r="16"/><circle cx="88" cy="44" r="20"/><circle cx="106" cy="49" r="15"/>
+              </g>
+              <!-- Gedung Sekolah Mini di Latar -->
+              <rect x="115" y="95" width="150" height="75" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+              <polygon points="105,95 190,55 275,95" fill="#ef4444"/>
+              <rect x="175" y="130" width="30" height="40" fill="#92400e"/>
+              <!-- Bendera Merah Putih -->
+              <line x1="72" y1="68" x2="72" y2="170" stroke="#475569" stroke-width="3"/>
+              <rect x="74" y="70" width="32" height="10" fill="#dc2626"/>
+              <rect x="74" y="80" width="32" height="10" fill="#ffffff"/>
+              <!-- Rumput Hijau -->
+              <rect x="0" y="168" width="380" height="112" fill="#22c55e"/>
+              <ellipse cx="190" cy="235" rx="150" ry="22" fill="#16a34a" opacity="0.4"/>
+
+              <!-- Anak 1 (Kiri - Baju Kuning, Rambut Keriting) -->
+              <g transform="translate(55, 118)">
+                <rect x="20" y="58" width="32" height="46" rx="10" fill="#f59e0b"/>
+                <rect x="22" y="100" width="11" height="26" rx="4" fill="#1e293b"/>
+                <rect x="39" y="100" width="11" height="26" rx="4" fill="#1e293b"/>
+                <!-- Tangan Bergandengan -->
+                <path d="M52 68 L80 76" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+                <path d="M20 68 L6 52" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+                <!-- Kepala -->
+                <circle cx="36" cy="34" r="22" fill="#92400e"/>
+                <circle cx="24" cy="18" r="8" fill="#1e293b"/><circle cx="36" cy="14" r="9" fill="#1e293b"/><circle cx="48" cy="18" r="8" fill="#1e293b"/>
+                <circle cx="30" cy="33" r="2.5" fill="#ffffff"/><circle cx="42" cy="33" r="2.5" fill="#ffffff"/>
+                <path d="M29 42 Q36 49 43 42" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Anak 2 (Tengah - Berkerudung Pink) -->
+              <g transform="translate(154, 114)">
+                <rect x="20" y="60" width="32" height="48" rx="10" fill="#ec4899"/>
+                <rect x="22" y="104" width="11" height="26" rx="4" fill="#334155"/>
+                <rect x="39" y="104" width="11" height="26" rx="4" fill="#334155"/>
+                <path d="M20 70 L-12 78" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+                <path d="M52 70 L84 78" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+                <!-- Kerudung & Wajah -->
+                <path d="M12 42 Q12 10 36 10 Q60 10 60 42 L64 68 L8 68 Z" fill="#fbcfe8"/>
+                <circle cx="36" cy="36" r="19" fill="#fed7aa"/>
+                <circle cx="30" cy="35" r="2.5" fill="#1e293b"/><circle cx="42" cy="35" r="2.5" fill="#1e293b"/>
+                <path d="M29 44 Q36 51 43 44" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Anak 3 (Kanan - Baju Biru) -->
+              <g transform="translate(252, 118)">
+                <rect x="20" y="58" width="32" height="46" rx="10" fill="#0284c7"/>
+                <rect x="22" y="100" width="11" height="26" rx="4" fill="#1e293b"/>
+                <rect x="39" y="100" width="11" height="26" rx="4" fill="#1e293b"/>
+                <path d="M20 68 L-10 76" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <path d="M52 68 L66 50" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <!-- Kepala -->
+                <circle cx="36" cy="34" r="22" fill="#fde68a"/>
+                <path d="M14 30 Q36 6 58 30 Q48 18 36 20 Q24 18 14 30 Z" fill="#1e293b"/>
+                <circle cx="30" cy="33" r="2.5" fill="#1e293b"/><circle cx="42" cy="33" r="2.5" fill="#1e293b"/>
+                <path d="M29 42 Q36 49 43 42" stroke="#92400e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Hati Persahabatan di Atas -->
+              <path d="M190 42 C190 34, 178 34, 178 43 C178 51, 190 58, 190 58 C190 58, 202 51, 202 43 C202 34, 190 34, 190 42 Z" fill="#f43f5e"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       APLIKASI UTAMA (HEADER NAVIGASI + KONTEN DINAMIS)
+  ========================================================================== -->
+  <div id="main-app" class="hidden">
+    <!-- Header Sticky & Navigasi Utama -->
+    <header class="sticky top-0 z-40 border-b-4 border-sky-200 bg-white/95 shadow-sm backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <!-- Identitas Mini & Tombol Splash -->
+        <div onclick="backToSplash()" class="flex cursor-pointer items-center gap-2.5" title="Kembali ke Halaman Pembuka">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-500 text-white shadow">
+            <span class="text-xl">🤝</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-sky-700">SD GLOBAL MANDIRI PATROL</span>
+            <h2 class="text-base font-bold text-slate-900 sm:text-lg">Pendidikan Pancasila • Kelas 2</h2>
+          </div>
+        </div>
+
+        <!-- Kontrol Suara, Petunjuk, dan Bintang -->
+        <div class="flex items-center gap-2">
+          <button onclick="stopSpeech()" id="btn-stop-speech" class="hidden items-center gap-1 rounded-xl border-2 border-rose-300 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-700 hover:bg-rose-100">
+            ⏹️ Hentikan Suara
+          </button>
+          <button onclick="toggleSound()" id="sound-toggle-btn" class="flex items-center gap-1 rounded-xl border-2 border-sky-200 bg-sky-50 px-3 py-2 text-xs font-extrabold text-sky-800 hover:bg-sky-100">
+            <span id="sfx-icon">🔊</span>
+            <span class="hidden sm:inline">Suara Efek</span>
+          </button>
+          <button onclick="togglePetunjukModal(true)" class="flex items-center gap-1 rounded-xl border-2 border-amber-300 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 hover:bg-amber-100">
+            <span>🧭</span>
+            <span class="hidden sm:inline">Petunjuk</span>
+          </button>
+          <div class="flex items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-2 text-xs font-extrabold text-slate-900 shadow-sm">
+            <span>⭐</span>
+            <span id="star-counter">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Fleksibel -->
+      <nav class="border-t border-slate-100 bg-sky-50/90 px-2 py-2">
+        <div class="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="navigateSection('menu')" id="nav-menu" class="nav-pill shrink-0 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm sm:text-sm">
+            🏠 Menu Utama
+          </button>
+          <button onclick="navigateSection('tujuan')" id="nav-tujuan" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            🎯 Tujuan
+          </button>
+          <button onclick="navigateSection('materi')" id="nav-materi" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            📚 Materi &amp; Cerita
+          </button>
+          <button onclick="navigateSection('aktivitas')" id="nav-aktivitas" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            🎮 Aktivitas Seru
+          </button>
+          <button onclick="navigateSection('rangkuman')" id="nav-rangkuman" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            📝 Rangkuman
+          </button>
+          <button onclick="navigateSection('kuis')" id="nav-kuis" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            🏆 Kuis Evaluasi
+          </button>
+          <button onclick="navigateSection('profil')" id="nav-profil" class="nav-pill shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 hover:bg-sky-100 sm:text-sm">
+            👩‍🏫 Referensi &amp; Profil
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Kontainer Halaman -->
+    <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+
+      <!-- =====================================================================
+           MENU UTAMA (DASHBOARD NAVIGASI FLEKSIBEL)
+      ====================================================================== -->
+      <section id="sec-menu" class="animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-white bg-gradient-to-r from-sky-500 to-teal-500 p-6 text-white shadow-lg sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Papan Menu Utama</span>
+              <h2 class="mt-2 text-2xl font-bold sm:text-3xl">Mau Belajar Bagian Mana Dulu, Sahabat?</h2>
+              <p class="mt-1 text-sm font-semibold text-sky-50 sm:text-base">
+                Pilih kartu kegiatan di bawah ini. Selesaikan semua bagian untuk mengumpulkan bintang sebanyak-banyaknya!
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/20 p-4 text-center backdrop-blur-sm">
+              <span class="block text-xs font-extrabold uppercase">Progres Belajarmu</span>
+              <span id="progress-text" class="font-display text-2xl font-bold">0 / 6 Bagian</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Kartu Menu Utama -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Kartu 1: Tujuan Pembelajaran -->
+          <div onclick="navigateSection('tujuan')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-amber-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-3xl">🎯</span>
+              <span id="badge-tujuan" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-amber-950">1. Tujuan Pembelajaran</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">Kenali Capaian Pembelajaran &amp; target sikap baik hari ini.</p>
+          </div>
+
+          <!-- Kartu 2: Materi & Cerita Animasi -->
+          <div onclick="navigateSection('materi')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-sky-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-3xl">📚</span>
+              <span id="badge-materi" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-sky-950">2. Materi &amp; Video Cerita</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">4 topik persahabatan, menghargai perbedaan, tolong-menolong &amp; hidup rukun.</p>
+          </div>
+
+          <!-- Kartu 3: Aktivitas Interaktif -->
+          <div onclick="navigateSection('aktivitas')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-emerald-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-3xl">🎮</span>
+              <span id="badge-aktivitas" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-emerald-950">3. Aktivitas Interaktif</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">3 permainan seru: Pilah Sikap, Petualangan Sekolah &amp; Pohon Persahabatan.</p>
+          </div>
+
+          <!-- Kartu 4: Rangkuman -->
+          <div onclick="navigateSection('rangkuman')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-pink-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-100 text-3xl">📝</span>
+              <span id="badge-rangkuman" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-pink-950">4. Rangkuman Materi</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">Ingat kembali pesan-pesan penting persahabatan dengan kartu bergambar.</p>
+          </div>
+
+          <!-- Kartu 5: Kuis & Piagam -->
+          <div onclick="navigateSection('kuis')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-purple-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 text-3xl">🏆</span>
+              <span id="badge-kuis" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-purple-950">5. Latihan &amp; Kuis Akhir</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">Jawab 6 soal evaluasi dan cetak Piagam Penghargaan Sahabat Rukun!</p>
+          </div>
+
+          <!-- Kartu 6: Referensi & Profil -->
+          <div onclick="navigateSection('profil')" class="btn-bounce cursor-pointer rounded-3xl border-4 border-teal-200 bg-white p-6 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-3xl">👩‍🏫</span>
+              <span id="badge-profil" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-500">Belum Dibuka</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-teal-950">6. Referensi &amp; Profil</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-600">Daftar sumber belajar Kurikulum Merdeka dan profil Guru Pengembang.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           BAGIAN PENDAHULUAN: KOMPETENSI / TUJUAN PEMBELAJARAN
+      ====================================================================== -->
+      <section id="sec-tujuan" class="hidden animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-amber-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-100 pb-4">
+            <div>
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800">BAGIAN PENDAHULUAN • KOMPETENSI</span>
+              <h2 class="mt-1 text-2xl font-bold text-amber-950 sm:text-3xl">Capaian &amp; Tujuan Pembelajaran</h2>
+            </div>
+            <button onclick="speakTujuan()" class="btn-bounce flex items-center gap-2 rounded-2xl bg-sky-600 px-4 py-2.5 text-sm font-extrabold text-white shadow hover:bg-sky-700">
+              <span>🗣️</span> Dengarkan Narasi Tujuan
+            </button>
+          </div>
+
+          <!-- Capaian Pembelajaran (CP) -->
+          <div class="mt-5 rounded-2xl border-2 border-sky-200 bg-sky-50 p-5">
+            <h3 class="text-lg font-bold text-sky-900">📌 Capaian Pembelajaran (CP) Fase A — Kelas 2 SD</h3>
+            <p class="mt-1 text-sm font-semibold leading-relaxed text-slate-700 sm:text-base">
+              Peserta didik mampu mengidentifikasi dan menghargai identitas dirinya serta teman-temannya sesuai jenis kelamin, hobi, bahasa, serta agama dan kepercayaan di lingkungan rumah dan sekolah, serta mempraktikkan sikap kerja sama dan hidup rukun dalam keberagaman.
+            </p>
+          </div>
+
+          <!-- Tujuan Pembelajaran & Indikator -->
+          <h3 class="mt-6 text-xl font-bold text-slate-800">🎯 Tujuan &amp; Indikator yang Akan Kamu Kuasai:</h3>
+          <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border-2 border-pink-200 bg-pink-50/70 p-4">
+              <span class="text-2xl">💖</span>
+              <h4 class="mt-1 font-bold text-pink-900">1. Pentingnya Persahabatan</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Menjelaskan manfaat memiliki sahabat dan bersikap ramah kepada semua teman.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4">
+              <span class="text-2xl">🤗</span>
+              <h4 class="mt-1 font-bold text-emerald-900">2. Saling Menyayangi</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Menunjukkan kasih sayang dengan bertutur kata sopan dan tidak mengejek teman.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/70 p-4">
+              <span class="text-2xl">🌈</span>
+              <h4 class="mt-1 font-bold text-amber-900">3. Menghargai Perbedaan</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Menghormati teman yang berbeda hobi, makanan kesukaan, agama, daerah asal, maupun ciri fisik.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4">
+              <span class="text-2xl">🤲</span>
+              <h4 class="mt-1 font-bold text-sky-900">4. Tolong-Menolong</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Membantu teman yang sedang kesulitan atau terjatuh dengan tulus ikhlas.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/70 p-4">
+              <span class="text-2xl">🧹</span>
+              <h4 class="mt-1 font-bold text-purple-900">5. Bekerja Sama</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Melaksanakan piket kelas dan tugas kelompok bersama-sama agar pekerjaan cepat selesai.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-teal-200 bg-teal-50/70 p-4">
+              <span class="text-2xl">🕊️</span>
+              <h4 class="mt-1 font-bold text-teal-900">6. Hidup Rukun Sehari-hari</h4>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Menjaga kerukunan di sekolah dan segera meminta maaf serta memaafkan jika berselisih.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button onclick="navigateSection('materi')" class="btn-bounce rounded-2xl bg-emerald-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-emerald-700">
+              Lanjut ke Materi &amp; Cerita ➡️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           2. BAGIAN ISI: PENYAJIAN MATERI & SIMULASI VIDEO CERITA ANIMASI
+      ====================================================================== -->
+      <section id="sec-materi" class="hidden animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-sky-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800">BAGIAN ISI • PENYAJIAN MATERI</span>
+              <h2 class="mt-1 text-2xl font-bold text-sky-950 sm:text-3xl">Belajar Persahabatan &amp; Hidup Rukun</h2>
+            </div>
+            <button onclick="readCurrentTopic()" class="btn-bounce flex items-center gap-2 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-extrabold text-slate-900 shadow hover:bg-amber-300">
+              <span>🗣️</span> Bacakan Materi Ini
+            </button>
+          </div>
+
+          <!-- Navigasi 4 Topik Materi -->
+          <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button onclick="selectTopic(0)" id="topic-btn-0" class="topic-tab rounded-2xl border-2 border-sky-600 bg-sky-600 p-3 text-left text-xs font-extrabold text-white shadow sm:text-sm">
+              1️⃣ Persahabatan &amp; Sayang
+            </button>
+            <button onclick="selectTopic(1)" id="topic-btn-1" class="topic-tab rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-left text-xs font-extrabold text-slate-700 hover:bg-sky-50 sm:text-sm">
+              2️⃣ Menghargai Perbedaan
+            </button>
+            <button onclick="selectTopic(2)" id="topic-btn-2" class="topic-tab rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-left text-xs font-extrabold text-slate-700 hover:bg-sky-50 sm:text-sm">
+              3️⃣ Tolong &amp; Kerja Sama
+            </button>
+            <button onclick="selectTopic(3)" id="topic-btn-3" class="topic-tab rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-left text-xs font-extrabold text-slate-700 hover:bg-sky-50 sm:text-sm">
+              4️⃣ Hidup Rukun di Sekolah
+            </button>
+          </div>
+
+          <!-- Area Konten Topik Dinamis -->
+          <div id="topic-display" class="mt-6 grid items-center gap-6 rounded-3xl border-2 border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-amber-50/70 p-5 sm:p-6 md:grid-cols-12">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- SIMULASI VIDEO CERITA ANIMASI INTERAKTIF -->
+        <div class="rounded-3xl border-4 border-purple-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-extrabold text-purple-800">BIOSKOP MINI KELAS 2</span>
+              <h3 class="mt-1 text-2xl font-bold text-purple-950">🎬 Video Cerita Animasi: "Kotak Pensil Bima"</h3>
+              <p class="text-sm font-semibold text-slate-600">Tonton cerita animasi berurutan lengkap dengan suara narasi!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="playStoryVideo()" id="btn-play-story" class="btn-bounce rounded-2xl bg-purple-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-purple-700">
+                ▶️ Putar Cerita Animasi
+              </button>
+              <button onclick="nextStoryScene()" class="btn-bounce rounded-2xl border-2 border-purple-300 bg-purple-50 px-4 py-2.5 text-sm font-extrabold text-purple-800 hover:bg-purple-100">
+                ⏭️ Adegan Berikutnya
+              </button>
+            </div>
+          </div>
+
+          <!-- Layar Video Animasi -->
+          <div class="mt-5 overflow-hidden rounded-3xl border-4 border-slate-800 bg-slate-900 shadow-xl">
+            <div id="story-stage" class="relative flex min-h-[270px] flex-col items-center justify-center bg-gradient-to-b from-sky-200 to-emerald-100 p-4">
+              <!-- SVG Adegan Cerita -->
+            </div>
+            <!-- Subtitle & Bilah Progres Video -->
+            <div class="bg-slate-900 p-4 text-center text-white">
+              <div class="mb-2 flex items-center justify-center gap-2">
+                <span id="story-scene-badge" class="rounded-full bg-amber-400 px-3 py-0.5 text-xs font-extrabold text-slate-900">Adegan 1 / 4</span>
+              </div>
+              <p id="story-subtitle" class="mx-auto max-w-2xl text-sm font-bold leading-relaxed text-amber-100 sm:text-base">
+                Klik tombol "Putar Cerita Animasi" untuk menonton kisah persahabatan Bima dan Sari di SD Global Mandiri Patrol!
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button onclick="navigateSection('aktivitas')" class="btn-bounce rounded-2xl bg-emerald-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-emerald-700">
+              Lanjut ke Aktivitas Seru ➡️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           2B. BAGIAN ISI: AKTIVITAS INTERAKTIF / SIMULASI (3 AKTIVITAS)
+      ====================================================================== -->
+      <section id="sec-aktivitas" class="hidden animate-pop space-y-6">
+        <!-- Header & Pemilih 3 Aktivitas -->
+        <div class="rounded-3xl border-4 border-emerald-200 bg-white p-6 shadow-md sm:p-8">
+          <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">BAGIAN ISI • AKTIVITAS &amp; SIMULASI</span>
+          <h2 class="mt-1 text-2xl font-bold text-emerald-950 sm:text-3xl">Ayo Bermain Sambil Mempraktikkan Sikap Rukun!</h2>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <button onclick="switchActivity(1)" id="act-tab-1" class="rounded-2xl border-2 border-emerald-600 bg-emerald-600 p-3.5 text-left text-sm font-extrabold text-white shadow">
+              🧺 Aktivitas 1: Pilah Sikap Sahabat
+            </button>
+            <button onclick="switchActivity(2)" id="act-tab-2" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 text-left text-sm font-extrabold text-slate-700 hover:bg-emerald-50">
+              🏫 Aktivitas 2: Petualangan di Sekolah
+            </button>
+            <button onclick="switchActivity(3)" id="act-tab-3" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 text-left text-sm font-extrabold text-slate-700 hover:bg-emerald-50">
+              🌳 Aktivitas 3: Pohon Persahabatan
+            </button>
+          </div>
+
+          <!-- ===============================================================
+               AKTIVITAS 1: DRAG & DROP / KLIK-PINDAH PILAH SIKAP SAHABAT BAIK
+          ================================================================ -->
+          <div id="activity-panel-1" class="mt-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50 p-4">
+              <div>
+                <h3 class="text-lg font-bold text-amber-950">🧺 Pilah Sikap Sahabat Baik!</h3>
+                <p class="text-xs font-bold text-slate-600 sm:text-sm">
+                  <strong>Seret kartu</strong> ke kotak yang tepat, atau <strong>klik kartu</strong> lalu klik kotak tujuan (mudah untuk HP/Tablet!).
+                </p>
+              </div>
+              <button onclick="resetSortingGame()" class="rounded-xl border-2 border-amber-300 bg-white px-3.5 py-2 text-xs font-extrabold text-amber-900 hover:bg-amber-100">
+                🔄 Ulangi Permainan
+              </button>
+            </div>
+
+            <!-- Kumpulan Kartu Perilaku -->
+            <div id="sort-cards-pool" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <!-- Diisi via JS -->
+            </div>
+
+            <!-- 2 Kotak Tujuan (Drop Zones) -->
+            <div class="grid gap-4 md:grid-cols-2">
+              <!-- Kotak Hijau: Sikap Hidup Rukun -->
+              <div id="zone-good"
+                   ondragover="allowDrop(event)"
+                   ondragleave="leaveDrop(event)"
+                   ondrop="handleDrop(event, 'good')"
+                   onclick="handleZoneClick('good')"
+                   class="min-h-[190px] cursor-pointer rounded-3xl border-4 border-dashed border-emerald-400 bg-emerald-50/70 p-4 transition">
+                <div class="flex items-center gap-2 border-b-2 border-emerald-200 pb-2">
+                  <span class="text-2xl">💚</span>
+                  <h4 class="font-bold text-emerald-900">Sikap Hidup Rukun (Sahabat Baik)</h4>
+                </div>
+                <div id="zone-good-items" class="mt-3 space-y-2"></div>
+              </div>
+
+              <!-- Kotak Merah: Sikap yang Harus Dihindari -->
+              <div id="zone-bad"
+                   ondragover="allowDrop(event)"
+                   ondragleave="leaveDrop(event)"
+                   ondrop="handleDrop(event, 'bad')"
+                   onclick="handleZoneClick('bad')"
+                   class="min-h-[190px] cursor-pointer rounded-3xl border-4 border-dashed border-rose-400 bg-rose-50/70 p-4 transition">
+                <div class="flex items-center gap-2 border-b-2 border-rose-200 pb-2">
+                  <span class="text-2xl">🚫</span>
+                  <h4 class="font-bold text-rose-900">Sikap yang Harus Dihindari</h4>
+                </div>
+                <div id="zone-bad-items" class="mt-3 space-y-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               AKTIVITAS 2: SIMULASI STUDI KASUS / PETUALANGAN RUKUN DI SEKOLAH
+          ================================================================ -->
+          <div id="activity-panel-2" class="mt-6 hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sky-50 p-4">
+              <div>
+                <h3 class="text-lg font-bold text-sky-950">🏫 Petualangan Rukun di Sekolah (3 Skenario)</h3>
+                <p class="text-xs font-bold text-slate-600 sm:text-sm">Pilih tindakan terbaikmu pada setiap peristiwa di sekolah!</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="loadScenario(0)" id="scen-btn-0" class="rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-extrabold text-white">Kasus 1</button>
+                <button onclick="loadScenario(1)" id="scen-btn-1" class="rounded-xl bg-white px-3 py-1.5 text-xs font-extrabold text-slate-700">Kasus 2</button>
+                <button onclick="loadScenario(2)" id="scen-btn-2" class="rounded-xl bg-white px-3 py-1.5 text-xs font-extrabold text-slate-700">Kasus 3</button>
+              </div>
+            </div>
+
+            <div id="scenario-container" class="rounded-3xl border-2 border-sky-200 bg-gradient-to-br from-white to-sky-50 p-5 sm:p-6">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               AKTIVITAS 3: MANIPULASI OBJEK POHON PERSAHABATAN KELAS 2
+          ================================================================ -->
+          <div id="activity-panel-3" class="mt-6 hidden space-y-5">
+            <div class="rounded-2xl bg-emerald-50 p-4">
+              <h3 class="text-lg font-bold text-emerald-950">🌳 Pohon Persahabatan Kelas 2 SD Global Mandiri Patrol</h3>
+              <p class="text-xs font-bold text-slate-600 sm:text-sm">
+                Tulis namamu, lalu pilih <strong>3 daun nilai kebaikan</strong> untuk ditempelkan ke Pohon Persahabatan agar pohon berbunga indah!
+              </p>
+            </div>
+
+            <div class="grid items-center gap-6 lg:grid-cols-12">
+              <!-- Kontrol Daun & Nama -->
+              <div class="space-y-4 rounded-2xl border-2 border-emerald-200 bg-white p-5 lg:col-span-5">
+                <div>
+                  <label class="block text-sm font-extrabold text-slate-700">1. Nama Sahabat Hebat:</label>
+                  <input id="tree-student-name" type="text" placeholder="Ketik namamu di sini..." class="mt-1 w-full rounded-xl border-2 border-emerald-300 px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-emerald-600 focus:outline-none" oninput="updateTreeCard()" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-extrabold text-slate-700">2. Klik 3 Daun Nilai Kebaikan (<span id="leaf-count">0</span>/3):</label>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <button onclick="toggleLeaf('Saling Menyayangi', this)" class="leaf-choice rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">
+                      🍃 Saling Menyayangi
+                    </button>
+                    <button onclick="toggleLeaf('Menghargai Perbedaan', this)" class="leaf-choice rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">
+                      🍃 Menghargai Perbedaan
+                    </button>
+                    <button onclick="toggleLeaf('Tolong-Menolong', this)" class="leaf-choice rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">
+                      🍃 Tolong-Menolong
+                    </button>
+                    <button onclick="toggleLeaf('Bekerja Sama', this)" class="leaf-choice rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">
+                      🍃 Bekerja Sama
+                    </button>
+                    <button onclick="toggleLeaf('Suka Memaafkan', this)" class="leaf-choice rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">
+                      🍃 Suka Memaafkan
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Kartu Ikrar Persahabatan -->
+                <div id="pledge-card" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-center shadow-sm">
+                  <span class="text-xs font-extrabold uppercase text-amber-800">🌸 Kartu Ikrar Persahabatan 🌸</span>
+                  <p class="mt-1 text-sm font-bold text-slate-800">
+                    Aku, <span id="pledge-name" class="text-sky-700 underline">Siswa Kelas 2</span>, berjanji selalu mengamalkan:
+                  </p>
+                  <p id="pledge-values" class="mt-1 font-display text-base font-bold text-emerald-800"></p>
+                </div>
+              </div>
+
+              <!-- SVG Pohon Persahabatan Interaktif -->
+              <div class="flex justify-center lg:col-span-7">
+                <div class="w-full max-w-md rounded-3xl border-4 border-emerald-200 bg-gradient-to-b from-sky-100 to-emerald-100 p-4 shadow-inner">
+                  <svg viewBox="0 0 360 280" class="animate-sway h-auto w-full">
+                    <!-- Tanah & Rumput -->
+                    <ellipse cx="180" cy="255" rx="145" ry="20" fill="#16a34a"/>
+                    <!-- Batang Pohon -->
+                    <path d="M162 255 L168 155 L140 120 L150 112 L175 142 L185 142 L210 112 L220 120 L192 155 L198 255 Z" fill="#78350f"/>
+                    <!-- Tajuk Rimbun -->
+                    <circle cx="180" cy="105" r="68" fill="#22c55e"/>
+                    <circle cx="128" cy="122" r="46" fill="#16a34a"/>
+                    <circle cx="232" cy="122" r="46" fill="#16a34a"/>
+                    <circle cx="180" cy="65" r="44" fill="#4ade80"/>
+
+                    <!-- Slot Daun 1 -->
+                    <g id="tree-slot-0" opacity="0.25">
+                      <rect x="75" y="95" width="95" height="26" rx="13" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                      <text id="tree-text-0" x="122" y="112" font-size="9" font-weight="bold" text-anchor="middle" fill="#713f12">Daun 1</text>
+                    </g>
+                    <!-- Slot Daun 2 -->
+                    <g id="tree-slot-1" opacity="0.25">
+                      <rect x="190" y="95" width="95" height="26" rx="13" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                      <text id="tree-text-1" x="237" y="112" font-size="9" font-weight="bold" text-anchor="middle" fill="#713f12">Daun 2</text>
+                    </g>
+                    <!-- Slot Daun 3 -->
+                    <g id="tree-slot-2" opacity="0.25">
+                      <rect x="132" y="52" width="96" height="26" rx="13" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                      <text id="tree-text-2" x="180" y="69" font-size="9" font-weight="bold" text-anchor="middle" fill="#713f12">Daun 3</text>
+                    </g>
+
+                    <!-- Bunga-bunga Mekar saat 3 Daun Terpasang -->
+                    <g id="tree-flowers" class="hidden">
+                      <circle cx="110" cy="75" r="8" fill="#f43f5e"/><circle cx="110" cy="75" r="3" fill="#fde047"/>
+                      <circle cx="250" cy="75" r="8" fill="#ec4899"/><circle cx="250" cy="75" r="3" fill="#fde047"/>
+                      <circle cx="180" cy="135" r="8" fill="#f97316"/><circle cx="180" cy="135" r="3" fill="#fde047"/>
+                      <circle cx="135" cy="145" r="7" fill="#a855f7"/><circle cx="135" cy="145" r="2.5" fill="#fde047"/>
+                      <circle cx="225" cy="145" r="7" fill="#f43f5e"/><circle cx="225" cy="145" r="2.5" fill="#fde047"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button onclick="navigateSection('rangkuman')" class="btn-bounce rounded-2xl bg-pink-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-pink-700">
+              Lanjut ke Rangkuman Materi ➡️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3. BAGIAN PENUTUP: RANGKUMAN MATERI
+      ====================================================================== -->
+      <section id="sec-rangkuman" class="hidden animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-pink-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pink-100 pb-4">
+            <div>
+              <span class="rounded-full bg-pink-100 px-3 py-1 text-xs font-extrabold text-pink-800">BAGIAN PENUTUP • RANGKUMAN</span>
+              <h2 class="mt-1 text-2xl font-bold text-pink-950 sm:text-3xl">Poin Penting Persahabatan &amp; Hidup Rukun</h2>
+            </div>
+            <button onclick="speakRangkuman()" class="btn-bounce flex items-center gap-2 rounded-2xl bg-pink-600 px-4 py-2.5 text-sm font-extrabold text-white shadow hover:bg-pink-700">
+              <span>🗣️</span> Bacakan Rangkuman
+            </button>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5">
+              <div class="text-3xl">🤝</div>
+              <h3 class="mt-2 text-lg font-bold text-amber-950">1. Sahabat Itu Berharga</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Memiliki banyak teman membuat hati gembira dan belajar di sekolah semakin menyenangkan.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-pink-200 bg-pink-50 p-5">
+              <div class="text-3xl">💖</div>
+              <h3 class="mt-2 text-lg font-bold text-pink-950">2. Saling Menyayangi</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Gunakan kata-kata yang lembut, santun, dan tidak mengejek atau menyakiti hati teman.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-sky-200 bg-sky-50 p-5">
+              <div class="text-3xl">🌈</div>
+              <h3 class="mt-2 text-lg font-bold text-sky-950">3. Hargai Perbedaan</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Meskipun berbeda agama, suku, hobi, atau warna kulit, kita semua tetap bersaudara.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50 p-5">
+              <div class="text-3xl">🤲</div>
+              <h3 class="mt-2 text-lg font-bold text-emerald-950">4. Suka Tolong-Menolong</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Segera bantu teman yang terjatuh, sakit, atau lupa membawa alat tulis dengan ikhlas.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-purple-200 bg-purple-50 p-5">
+              <div class="text-3xl">🧹</div>
+              <h3 class="mt-2 text-lg font-bold text-purple-950">5. Bekerja Sama</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Pekerjaan berat seperti piket kelas menjadi ringan dan cepat selesai jika dikerjakan bersama.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-teal-200 bg-teal-50 p-5">
+              <div class="text-3xl">🕊️</div>
+              <h3 class="mt-2 text-lg font-bold text-teal-950">6. Maaf &amp; Memaafkan</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-700">Jika terjadi kesalahpahaman, segera meminta maaf dengan tulus agar kembali hidup rukun.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button onclick="navigateSection('kuis')" class="btn-bounce rounded-2xl bg-purple-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-purple-700">
+              Siap Mengerjakan Kuis Evaluasi! 🏆
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3B. BAGIAN PENUTUP: LATIHAN & EVALUASI (KUIS + PIAGAM PENGHARGAAN)
+      ====================================================================== -->
+      <section id="sec-kuis" class="hidden animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-purple-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4">
+            <div>
+              <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-extrabold text-purple-800">BAGIAN PENUTUP • EVALUASI AKHIR</span>
+              <h2 class="mt-1 text-2xl font-bold text-purple-950 sm:text-3xl">Kuis Sahabat Rukun Kelas 2</h2>
+              <p class="text-sm font-semibold text-slate-600">Pilihlah 1 jawaban yang paling benar pada setiap soal!</p>
+            </div>
+            <div class="rounded-2xl border-2 border-purple-200 bg-purple-50 px-4 py-2 text-center">
+              <span class="block text-xs font-extrabold text-purple-700">SKOR KAMU</span>
+              <span id="eval-score" class="font-display text-2xl font-bold text-purple-950">0 / 100</span>
+            </div>
+          </div>
+
+          <!-- Input Nama Siswa untuk Piagam -->
+          <div class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-amber-50 p-4">
+            <label class="text-sm font-extrabold text-amber-950">✏️ Nama Peserta Didik (untuk Piagam):</label>
+            <input id="quiz-student-name" type="text" placeholder="Tulis nama lengkapmu di sini..." class="min-w-[220px] flex-1 rounded-xl border-2 border-amber-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 focus:border-amber-500 focus:outline-none" oninput="updateCertName()" />
+          </div>
+
+          <!-- Wadah 6 Soal Kuis -->
+          <div id="quiz-questions-container" class="mt-6 space-y-5">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Hasil Akhir & Piagam Penghargaan -->
+          <div id="quiz-result-panel" class="mt-8 hidden space-y-6">
+            <div id="certificate-print-area" class="rounded-3xl border-8 border-double border-amber-400 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-6 text-center shadow-2xl sm:p-10">
+              <div id="earned-stars-visual" class="text-4xl sm:text-5xl">⭐⭐⭐</div>
+              <p class="mt-2 text-xs font-extrabold uppercase tracking-widest text-sky-700">PIAGAM PENGHARGAAN BELAJAR</p>
+              <h3 class="mt-1 font-display text-2xl font-bold text-amber-900 sm:text-3xl">
+                Sahabat Rukun Kelas 2 SD Global Mandiri Patrol
+              </h3>
+              <p class="mt-3 text-sm font-semibold text-slate-600">Diberikan dengan bangga kepada:</p>
+              <p id="cert-name-output" class="mt-1 font-display text-2xl font-bold text-sky-800 underline decoration-amber-400 decoration-4 sm:text-3xl">
+                Siswa Hebat Kelas 2
+              </p>
+              <p class="mx-auto mt-3 max-w-xl text-sm font-semibold leading-relaxed text-slate-700">
+                Telah menyelesaikan pembelajaran <strong>Pendidikan Pancasila: Indahnya Persahabatan &amp; Hidup Rukun</strong> dengan nilai <strong id="cert-score-output" class="text-emerald-700">100</strong>. Teruslah menjadi anak yang penyayang, menghargai perbedaan, dan suka menolong!
+              </p>
+              <div class="mt-6 flex flex-wrap items-center justify-around gap-4 border-t border-amber-200 pt-4 text-xs font-bold text-slate-500">
+                <div>Patrol Lor, Indramayu<br/>SD Global Mandiri Patrol</div>
+                <div class="rounded-full bg-emerald-100 px-4 py-1.5 text-emerald-800">✅ Lulus Evaluasi Pancasila</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="window.print()" class="btn-bounce rounded-2xl bg-sky-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-sky-700">
+                🖨️ Cetak Piagam Penghargaan
+              </button>
+              <button onclick="resetEvaluationQuiz()" class="btn-bounce rounded-2xl border-2 border-purple-400 bg-white px-6 py-3 font-display text-base font-bold text-purple-800 hover:bg-purple-50">
+                🔄 Ulangi Kuis
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3C. BAGIAN PENUTUP: REFERENSI & PROFIL PENGEMBANG
+      ====================================================================== -->
+      <section id="sec-profil" class="hidden animate-pop space-y-6">
+        <div class="rounded-3xl border-4 border-teal-200 bg-white p-6 shadow-md sm:p-8">
+          <span class="rounded-full bg-teal-100 px-3 py-1 text-xs font-extrabold text-teal-800">BAGIAN PENUTUP • REFERENSI &amp; PROFIL</span>
+          <h2 class="mt-1 text-2xl font-bold text-teal-950 sm:text-3xl">Referensi Belajar &amp; Profil Pengembang</h2>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <!-- Kartu Profil Pengembang -->
+            <div class="rounded-3xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-white p-6">
+              <div class="flex items-center gap-4">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-3xl text-white shadow">
+                  👩‍🏫
+                </div>
+                <div>
+                  <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800">PENGEMBANG MEDIA</span>
+                  <h3 class="mt-1 text-xl font-bold text-sky-950">Guru Pendidikan Pancasila Kelas 2</h3>
+                  <p class="text-sm font-bold text-teal-700">SD Global Mandiri Patrol</p>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2 text-sm font-semibold text-slate-700">
+                <p>🏫 <strong>Instansi:</strong> SD Global Mandiri Patrol, Patrol Lor, Kabupaten Indramayu, Jawa Barat</p>
+                <p>📘 <strong>Mata Pelajaran:</strong> Pendidikan Pancasila (Fase A / Kelas II SD)</p>
+                <p>🎯 <strong>Tema Media:</strong> Indahnya Persahabatan &amp; Hidup Rukun</p>
+                <p>💡 <strong>Tujuan Pengembangan:</strong> Menghadirkan media pembelajaran interaktif berbasis cerita, simulasi sikap, dan audio narasi agar peserta didik kelas 2 SD mudah memahami serta mempraktikkan nilai-nilai Pancasila dalam pergaulan sehari-hari.</p>
+              </div>
+            </div>
+
+            <!-- Kartu Referensi & Aset -->
+            <div class="rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-2xl text-white">📚</span>
+                <h3 class="text-xl font-bold text-emerald-950">Daftar Referensi &amp; Sumber Aset</h3>
+              </div>
+
+              <ul class="mt-4 space-y-3 text-sm font-semibold text-slate-700">
+                <li class="rounded-xl bg-white p-3 shadow-sm">
+                  📖 <strong>Buku Siswa Pendidikan Pancasila untuk SD/MI Kelas II</strong> — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia (Kurikulum Merdeka).
+                </li>
+                <li class="rounded-xl bg-white p-3 shadow-sm">
+                  📘 <strong>Buku Panduan Guru Pendidikan Pancasila untuk SD/MI Kelas II</strong> — Badan Standar, Kurikulum, dan Asesmen Pendidikan (Kemendikbudristek).
+                </li>
+                <li class="rounded-xl bg-white p-3 shadow-sm">
+                  🎨 <strong>Aset Visual &amp; Grafis:</strong> Ilustrasi vektor SVG edukatif kustom ramah anak &amp; Tailwind CSS.
+                </li>
+                <li class="rounded-xl bg-white p-3 shadow-sm">
+                  🔊 <strong>Aset Audio &amp; Narasi:</strong> Web Audio API (efek suara interaktif) dan Web Speech Synthesis API Bahasa Indonesia (<code>id-ID</code>).
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-center">
+            <button onclick="navigateSection('menu')" class="btn-bounce rounded-2xl bg-sky-600 px-6 py-3 font-display text-base font-bold text-white shadow hover:bg-sky-700">
+              🏠 Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 border-t-2 border-sky-200 bg-white/85 py-5 text-center text-xs font-bold text-slate-500">
+      <p>Multimedia Pembelajaran Interaktif (MPI) Pendidikan Pancasila — Kelas 2 SD</p>
+      <p class="mt-0.5 text-sky-700">SD Global Mandiri Patrol • Patrol Lor, Indramayu</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: LOGIKA INTERAKTIF LENGKAP
+  ========================================================================== -->
+  <script>
+    // ==========================================
+    // 1. AUDIO SFX (WEB AUDIO API) & SPEECH SYNTHESIS (id-ID)
+    // ==========================================
+    let sfxEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'error') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(250, now);
+          osc.frequency.setValueAtTime(200, now + 0.14);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(480, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+      const label = document.querySelector('#sound-toggle-btn span:last-child');
+      if (label) label.textContent = sfxEnabled ? 'Suara Efek' : 'Suara Mati';
+    }
+
+    // Text-to-Speech Bahasa Indonesia
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) {
+        showToast('🗣️', 'Info Narasi', 'Browser ini tidak mendukung suara otomatis, silakan baca teks di layar ya.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.94; // Sedikit lebih pelan agar ramah anak kelas 2
+      utterance.pitch = 1.08;
+
+      const stopBtn = document.getElementById('btn-stop-speech');
+      if (stopBtn) stopBtn.classList.remove('hidden'), stopBtn.classList.add('flex');
+
+      utterance.onend = () => {
+        if (stopBtn) stopBtn.classList.add('hidden'), stopBtn.classList.remove('flex');
+        if (typeof onEndCallback === 'function') onEndCallback();
+      };
+      utterance.onerror = () => {
+        if (stopBtn) stopBtn.classList.add('hidden'), stopBtn.classList.remove('flex');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const stopBtn = document.getElementById('btn-stop-speech');
+      if (stopBtn) stopBtn.classList.add('hidden'), stopBtn.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 2. BINTANG, KONFETI, TOAST & NAVIGASI
+    // ==========================================
+    let stars = 0;
+    const starKeys = new Set();
+    const visitedSections = new Set();
+
+    function awardStar(key, count = 1) {
+      if (!starKeys.has(key)) {
+        starKeys.add(key);
+        stars += count;
+        document.getElementById('star-counter').textContent = stars;
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#f59e0b', '#0ea5e9', '#10b981', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    let toastTimeout;
+    function showToast(icon, title, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 3300);
+    }
+
+    function togglePetunjukModal(show) {
+      playSfx('click');
+      const modal = document.getElementById('modal-petunjuk');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function enterMainApp(targetSection) {
+      playSfx('success');
+      document.getElementById('splash-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      navigateSection(targetSection || 'menu');
+    }
+
+    function backToSplash() {
+      playSfx('click');
+      stopSpeech();
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('splash-screen').classList.remove('hidden');
+    }
+
+    const sectionIds = ['menu', 'tujuan', 'materi', 'aktivitas', 'rangkuman', 'kuis', 'profil'];
+    function navigateSection(secName) {
+      playSfx('click');
+      stopSpeech();
+      sectionIds.forEach(id => {
+        const secEl = document.getElementById('sec-' + id);
+        const navBtn = document.getElementById('nav-' + id);
+        if (id === secName) {
+          secEl.classList.remove('hidden');
+          navBtn.classList.add('bg-sky-600', 'text-white');
+          navBtn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          secEl.classList.add('hidden');
+          navBtn.classList.remove('bg-sky-600', 'text-white');
+          navBtn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+
+      if (secName !== 'menu') {
+        visitedSections.add(secName);
+        const badge = document.getElementById('badge-' + secName);
+        if (badge) {
+          badge.textContent = '✅ Sudah Dibuka';
+          badge.className = 'rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800';
+        }
+        document.getElementById('progress-text').textContent = `${visitedSections.size} / 6 Bagian`;
+        awardStar('visit-' + secName, 1);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. NARASI TUJUAN & RANGKUMAN
+    // ==========================================
+    function speakTujuan() {
+      speakText(
+        'Capaian dan Tujuan Pembelajaran Pendidikan Pancasila Kelas 2 SD Global Mandiri Patrol. ' +
+        'Hari ini kita akan belajar memahami pentingnya persahabatan, menunjukkan sikap saling menyayangi, ' +
+        'menghargai perbedaan teman, tolong-menolong, bekerja sama, dan hidup rukun di sekolah maupun kehidupan sehari-hari.'
+      );
+    }
+
+    function speakRangkuman() {
+      speakText(
+        'Rangkuman Pelajaran. Pertama, sahabat itu sangat berharga dan membuat belajar jadi gembira. ' +
+        'Kedua, saling menyayangi dengan kata-kata santun. Ketiga, menghargai perbedaan agama, suku, dan hobi. ' +
+        'Keempat, suka tolong-menolong. Kelima, bekerja sama saat piket kelas. Keenam, segera meminta maaf dan memaafkan agar hidup rukun.'
+      );
+    }
+
+    // ==========================================
+    // 4. BAGIAN ISI: 4 TOPIK MATERI INTERAKTIF
+    // ==========================================
+    const topicsData = [
+      {
+        title: '1. Pentingnya Persahabatan & Saling Menyayangi',
+        badge: 'Topik 1 dari 4',
+        text: 'Sahabat adalah teman dekat yang selalu ada saat senang maupun susah. Dengan memiliki sahabat, kita tidak merasa kesepian di sekolah. Kita menunjukkan rasa sayang kepada sahabat dengan berbicara lembut, berbagi cerita, tersenyum ramah, dan tidak pernah mengejek.',
+        points: ['Bermain bersama tanpa memilih-milih teman', 'Menyapa teman dengan ramah saat bertemu', 'Menghibur teman yang sedang bersedih'],
+        svg: `
+          <svg viewBox="0 0 320 220" class="h-auto w-full rounded-2xl bg-pink-100 p-2">
+            <circle cx="160" cy="45" r="22" fill="#f43f5e"/>
+            <path d="M150 45 L157 52 L172 38" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <rect x="65" y="120" width="50" height="65" rx="14" fill="#0284c7"/>
+            <circle cx="90" cy="92" r="26" fill="#fde68a"/>
+            <circle cx="82" cy="90" r="3" fill="#1e293b"/><circle cx="98" cy="90" r="3" fill="#1e293b"/>
+            <path d="M82 101 Q90 109 98 101" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="205" y="120" width="50" height="65" rx="14" fill="#ec4899"/>
+            <circle cx="230" cy="92" r="26" fill="#fed7aa"/>
+            <circle cx="222" cy="90" r="3" fill="#1e293b"/><circle cx="238" cy="90" r="3" fill="#1e293b"/>
+            <path d="M222 101 Q230 109 238 101" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M115 140 L205 140" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        title: '2. Menghargai Perbedaan di Kelas 2',
+        badge: 'Topik 2 dari 4',
+        text: 'Setiap anak diciptakan Tuhan dengan keunikan masing-masing. Ada teman yang suka membaca, ada yang suka sepak bola. Ada yang berbeda makanan kesukaan, asal daerah, maupun cara beribadah. Perbedaan itu indah seperti pelangi dan membuat persahabatan kita semakin kaya!',
+        points: ['Menghormati teman yang sedang beribadah', 'Tidak menertawakan logat daerah atau makanan teman', 'Tetap rukun walau berbeda permainan kesukaan'],
+        svg: `
+          <svg viewBox="0 0 320 220" class="h-auto w-full rounded-2xl bg-amber-100 p-2">
+            <path d="M40 160 A120 120 0 0 1 280 160" stroke="#ef4444" stroke-width="10" fill="none"/>
+            <path d="M55 160 A105 105 0 0 1 265 160" stroke="#f59e0b" stroke-width="10" fill="none"/>
+            <path d="M70 160 A90 90 0 0 1 250 160" stroke="#22c55e" stroke-width="10" fill="none"/>
+            <path d="M85 160 A75 75 0 0 1 235 160" stroke="#0284c7" stroke-width="10" fill="none"/>
+            <circle cx="115" cy="155" r="22" fill="#92400e"/>
+            <circle cx="160" cy="155" r="22" fill="#fed7aa"/>
+            <circle cx="205" cy="155" r="22" fill="#fde68a"/>
+            <text x="160" y="198" font-size="13" font-weight="bold" text-anchor="middle" fill="#78350f">Berbeda-beda Tetap Satu Jua</text>
+          </svg>
+        `
+      },
+      {
+        title: '3. Tolong-Menolong & Bekerja Sama',
+        badge: 'Topik 3 dari 4',
+        text: 'Tolong-menolong artinya membantu teman yang membutuhkan pertolongan tanpa mengharap imbalan. Misalnya meminjamkan pensil atau menolong teman yang terjatuh. Bekerja sama artinya mengerjakan tugas bersama-sama, seperti piket membersihkan kelas agar cepat selesai.',
+        points: ['Menolong teman jatuh dan mengantarnya ke UKS', 'Berbagi alat tulis dengan teman yang lupa membawa', 'Bekerja sama menyapu dan merapikan meja kelas'],
+        svg: `
+          <svg viewBox="0 0 320 220" class="h-auto w-full rounded-2xl bg-emerald-100 p-2">
+            <!-- Sapu & Papan Tulis -->
+            <rect x="65" y="30" width="190" height="75" rx="8" fill="#065f46" stroke="#92400e" stroke-width="5"/>
+            <text x="160" y="72" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">PIKET BERSAMA</text>
+            <!-- Dua Anak Bekerja Sama -->
+            <circle cx="115" cy="135" r="20" fill="#fed7aa"/>
+            <rect x="95" y="155" width="40" height="45" rx="10" fill="#0ea5e9"/>
+            <circle cx="205" cy="135" r="20" fill="#fde68a"/>
+            <rect x="185" y="155" width="40" height="45" rx="10" fill="#f59e0b"/>
+            <line x1="145" y1="120" x2="165" y2="200" stroke="#78350f" stroke-width="5"/>
+            <polygon points="155,195 178,195 182,210 151,210" fill="#eab308"/>
+          </svg>
+        `
+      },
+      {
+        title: '4. Hidup Rukun di Sekolah & Sehari-hari',
+        badge: 'Topik 4 dari 4',
+        text: 'Hidup rukun berarti hidup damai, akur, dan tidak bertengkar dengan teman. Jika tanpa sengaja melakukan kesalahan atau berselisih pendapat, anak yang hebat berani mengucapkan kata "Maaf" dan mau memaafkan temannya dengan hati lapang.',
+        points: ['Mengantre dengan tertib di kantin atau perpustakaan', 'Berani meminta maaf dan tulus memaafkan teman', 'Bermain sportif dan tidak curang saat lomba'],
+        svg: `
+          <svg viewBox="0 0 320 220" class="h-auto w-full rounded-2xl bg-sky-100 p-2">
+            <circle cx="160" cy="110" r="78" fill="#ffffff" stroke="#38bdf8" stroke-width="4"/>
+            <text x="160" y="82" font-size="14" font-weight="bold" text-anchor="middle" fill="#0369a1">3 KATA AJAIB RUKUN</text>
+            <rect x="95" y="95" width="130" height="24" rx="12" fill="#fef08a"/>
+            <text x="160" y="111" font-size="12" font-weight="bold" text-anchor="middle" fill="#854d0e">1. Tolong</text>
+            <rect x="95" y="124" width="130" height="24" rx="12" fill="#bbf7d0"/>
+            <text x="160" y="140" font-size="12" font-weight="bold" text-anchor="middle" fill="#166534">2. Terima Kasih</text>
+            <rect x="95" y="153" width="130" height="24" rx="12" fill="#fbcfe8"/>
+            <text x="160" y="169" font-size="12" font-weight="bold" text-anchor="middle" fill="#9d174d">3. Maaf</text>
+          </svg>
+        `
+      }
+    ];
+
+    let currentTopicIdx = 0;
+
+    function selectTopic(idx) {
+      currentTopicIdx = idx;
+      playSfx('click');
+      stopSpeech();
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('topic-btn-' + i);
+        if (i === idx) {
+          btn.className = 'topic-tab rounded-2xl border-2 border-sky-600 bg-sky-600 p-3 text-left text-xs font-extrabold text-white shadow sm:text-sm';
+        } else {
+          btn.className = 'topic-tab rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-left text-xs font-extrabold text-slate-700 hover:bg-sky-50 sm:text-sm';
+        }
+      }
+
+      const t = topicsData[idx];
+      const display = document.getElementById('topic-display');
+      display.innerHTML = `
+        <div class="md:col-span-5">${t.svg}</div>
+        <div class="space-y-3 md:col-span-7">
+          <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800">${t.badge}</span>
+          <h3 class="text-xl font-bold text-sky-950 sm:text-2xl">${t.title}</h3>
+          <p class="text-sm font-semibold leading-relaxed text-slate-700 sm:text-base">${t.text}</p>
+          <div class="rounded-2xl bg-white p-4 shadow-sm">
+            <p class="text-xs font-extrabold uppercase text-emerald-700">Contoh Sikap Baik:</p>
+            <ul class="mt-1.5 space-y-1 text-sm font-bold text-slate-700">
+              ${t.points.map(p => `<li>✅ ${p}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      awardStar('topic-' + idx, 1);
+    }
+
+    function readCurrentTopic() {
+      const t = topicsData[currentTopicIdx];
+      speakText(`${t.title}. ${t.text}. Contoh sikap baik: ${t.points.join('. ')}.`);
+    }
+
+    // ==========================================
+    // 5. SIMULASI VIDEO CERITA ANIMASI (4 ADEGAN)
+    // ==========================================
+    const storyScenes = [
+      {
+        subtitle: 'Adegan 1: Di kelas 2 SD Global Mandiri Patrol, Ibu Guru meminta siswa menggambar pemandangan indah. Namun, Bima tampak sedih karena kotak pensil warnanya tertinggal di rumah.',
+        svg: `
+          <svg viewBox="0 0 420 210" class="h-52 w-full max-w-lg">
+            <rect width="420" height="210" rx="16" fill="#fef3c7"/>
+            <rect x="40" y="130" width="340" height="55" rx="8" fill="#d97706"/>
+            <!-- Bima Sedih -->
+            <circle cx="145" cy="85" r="28" fill="#fde68a"/>
+            <circle cx="137" cy="82" r="3" fill="#1e293b"/><circle cx="153" cy="82" r="3" fill="#1e293b"/>
+            <path d="M137 98 Q145 90 153 98" stroke="#92400e" stroke-width="2.5" fill="none"/>
+            <rect x="118" y="113" width="54" height="35" rx="8" fill="#0284c7"/>
+            <!-- Kertas Kosong -->
+            <rect x="115" y="142" width="60" height="32" fill="#ffffff" stroke="#94a3b8"/>
+            <text x="275" y="95" font-size="13" font-weight="bold" fill="#92400e">"Yah, pensil warnaku ketinggalan..."</text>
+          </svg>
+        `
+      },
+      {
+        subtitle: 'Adegan 2: Sari yang duduk di sebelah Bima melihat Bima kebingungan. Dengan ramah, Sari menawarkan kotak pensil warnanya untuk dipakai bersama-sama.',
+        svg: `
+          <svg viewBox="0 0 420 210" class="h-52 w-full max-w-lg">
+            <rect width="420" height="210" rx="16" fill="#e0f2fe"/>
+            <rect x="40" y="130" width="340" height="55" rx="8" fill="#d97706"/>
+            <!-- Bima -->
+            <circle cx="130" cy="85" r="26" fill="#fde68a"/>
+            <rect x="105" y="111" width="50" height="35" rx="8" fill="#0284c7"/>
+            <!-- Sari Tersenyum -->
+            <circle cx="285" cy="85" r="26" fill="#fed7aa"/>
+            <path d="M277 94 Q285 102 293 94" stroke="#be185d" stroke-width="2.5" fill="none"/>
+            <rect x="260" y="111" width="50" height="35" rx="8" fill="#ec4899"/>
+            <!-- Kotak Pensil Warna -->
+            <rect x="185" y="138" width="50" height="28" rx="5" fill="#f43f5e"/>
+            <rect x="192" y="128" width="6" height="12" fill="#fde047"/>
+            <rect x="202" y="128" width="6" height="12" fill="#22c55e"/>
+            <rect x="212" y="128" width="6" height="12" fill="#3b82f6"/>
+            <text x="210" y="42" font-size="13" font-weight="bold" text-anchor="middle" fill="#0369a1">"Bima, pakai pensil warnaku bersama-sama ya!"</text>
+          </svg>
+        `
+      },
+      {
+        subtitle: 'Adegan 3: Bima mengucapkan terima kasih kepada Sari dengan santun. Mereka berdua mewarnai gambar dengan gembira dan saling memuji hasil karya masing-masing.',
+        svg: `
+          <svg viewBox="0 0 420 210" class="h-52 w-full max-w-lg">
+            <rect width="420" height="210" rx="16" fill="#dcfce7"/>
+            <rect x="40" y="130" width="340" height="55" rx="8" fill="#d97706"/>
+            <!-- Bima Senang -->
+            <circle cx="135" cy="85" r="26" fill="#fde68a"/>
+            <path d="M127 94 Q135 103 143 94" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+            <rect x="110" y="111" width="50" height="35" rx="8" fill="#0284c7"/>
+            <!-- Sari Senang -->
+            <circle cx="285" cy="85" r="26" fill="#fed7aa"/>
+            <path d="M277 94 Q285 103 293 94" stroke="#be185d" stroke-width="2.5" fill="none"/>
+            <rect x="260" y="111" width="50" height="35" rx="8" fill="#ec4899"/>
+            <text x="210" y="42" font-size="13" font-weight="bold" text-anchor="middle" fill="#166534">"Terima kasih banyak Sari, kamu sahabat terbaik!"</text>
+          </svg>
+        `
+      },
+      {
+        subtitle: 'Adegan 4: Pesan Moral — Tolong-menolong dan berbagi dengan teman membuat persahabatan semakin erat dan suasana kelas menjadi rukun!',
+        svg: `
+          <svg viewBox="0 0 420 210" class="h-52 w-full max-w-lg">
+            <rect width="420" height="210" rx="16" fill="#fef9c3"/>
+            <circle cx="210" cy="85" r="46" fill="#f43f5e"/>
+            <text x="210" y="82" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">INDAHNYA</text>
+            <text x="210" y="100" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">BERBAGI</text>
+            <text x="210" y="165" font-size="15" font-weight="bold" text-anchor="middle" fill="#854d0e">⭐⭐⭐⭐⭐ Sahabat Rukun SD Global Mandiri Patrol</text>
+          </svg>
+        `
+      }
+    ];
+
+    let currentScene = 0;
+    let isAutoPlaying = false;
+
+    function renderStoryScene(idx) {
+      currentScene = idx;
+      const sc = storyScenes[idx];
+      document.getElementById('story-stage').innerHTML = `<div class="animate-pop w-full flex justify-center">${sc.svg}</div>`;
+      document.getElementById('story-scene-badge').textContent = `Adegan ${idx + 1} / ${storyScenes.length}`;
+      document.getElementById('story-subtitle').textContent = sc.subtitle;
+    }
+
+    function nextStoryScene() {
+      playSfx('click');
+      const next = (currentScene + 1) % storyScenes.length;
+      renderStoryScene(next);
+      speakText(storyScenes[next].subtitle);
+    }
+
+    function playStoryVideo() {
+      isAutoPlaying = true;
+      currentScene = 0;
+      playSceneSequence(0);
+    }
+
+    function playSceneSequence(idx) {
+      if (!isAutoPlaying || idx >= storyScenes.length) {
+        isAutoPlaying = false;
+        awardStar('story-watched', 2);
+        return;
+      }
+      renderStoryScene(idx);
+      speakText(storyScenes[idx].subtitle, () => {
+        if (isAutoPlaying && idx + 1 < storyScenes.length) {
+          setTimeout(() => playSceneSequence(idx + 1), 600);
+        } else {
+          isAutoPlaying = false;
+          awardStar('story-watched', 2);
+          showToast('🎬', 'Cerita Selesai!', 'Kamu mendapat bintang karena menyimak cerita persahabatan!');
+        }
+      });
+    }
+
+    // ==========================================
+    // 6. AKTIVITAS 1: DRAG & DROP / KLIK PILAH SIKAP
+    // ==========================================
+    const sortItemsData = [
+      { id: 'c1', text: 'Menolong teman yang terjatuh di halaman', type: 'good', icon: '🤲' },
+      { id: 'c2', text: 'Mengejek logat bicara teman dari daerah lain', type: 'bad', icon: '🗣️' },
+      { id: 'c3', text: 'Bekerja sama menyapu kelas saat piket', type: 'good', icon: '🧹' },
+      { id: 'c4', text: 'Berebut mainan dan mendorong teman', type: 'bad', icon: '💢' },
+      { id: 'c5', text: 'Meminjamkan penghapus kepada teman', type: 'good', icon: '✏️' },
+      { id: 'c6', text: 'Meminta maaf setelah tidak sengaja menyenggol', type: 'good', icon: '🤝' }
+    ];
+
+    let selectedCardId = null;
+    let sortedCount = 0;
+
+    function initSortingGame() {
+      selectedCardId = null;
+      sortedCount = 0;
+      const pool = document.getElementById('sort-cards-pool');
+      document.getElementById('zone-good-items').innerHTML = '';
+      document.getElementById('zone-bad-items').innerHTML = '';
+      pool.innerHTML = '';
+
+      sortItemsData.forEach(item => {
+        const card = document.createElement('div');
+        card.id = item.id;
+        card.draggable = true;
+        card.ondragstart = (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          selectedCardId = item.id;
+        };
+        card.onclick = () => selectSortCard(item.id);
+        card.className = 'sort-card cursor-grab rounded-2xl border-2 border-sky-300 bg-white p-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-sky-500 active:cursor-grabbing';
+        card.innerHTML = `<span class="mr-1.5 text-lg">${item.icon}</span> ${item.text}`;
+        pool.appendChild(card);
+      });
+    }
+
+    function selectSortCard(id) {
+      playSfx('click');
+      selectedCardId = id;
+      document.querySelectorAll('.sort-card').forEach(el => {
+        el.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-50');
+      });
+      const target = document.getElementById(id);
+      if (target) target.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drop-zone-active');
+    }
+
+    function leaveDrop(e) {
+      e.currentTarget.classList.remove('drop-zone-active');
+    }
+
+    function handleDrop(e, zoneType) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-zone-active');
+      const cardId = e.dataTransfer.getData('text/plain') || selectedCardId;
+      if (cardId) processSortPlacement(cardId, zoneType);
+    }
+
+    function handleZoneClick(zoneType) {
+      if (selectedCardId) {
+        processSortPlacement(selectedCardId, zoneType);
+      } else {
+        showToast('👆', 'Pilih Kartu Dulu', 'Klik salah satu kartu sikap di atas, lalu klik kotak ini!');
+      }
+    }
+
+    function processSortPlacement(cardId, zoneType) {
+      const item = sortItemsData.find(i => i.id === cardId);
+      const cardEl = document.getElementById(cardId);
+      if (!item || !cardEl) return;
+
+      if (item.type === zoneType) {
+        playSfx('success');
+        cardEl.remove();
+        selectedCardId = null;
+        sortedCount++;
+
+        const badge = document.createElement('div');
+        badge.className = zoneType === 'good'
+          ? 'animate-pop rounded-xl bg-emerald-600 px-3 py-2 text-xs font-extrabold text-white shadow-sm'
+          : 'animate-pop rounded-xl bg-rose-600 px-3 py-2 text-xs font-extrabold text-white shadow-sm';
+        badge.textContent = `✅ ${item.icon} ${item.text}`;
+        document.getElementById(`zone-${zoneType}-items`).appendChild(badge);
+
+        if (sortedCount === sortItemsData.length) {
+          launchConfetti();
+          awardStar('sort-complete', 3);
+          showToast('🎉', 'Semua Kartu Terpilah!', 'Kamu sangat paham membedakan sikap rukun dan tidak rukun!');
+        } else {
+          showToast('⭐', 'Tepat Sekali!', 'Pilihanmu benar! Lanjutkan kartu berikutnya.');
+        }
+      } else {
+        playSfx('error');
+        showToast('🤔', 'Coba Pikirkan Lagi', 'Apakah sikap itu membuat teman senang atau sedih?');
+      }
+    }
+
+    function resetSortingGame() {
+      playSfx('click');
+      initSortingGame();
+    }
+
+    // ==========================================
+    // 7. AKTIVITAS 2: STUDI KASUS PETUALANGAN SEKOLAH
+    // ==========================================
+    const scenariosData = [
+      {
+        title: 'Kasus 1: Teman Terjatuh Saat Bermain di Halaman',
+        story: 'Saat jam istirahat di halaman SD Global Mandiri Patrol, Dani tersandung batu dan lututnya lecet. Apa tindakan terbaik yang akan kamu lakukan?',
+        options: [
+          { text: 'Segera menolong Dani berdiri dan mengantarnya ke ruang UKS.', correct: true, reply: 'Luar biasa! Menolong teman yang kesusahan adalah bukti sahabat sejati.' },
+          { text: 'Menertawakan Dani lalu lari meninggalkannya.', correct: false, reply: 'Oh tidak, menertawakan teman yang jatuh akan menyakiti hatinya.' }
+        ]
+      },
+      {
+        title: 'Kasus 2: Perbedaan Pilihan Permainan',
+        story: 'Kamu ingin bermain petak umpet, sedangkan Edo dan Siti ingin bermain lompat tali. Bagaimana cara menyikapinya agar tetap rukun?',
+        options: [
+          { text: 'Memaksa semua teman harus mengikuti keinginanmu saja.', correct: false, reply: 'Memaksakan kehendak bisa membuat teman-teman bertengkar.' },
+          { text: 'Berdiskusi dengan santun dan bermain bergantian secara adil.', correct: true, reply: 'Hebat! Bermusyawarah dan bergantian membuat semua teman merasa dihargai.' }
+        ]
+      },
+      {
+        title: 'Kasus 3: Tugas Kelompok Menggambar Peta Kelas',
+        story: 'Ibu Guru membagi kelompok piket dan menghias kelas. Teman satu kelompokmu ada yang belum paham cara menggunting kertas hias.',
+        options: [
+          { text: 'Mengajarinya dengan sabar dan membagi tugas agar selesai bersama.', correct: true, reply: 'Sempurna! Bekerja sama dan saling membantu membuat tugas cepat selesai.' },
+          { text: 'Memarahinya dan menyuruhnya duduk diam saja.', correct: false, reply: 'Dalam kerja kelompok, kita harus saling membantu bukan memarahi.' }
+        ]
+      }
+    ];
+
+    function switchActivity(num) {
+      playSfx('click');
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById('activity-panel-' + n);
+        const tab = document.getElementById('act-tab-' + n);
+        if (n === num) {
+          panel.classList.remove('hidden');
+          tab.className = 'rounded-2xl border-2 border-emerald-600 bg-emerald-600 p-3.5 text-left text-sm font-extrabold text-white shadow';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 text-left text-sm font-extrabold text-slate-700 hover:bg-emerald-50';
+        }
+      });
+    }
+
+    function loadScenario(idx) {
+      playSfx('click');
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById('scen-btn-' + i);
+        b.className = i === idx
+          ? 'rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-extrabold text-white'
+          : 'rounded-xl bg-white px-3 py-1.5 text-xs font-extrabold text-slate-700';
+      });
+
+      const s = scenariosData[idx];
+      const box = document.getElementById('scenario-container');
+      box.innerHTML = `
+        <h4 class="text-xl font-bold text-sky-950">${s.title}</h4>
+        <p class="mt-2 rounded-2xl bg-sky-100/70 p-4 text-sm font-bold leading-relaxed text-slate-800 sm:text-base">${s.story}</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          ${s.options.map((opt, oIdx) => `
+            <button onclick="chooseScenarioOption(${idx}, ${oIdx}, this)" class="rounded-2xl border-2 border-slate-200 bg-white p-4 text-left text-sm font-extrabold text-slate-700 shadow-sm transition hover:border-sky-500">
+              ${oIdx === 0 ? '🅰️' : '🅱️'} ${opt.text}
+            </button>
+          `).join('')}
+        </div>
+        <div id="scenario-feedback" class="mt-4 hidden rounded-2xl p-4 text-sm font-extrabold"></div>
+      `;
+    }
+
+    function chooseScenarioOption(sIdx, oIdx, btn) {
+      const opt = scenariosData[sIdx].options[oIdx];
+      const fb = document.getElementById('scenario-feedback');
+      fb.classList.remove('hidden');
+
+      if (opt.correct) {
+        playSfx('success');
+        launchConfetti();
+        awardStar('scenario-' + sIdx, 2);
+        btn.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-950');
+        fb.className = 'mt-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-4 text-sm font-extrabold text-emerald-900';
+        fb.textContent = '🌟 ' + opt.reply;
+      } else {
+        playSfx('error');
+        btn.classList.add('border-rose-400', 'bg-rose-50');
+        fb.className = 'mt-4 rounded-2xl border-2 border-rose-300 bg-rose-50 p-4 text-sm font-extrabold text-rose-900';
+        fb.textContent = '💡 ' + opt.reply;
+      }
+    }
+
+    // ==========================================
+    // 8. AKTIVITAS 3: POHON PERSAHABATAN
+    // ==========================================
+    let selectedLeaves = [];
+
+    function toggleLeaf(label, btn) {
+      playSfx('click');
+      if (selectedLeaves.includes(label)) {
+        selectedLeaves = selectedLeaves.filter(l => l !== label);
+        btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-700');
+        btn.classList.add('bg-emerald-50', 'text-emerald-900');
+      } else {
+        if (selectedLeaves.length >= 3) {
+          showToast('🍃', 'Sudah 3 Daun!', 'Kamu sudah memilih 3 daun kebaikan. Klik daun yang aktif jika ingin menggantinya.');
+          return;
+        }
+        selectedLeaves.push(label);
+        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700');
+        btn.classList.remove('bg-emerald-50', 'text-emerald-900');
+      }
+      renderTreeLeaves();
+    }
+
+    function renderTreeLeaves() {
+      document.getElementById('leaf-count').textContent = selectedLeaves.length;
+      for (let i = 0; i < 3; i++) {
+        const slot = document.getElementById('tree-slot-' + i);
+        const text = document.getElementById('tree-text-' + i);
+        if (selectedLeaves[i]) {
+          slot.setAttribute('opacity', '1');
+          text.textContent = selectedLeaves[i];
+        } else {
+          slot.setAttribute('opacity', '0.25');
+          text.textContent = 'Daun ' + (i + 1);
+        }
+      }
+
+      const flowers = document.getElementById('tree-flowers');
+      const pledgeCard = document.getElementById('pledge-card');
+      if (selectedLeaves.length === 3) {
+        flowers.classList.remove('hidden');
+        pledgeCard.classList.remove('hidden');
+        updateTreeCard();
+        playSfx('success');
+        launchConfetti();
+        awardStar('tree-complete', 3);
+        showToast('🌸', 'Pohon Persahabatan Berbunga!', 'Kartu Ikrar Persahabatanmu telah terbit!');
+      } else {
+        flowers.classList.add('hidden');
+        pledgeCard.classList.add('hidden');
+      }
+    }
+
+    function updateTreeCard() {
+      const nameVal = document.getElementById('tree-student-name').value.trim() || 'Siswa Kelas 2 SD Global Mandiri Patrol';
+      document.getElementById('pledge-name').textContent = nameVal;
+      document.getElementById('pledge-values').textContent = selectedLeaves.join(' • ');
+    }
+
+    // ==========================================
+    // 9. BAGIAN PENUTUP: KUIS EVALUASI (6 SOAL)
+    // ==========================================
+    const evaluationQuestions = [
+      {
+        q: '1. Memiliki banyak sahabat di sekolah membuat hati kita terasa...',
+        options: [
+          { icon: '😊', text: 'Gembira dan semangat belajar' },
+          { icon: '😢', text: 'Sedih dan kesepian' },
+          { icon: '😠', text: 'Mudah marah' }
+        ],
+        answer: 0,
+        explain: 'Sahabat membuat suasana belajar dan bermain menjadi gembira.'
+      },
+      {
+        q: '2. Teman sebangkumu berbeda daerah asal dan makanan kesukaan. Sikapmu sebaiknya...',
+        options: [
+          { icon: '🤭', text: 'Mengejek makanannya' },
+          { icon: '🌈', text: 'Menghargai dan tetap berteman baik' },
+          { icon: '🚫', text: 'Menjauhinya' }
+        ],
+        answer: 1,
+        explain: 'Perbedaan adalah kekayaan bangsa yang harus kita hormati.'
+      },
+      {
+        q: '3. Saat melihat teman jatuh di halaman sekolah, tindakan yang mencerminkan sikap tolong-menolong adalah...',
+        options: [
+          { icon: '🤲', text: 'Segera membantunya berdiri dan mengobati lukanya' },
+          { icon: '🏃', text: 'Pura-pura tidak melihat' },
+          { icon: '😂', text: 'Menertawakannya bersama-sama' }
+        ],
+        answer: 0,
+        explain: 'Menolong teman yang kesulitan adalah perbuatan terpuji sesuai sila kedua Pancasila.'
+      },
+      {
+        q: '4. Manfaat bekerja sama saat melaksanakan piket membersihkan kelas adalah...',
+        options: [
+          { icon: '⏳', text: 'Pekerjaan menjadi semakin lama' },
+          { icon: '🧹', text: 'Kelas cepat bersih dan pekerjaan terasa ringan' },
+          { icon: '💢', text: 'Membuat teman bertengkar' }
+        ],
+        answer: 1,
+        explain: 'Berat sama dipikul, ringan sama dijinjing: kerja sama mempercepat pekerjaan.'
+      },
+      {
+        q: '5. Jika tidak sengaja menyenggol buku teman hingga terjatuh, kata santun yang harus diucapkan adalah...',
+        options: [
+          { icon: '🙏', text: '"Maaf ya, aku tidak sengaja menjatuhkan bukumu."' },
+          { icon: '😤', text: '"Salahmu sendiri menaruh buku di sini!"' },
+          { icon: '😶', text: 'Diam saja lalu pergi' }
+        ],
+        answer: 0,
+        explain: 'Mengucapkan maaf dengan tulus menjaga kerukunan antar teman.'
+      },
+      {
+        q: '6. Manakah contoh perilaku hidup rukun di sekolah?',
+        options: [
+          { icon: '🤝', text: 'Bermain bersama dengan rukun dan berbagi bekal' },
+          { icon: '👊', text: 'Berebut kursi paling depan' },
+          { icon: '📢', text: 'Berteriak mengganggu teman yang sedang belajar' }
+        ],
+        answer: 0,
+        explain: 'Hidup rukun ditunjukkan dengan saling berbagi, bermain damai, dan menghormati teman.'
+      }
+    ];
+
+    let evalUserAnswers = {};
+
+    function renderEvaluationQuiz() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      evaluationQuestions.forEach((item, qIdx) => {
+        const answered = evalUserAnswers[qIdx] !== undefined;
+        const userChoice = evalUserAnswers[qIdx];
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let btnClass = 'border-slate-200 bg-white text-slate-700 hover:border-purple-400';
+          if (answered) {
+            if (oIdx === item.answer) {
+              btnClass = 'border-emerald-500 bg-emerald-100 text-emerald-950';
+            } else if (oIdx === userChoice) {
+              btnClass = 'border-rose-400 bg-rose-100 text-rose-900';
+            }
+          }
+          return `
+            <button onclick="answerEvalQuestion(${qIdx}, ${oIdx})" class="flex items-center gap-2.5 rounded-2xl border-2 p-3.5 text-left text-sm font-extrabold transition ${btnClass}">
+              <span class="text-2xl">${opt.icon}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (answered) {
+          const isRight = userChoice === item.answer;
+          feedbackHtml = `
+            <div class="mt-3 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:text-sm ${isRight ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}">
+              ${isRight ? '✅ Hebat, Jawabanmu Benar!' : '💡 Yuk Belajar Lagi:'} ${item.explain}
+            </div>
+          `;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'rounded-3xl border-2 border-slate-200 bg-slate-50/70 p-5';
+        card.innerHTML = `
+          <p class="text-base font-bold text-slate-900">${item.q}</p>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-3">${optionsHtml}</div>
+          ${feedbackHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerEvalQuestion(qIdx, oIdx) {
+      evalUserAnswers[qIdx] = oIdx;
+      const isRight = oIdx === evaluationQuestions[qIdx].answer;
+      if (isRight) {
+        playSfx('success');
+        awardStar('eval-' + qIdx, 2);
+      } else {
+        playSfx('error');
+      }
+      renderEvaluationQuiz();
+      updateEvaluationScore();
+    }
+
+    function updateEvaluationScore() {
+      let correct = 0;
+      evaluationQuestions.forEach((q, idx) => {
+        if (evalUserAnswers[idx] === q.answer) correct++;
+      });
+      const score = Math.round((correct / evaluationQuestions.length) * 100);
+      document.getElementById('eval-score').textContent = `${score} / 100`;
+
+      if (Object.keys(evalUserAnswers).length === evaluationQuestions.length) {
+        const resPanel = document.getElementById('quiz-result-panel');
+        resPanel.classList.remove('hidden');
+        document.getElementById('cert-score-output').textContent = score;
+        updateCertName();
+
+        const starVisual = document.getElementById('earned-stars-visual');
+        if (score >= 80) starVisual.textContent = '⭐⭐⭐';
+        else if (score >= 60) starVisual.textContent = '⭐⭐';
+        else starVisual.textContent = '⭐';
+
+        launchConfetti();
+        showToast('🏆', 'Kuis Selesai!', `Skor akhirmu ${score}! Piagam Sahabat Rukun sudah terbit di bawah.`);
+      }
+    }
+
+    function updateCertName() {
+      const val = document.getElementById('quiz-student-name').value.trim() || 'Siswa Hebat Kelas 2';
+      document.getElementById('cert-name-output').textContent = val;
+    }
+
+    function resetEvaluationQuiz() {
+      playSfx('click');
+      evalUserAnswers = {};
+      document.getElementById('eval-score').textContent = '0 / 100';
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      renderEvaluationQuiz();
+    }
+
+    // ==========================================
+    // 10. INISIALISASI SAAT HALAMAN SIAP
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      selectTopic(0);
+      renderStoryScene(0);
+      initSortingGame();
+      loadScenario(0);
+      renderEvaluationQuiz();
+    });
+  </script>
+</body>
+</html>
