@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indahnya Norma, Mengenal Usia Balig, dan Hijrah Nabi Muhammad SAW | SD Global Mandiri Patrol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #fefce8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .screen {
+      display: none;
+      animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-islami {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 4px 0 rgba(6, 78, 59, 0.22);
+    }
+    .btn-islami:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(6, 78, 59, 0.22);
+    }
+    /* Pola Geometris Islami Halus */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="flex flex-col pb-24">
+
+  <!-- ========================================================================= -->
+  <!-- HEADER ATAS IDENTITAS SEKOLAH & MATA PELAJARAN -->
+  <!-- ========================================================================= -->
+  <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white px-4 py-3 shadow-lg sticky top-0 z-40 border-b-4 border-amber-300">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 bg-amber-300 text-emerald-950 rounded-2xl flex items-center justify-center text-2xl shadow-md shrink-0">
+          🕌
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-bold tracking-wide leading-tight">
+            PAI &amp; Budi Pekerti Kelas IV <span class="hidden md:inline text-amber-200 text-xs font-semibold">• Kurikulum Merdeka (Fase B)</span>
+          </h1>
+          <p class="text-xs text-emerald-100 font-semibold">SD Global Mandiri Patrol • Indahnya Norma, Usia Balig &amp; Hijrah Nabi SAW</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="stageBadgeTop" class="hidden sm:inline-block bg-emerald-900/70 border border-emerald-400/40 text-amber-200 text-xs font-bold px-3 py-1 rounded-full">
+          Bagian Pendahuluan • Beranda
+        </span>
+        <button id="audioGlobalBtn" onclick="toggleGlobalSpeech()" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Suara: Aktif
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ======================================================================= -->
+    <!-- 1. BAGIAN PENDAHULUAN — HALAMAN SAMPUL (BERANDA) -->
+    <!-- ======================================================================= -->
+    <section id="berandaScreen" class="screen active bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-emerald-300">
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 islamic-pattern text-white px-6 py-10 sm:py-12 text-center relative overflow-hidden border-2 border-amber-300">
+        <div class="inline-flex items-center gap-2 bg-white text-emerald-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-md mb-4">
+          <span>🏫</span>
+          <span>SD GLOBAL MANDIRI PATROL</span>
+        </div>
+
+        <div class="text-xs sm:text-sm uppercase tracking-wider font-bold text-amber-200 mb-3">
+          Media Pembelajaran Interaktif • Pendidikan Agama Islam &amp; Budi Pekerti Kelas IV
+        </div>
+
+        <!-- Ilustrasi SVG Kubah Masjid & Bintang Islami -->
+        <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-5 bg-white/15 backdrop-blur-xs rounded-full p-3 shadow-xl border-4 border-amber-300 flex items-center justify-center">
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <!-- Bulan Sabit & Bintang -->
+            <path d="M126 30 A20 20 0 1 0 144 54 A15 15 0 1 1 126 30 Z" fill="#fde047" />
+            <polygon points="145,26 147,32 153,32 148,36 150,42 145,38 140,42 142,36 137,32 143,32" fill="#fde047" />
+            <!-- Kubah Masjid -->
+            <path d="M42 110 C42 68 90 46 90 46 C90 46 138 68 138 110 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" />
+            <line x1="90" y1="32" x2="90" y2="48" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+            <circle cx="90" cy="30" r="4" fill="#fde047" />
+            <!-- Badan Masjid & Pintu -->
+            <rect x="34" y="110" width="112" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="3.5" />
+            <path d="M76 152 L76 126 A14 14 0 0 1 104 126 L104 152 Z" fill="#047857" />
+            <circle cx="55" cy="130" r="7" fill="#34d399" />
+            <circle cx="125" cy="130" r="7" fill="#34d399" />
+          </svg>
+        </div>
+
+        <p class="text-sm sm:text-base font-bold text-amber-200 mb-1">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight mb-3 drop-shadow">
+          Indahnya Norma, Mengenal Usia Balig, dan Hijrah Nabi Muhammad SAW
+        </h2>
+        <p class="max-w-2xl mx-auto text-emerald-50 text-sm sm:text-base leading-relaxed mb-7">
+          Mari belajar menjadi anak saleh dan salehah yang taat aturan, siap menyambut masa balig dengan tanggung jawab, serta meneladani perjuangan hijrah Rasulullah SAW.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="playClick(); goScreen('petunjukScreen')" class="btn-islami bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:brightness-105 text-emerald-950 font-black text-base sm:text-lg px-7 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🚀</span>
+            <span>Mulai Belajar</span>
+          </button>
+          <button onclick="playClick(); goScreen('menuScreen')" class="btn-islami bg-white hover:bg-emerald-50 text-emerald-950 font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🧭</span>
+            <span>Langsung ke Menu Utama</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 2. BAGIAN PENDAHULUAN — PETUNJUK PENGGUNAAN -->
+    <!-- ======================================================================= -->
+    <section id="petunjukScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-teal-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Pendahuluan • Panduan Siswa
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">📖 Petunjuk Penggunaan Media</h2>
+        </div>
+        <button onclick="speakText('Petunjuk penggunaan media pembelajaran PAI dan Budi Pekerti. Gunakan tombol Beranda untuk kembali ke sampul, Menu Utama untuk memilih enam menu belajar, tombol Navigasi Sebelumnya dan Selanjutnya untuk berpindah materi, tombol Dengarkan Materi untuk mendengarkan narasi guru, serta menu Kuis untuk menguji pemahamanmu.')" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 mb-5">
+        Sebelum mulai belajar, perhatikan fungsi tombol navigasi yang tersedia di bagian bawah dan di dalam setiap halaman:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="text-2xl bg-white p-2.5 rounded-xl shadow-xs">🏠</span>
+          <div>
+            <h3 class="font-bold text-emerald-950 text-base">1. Tombol Beranda &amp; Menu Utama</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Gunakan <strong>Beranda</strong> untuk kembali ke halaman sampul, dan <strong>Menu Utama</strong> untuk memilih 6 kartu belajar utama.</p>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="text-2xl bg-white p-2.5 rounded-xl shadow-xs">◀️▶️</span>
+          <div>
+            <h3 class="font-bold text-sky-950 text-base">2. Tombol Navigasi (Sebelumnya &amp; Selanjutnya)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Terletak di bilah navigasi bawah untuk berpindah antar-materi secara runtut dan mudah.</p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="text-2xl bg-white p-2.5 rounded-xl shadow-xs">🔊</span>
+          <div>
+            <h3 class="font-bold text-amber-950 text-base">3. Tombol Dengarkan Materi</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Klik tombol <strong>Dengarkan Materi</strong> pada setiap bagian untuk menyimak pembacaan materi berbahasa Indonesia (<code>id-ID</code>).</p>
+          </div>
+        </div>
+
+        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="text-2xl bg-white p-2.5 rounded-xl shadow-xs">📝</span>
+          <div>
+            <h3 class="font-bold text-rose-950 text-base">4. Aktivitas Interaktif &amp; Kuis 10 Soal</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Uji sikapmu pada 3 studi kasus perilaku lalu kerjakan <strong>Kuis Pemahaman (10 Soal)</strong> untuk memperoleh nilai dan pembahasan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('berandaScreen')" class="btn-islami bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Beranda
+        </button>
+        <button onclick="playClick(); goScreen('tujuanScreen')" class="btn-islami bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lanjut ke Tujuan Pembelajaran ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 3. BAGIAN PENDAHULUAN — KOMPETENSI & TUJUAN PEMBELAJARAN -->
+    <!-- ======================================================================= -->
+    <section id="tujuanScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Pendahuluan • Kurikulum Merdeka Kelas IV
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🎯 Kompetensi &amp; Tujuan Pembelajaran</h2>
+        </div>
+        <button onclick="speakText('Tujuan Pembelajaran PAI dan Budi Pekerti Kelas empat SD Global Mandiri Patrol. Pertama, menjelaskan pengertian dan empat jenis norma beserta contohnya. Kedua, memahami pengertian dan tanda-tanda usia balig dengan santun. Ketiga, menyebutkan tanggung jawab setelah memasuki usia balig. Keempat, menceritakan kisah hijrah Nabi Muhammad Shallallahu Alaihi Wasallam ke Madinah serta meneladani akhlak mulianya.')" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <h3 class="text-lg font-bold text-emerald-950 mb-3">4 Tujuan Pembelajaran Utama:</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
+        <div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-2xl p-4">
+          <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">Tujuan 1</span>
+          <p class="text-sm font-bold text-slate-800">Menjelaskan pengertian norma serta membedakan 4 jenis norma (agama, kesusilaan, kesopanan, dan hukum) beserta contoh penerapannya di rumah, sekolah, dan masyarakat.</p>
+        </div>
+        <div class="bg-teal-50 border-l-4 border-teal-600 rounded-2xl p-4">
+          <span class="inline-block bg-teal-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">Tujuan 2</span>
+          <p class="text-sm font-bold text-slate-800">Memahami pengertian usia balig serta mengenali tanda-tanda balig pada laki-laki, perempuan, maupun ketentuan fikih dengan sikap santun dan menjaga privasi.</p>
+        </div>
+        <div class="bg-sky-50 border-l-4 border-sky-600 rounded-2xl p-4">
+          <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">Tujuan 3</span>
+          <p class="text-sm font-bold text-slate-800">Menyebutkan 5 tanggung jawab penting seorang muslim dan muslimah setelah memasuki usia balig (<em>mukalaf</em>).</p>
+        </div>
+        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4">
+          <span class="inline-block bg-amber-500 text-emerald-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">Tujuan 4</span>
+          <p class="text-sm font-bold text-slate-800">Menceritakan kembali latar belakang dan alur kisah hijrah Nabi Muhammad SAW ke Madinah serta meneladani persaudaraan Muhajirin dan Ansar.</p>
+        </div>
+      </div>
+
+      <!-- Penguatan Profil Karakter -->
+      <div class="bg-gradient-to-r from-emerald-50 to-amber-50 border-2 border-emerald-200 rounded-2xl p-5">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2.5">🌟 Penguatan Karakter Murid SD Global Mandiri Patrol:</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-white border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🤲 Religius</span>
+          <span class="bg-white border border-sky-300 text-sky-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">💎 Jujur</span>
+          <span class="bg-white border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">⏰ Disiplin</span>
+          <span class="bg-white border border-teal-300 text-teal-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🛡️ Tanggung Jawab</span>
+          <span class="bg-white border border-purple-300 text-purple-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🤝 Saling Menghargai</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-7 pt-4 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('petunjukScreen')" class="btn-islami bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Petunjuk Penggunaan
+        </button>
+        <button onclick="playClick(); goScreen('menuScreen')" class="btn-islami bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Masuk ke Menu Utama 🧭
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 4. PUSAT NAVIGASI — MENU UTAMA (6 KARTU AKSES CEPAT) -->
+    <!-- ======================================================================= -->
+    <section id="menuScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-200">
+      <div class="flex flex-wrap justify-between items-center gap-3 pb-5 border-b-2 border-slate-100">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            🧭 Pusat Navigasi Pembelajaran PAI &amp; BP Kelas IV
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Menu Utama Pembelajaran</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Pilih salah satu dari 6 menu di bawah ini untuk mempelajari materi dan berlatih.</p>
+        </div>
+        <button onclick="playClick(); goScreen('tujuanScreen')" class="btn-islami bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🎯 Lihat Tujuan Belajar
+        </button>
+      </div>
+
+      <!-- 6 Kartu Menu Utama -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+        <!-- Kartu 1 -->
+        <div onclick="playClick(); goScreen('materi1Screen')" class="group bg-gradient-to-b from-emerald-50 to-white border-3 border-emerald-300 hover:border-emerald-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Bagian Isi • Materi 1</span>
+            <span class="text-3xl">⚖️</span>
+          </div>
+          <h3 class="text-xl font-bold text-emerald-950 mb-1.5 group-hover:text-emerald-700">Norma dalam Kehidupan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Mengenal 4 jenis norma (agama, kesusilaan, kesopanan, hukum) beserta contoh di rumah, sekolah, dan masyarakat.
+          </p>
+          <span class="text-xs font-extrabold text-emerald-700">Buka Materi 1 ▶</span>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div onclick="playClick(); goScreen('materi2Screen')" class="group bg-gradient-to-b from-teal-50 to-white border-3 border-teal-300 hover:border-teal-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Bagian Isi • Materi 2</span>
+            <span class="text-3xl">🌱</span>
+          </div>
+          <h3 class="text-xl font-bold text-teal-950 mb-1.5 group-hover:text-teal-700">Mengenal Usia Balig</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Memahami pengertian balig, tanda-tanda balig secara santun, ketentuan fikih 15 tahun qamariah, &amp; tanggung jawabnya.
+          </p>
+          <span class="text-xs font-extrabold text-teal-700">Buka Materi 2 ▶</span>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div onclick="playClick(); goScreen('materi3Screen')" class="group bg-gradient-to-b from-amber-50 to-white border-3 border-amber-300 hover:border-amber-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-amber-500 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full">Bagian Isi • Materi 3</span>
+            <span class="text-3xl">🐪</span>
+          </div>
+          <h3 class="text-xl font-bold text-amber-950 mb-1.5 group-hover:text-amber-700">Hijrah ke Madinah</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Menyimak latar belakang, 5 alur kisah hijrah Nabi Muhammad SAW bersama Abu Bakar Ash-Shiddiq, serta teladannya.
+          </p>
+          <span class="text-xs font-extrabold text-amber-800">Buka Materi 3 ▶</span>
+        </div>
+
+        <!-- Kartu 4 -->
+        <div onclick="playClick(); goScreen('aktivitasScreen')" class="group bg-gradient-to-b from-sky-50 to-white border-3 border-sky-300 hover:border-sky-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Latihan Sikap</span>
+            <span class="text-3xl">🤝</span>
+          </div>
+          <h3 class="text-xl font-bold text-sky-950 mb-1.5 group-hover:text-sky-700">Aktivitas Interaktif</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Latihan <em>Pilih Sikap yang Tepat!</em> pada 3 studi kasus perilaku sehari-hari lengkap dengan umpan balik langsung.
+          </p>
+          <span class="text-xs font-extrabold text-sky-700">Mulai Aktivitas ▶</span>
+        </div>
+
+        <!-- Kartu 5 -->
+        <div onclick="playClick(); goScreen('kuisScreen')" class="group bg-gradient-to-b from-rose-50 to-white border-3 border-rose-300 hover:border-rose-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Evaluasi • 10 Soal</span>
+            <span class="text-3xl">🏆</span>
+          </div>
+          <h3 class="text-xl font-bold text-rose-950 mb-1.5 group-hover:text-rose-700">Evaluasi (Kuis 10 Soal)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Kerjakan 10 soal pilihan ganda seputar norma, usia balig, dan hijrah Nabi Muhammad SAW lengkap dengan skor &amp; pembahasan.
+          </p>
+          <span class="text-xs font-extrabold text-rose-700">Buka Kuis Pemahaman ▶</span>
+        </div>
+
+        <!-- Kartu 6 -->
+        <div onclick="playClick(); goScreen('penutupScreen')" class="group bg-gradient-to-b from-purple-50 to-white border-3 border-purple-300 hover:border-purple-600 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Bagian Penutup</span>
+            <span class="text-3xl">📚</span>
+          </div>
+          <h3 class="text-xl font-bold text-purple-950 mb-1.5 group-hover:text-purple-700">Rangkuman &amp; Referensi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Membaca 4 poin rangkuman, refleksi diri, rujukan QS. Al-Hasyr ayat 9 &amp; Buku PAI Kelas IV, serta profil pengembang.
+          </p>
+          <span class="text-xs font-extrabold text-purple-700">Buka Penutup ▶</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 5. BAGIAN ISI — MATERI 1: NORMA DALAM KEHIDUPAN SEHARI-HARI -->
+    <!-- ======================================================================= -->
+    <section id="materi1Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Isi • Materi 1
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">⚖️ Norma dalam Kehidupan Sehari-hari</h2>
+        </div>
+        <button onclick="speakMateri1()" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <!-- Pengertian Norma -->
+      <div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-emerald-950 mb-1">Apa Itu Norma?</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong>Norma</strong> adalah aturan atau pedoman perilaku yang disepakati bersama dalam kehidupan agar tercipta ketertiban, kedamaian, dan saling menghormati antar-sesama manusia.
+        </p>
+      </div>
+
+      <!-- 4 Jenis Norma (Tab / Kartu Interaktif) -->
+      <h3 class="text-lg font-bold text-slate-900 mb-3">4 Jenis Norma dalam Kehidupan:</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-2xl">🕌</span>
+            <h4 class="font-bold text-emerald-950 text-base">1. Norma Agama</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Aturan hidup yang bersumber dari wahyu Allah SWT dan ajaran agama. Contoh: melaksanakan salat lima waktu, berpuasa Ramadan, berkata jujur, dan berbakti kepada orang tua.
+          </p>
+        </div>
+
+        <div class="bg-sky-50/70 border-2 border-sky-300 rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-2xl">💖</span>
+            <h4 class="font-bold text-sky-950 text-base">2. Norma Kesusilaan</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Aturan perilaku yang bersumber dari hati nurani manusia tentang baik dan buruk. Contoh: tidak menyontek saat ulangan, meminta maaf jika bersalah, dan menolong teman yang kesulitan.
+          </p>
+        </div>
+
+        <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-2xl">🙏</span>
+            <h4 class="font-bold text-amber-950 text-base">3. Norma Kesopanan</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Aturan pergaulan yang tumbuh dalam kebiasaan masyarakat agar saling menghargai. Contoh: mengucapkan salam saat bertamu, berbicara lembut kepada guru, dan antre dengan tertib.
+          </p>
+        </div>
+
+        <div class="bg-indigo-50/70 border-2 border-indigo-300 rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-2xl">🏛️</span>
+            <h4 class="font-bold text-indigo-950 text-base">4. Norma Hukum</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Peraturan tertulis yang dibuat oleh lembaga negara/sekolah dan bersifat mengikat serta memiliki sanksi tegas. Contoh: memakai helm saat berkendara, menaati rambu lalu lintas, dan mematuhi tata tertib sekolah.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contoh Penerapan di 3 Lingkungan (Interaktif) -->
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">🏘️ Contoh Penerapan Norma di Berbagai Lingkungan:</h3>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button id="envBtn0" onclick="playClick(); setNormEnv(0)" class="btn-islami bg-emerald-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">🏠 Di Lingkungan Rumah</button>
+          <button id="envBtn1" onclick="playClick(); setNormEnv(1)" class="bg-white border border-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">🏫 Di Lingkungan Sekolah</button>
+          <button id="envBtn2" onclick="playClick(); setNormEnv(2)" class="bg-white border border-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">🌳 Di Lingkungan Masyarakat</button>
+        </div>
+        <div id="normEnvContent" class="bg-white border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 6. BAGIAN ISI — MATERI 2: MENGENAL USIA BALIG -->
+    <!-- ======================================================================= -->
+    <section id="materi2Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-teal-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Isi • Materi 2
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🌱 Mengenal Usia Balig</h2>
+        </div>
+        <button onclick="speakMateri2()" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <!-- Pengertian Balig dengan Bahasa Santun -->
+      <div class="bg-teal-50 border-l-4 border-teal-600 rounded-2xl p-5 mb-5">
+        <h3 class="text-lg font-bold text-teal-950 mb-1">Pengertian Balig</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Secara bahasa, <strong>balig</strong> berarti <em>sampai</em>. Menurut istilah syariat Islam, <strong>balig</strong> adalah kedewasaan seseorang yang menandai bahwa ia telah menjadi <strong>mukalaf</strong> (orang yang mulai dibebani kewajiban menjalankan perintah agama dan menjauhi larangan-Nya).
+        </p>
+      </div>
+
+      <!-- Catatan Santun & Menjaga Privasi -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6 flex items-start gap-3">
+        <span class="text-2xl">🛡️</span>
+        <p class="text-xs sm:text-sm font-semibold text-amber-950 leading-relaxed">
+          <strong>Adab Menjaga Privasi:</strong> Pertumbuhan menuju usia balig adalah anugerah Allah SWT yang alami. Kita wajib menjaga kebersihan diri, berpakaian sopan menutup aurat, dan menghormati privasi teman tanpa mengejek perubahan tubuh atau suara teman.
+        </p>
+      </div>
+
+      <!-- Tanda-Tanda Balig (3 Kategori) -->
+      <h3 class="text-lg font-bold text-slate-900 mb-3">Tanda-Tanda Usia Balig Menurut Ilmu Fikih &amp; Biologi:</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+          <div class="text-2xl mb-1.5">👦</div>
+          <h4 class="font-bold text-sky-950 text-base mb-1">1. Tanda pada Anak Laki-laki</h4>
+          <ul class="list-disc pl-4 text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Mengalami mimpi basah (<em>ihtilam</em>).</li>
+            <li>Perubahan fisik alami: suara menjadi lebih berat/membesar, tumbuh jakun, serta tubuh bertambah tinggi dan bidang.</li>
+          </ul>
+        </div>
+
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <div class="text-2xl mb-1.5">👧</div>
+          <h4 class="font-bold text-rose-950 text-base mb-1">2. Tanda pada Anak Perempuan</h4>
+          <ul class="list-disc pl-4 text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Mengalami haid (menstruasi) pertama kali.</li>
+            <li>Perubahan fisik alami: pinggul dan dada mulai berkembang secara wajar serta suara menjadi lebih lembut.</li>
+          </ul>
+        </div>
+
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+          <div class="text-2xl mb-1.5">📅</div>
+          <h4 class="font-bold text-emerald-950 text-base mb-1">3. Ketentuan Usia Fikih</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Apabila belum mengalami tanda biologis di atas, maka menurut ilmu fikih seseorang tetap dianggap telah memasuki usia balig ketika genap berusia <strong>15 tahun qamariah</strong> (tahun Hijriah).
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Tanggung Jawab Setelah Balig -->
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">✅ 5 Tanggung Jawab Utama Setelah Memasuki Usia Balig:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-bold text-slate-800">1️⃣ Mendirikan salat fardu lima waktu dengan tertib.</div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-bold text-slate-800">2️⃣ Menjalankan ibadah puasa wajib di bulan Ramadan.</div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-bold text-slate-800">3️⃣ Menutup aurat sesuai ketentuan syariat Islam.</div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-bold text-slate-800">4️⃣ Menjaga kesucian diri (bersuci/mandi wajib saat berhadas besar).</div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-bold text-slate-800 sm:col-span-2 lg:col-span-2">5️⃣ Menjaga akhlak mulia, berbakti kepada orang tua, serta bertanggung jawab atas setiap ucapan dan perbuatan.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 7. BAGIAN ISI — MATERI 3: HIJRAH NABI MUHAMMAD SAW KE MADINAH -->
+    <!-- ======================================================================= -->
+    <section id="materi3Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Isi • Materi 3
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🐪 Hijrah Nabi Muhammad SAW ke Madinah</h2>
+        </div>
+        <button onclick="speakMateri3()" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <!-- Latar Belakang Hijrah -->
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-5 mb-5">
+        <h3 class="text-lg font-bold text-amber-950 mb-1">Latar Belakang Hijrah ke Madinah</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong>Hijrah</strong> adalah peristiwa perpindahan Nabi Muhammad SAW bersama para sahabat dari kota <strong>Makkah</strong> menuju kota <strong>Yatsrib (Madinah)</strong> atas perintah Allah SWT. Hijrah dilakukan karena dakwah Islam di Makkah mendapat tekanan keras dari kaum kafir Quraisy, sementara penduduk Yatsrib menyambut hangat ajaran Islam melalui <em>Baiat Aqabah</em>.
+        </p>
+      </div>
+
+      <!-- 5 Alur Kisah Interaktif -->
+      <h3 class="text-lg font-bold text-slate-900 mb-3">5 Alur Kisah Perjalanan Hijrah Nabi Muhammad SAW:</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
+        <button id="hijrahStepBtn0" onclick="playClick(); setHijrahStep(0)" class="btn-islami bg-amber-400 text-emerald-950 font-extrabold py-2.5 px-2 rounded-xl text-xs cursor-pointer">1. Persiapan</button>
+        <button id="hijrahStepBtn1" onclick="playClick(); setHijrahStep(1)" class="bg-slate-100 text-slate-700 font-bold py-2.5 px-2 rounded-xl text-xs cursor-pointer">2. Abu Bakar</button>
+        <button id="hijrahStepBtn2" onclick="playClick(); setHijrahStep(2)" class="bg-slate-100 text-slate-700 font-bold py-2.5 px-2 rounded-xl text-xs cursor-pointer">3. Gua Tsur</button>
+        <button id="hijrahStepBtn3" onclick="playClick(); setHijrahStep(3)" class="bg-slate-100 text-slate-700 font-bold py-2.5 px-2 rounded-xl text-xs cursor-pointer">4. Tiba di Madinah</button>
+        <button id="hijrahStepBtn4" onclick="playClick(); setHijrahStep(4)" class="bg-slate-100 text-slate-700 font-bold py-2.5 px-2 rounded-xl text-xs col-span-2 sm:col-span-1 cursor-pointer">5. Masyarakat Baru</button>
+      </div>
+
+      <div id="hijrahStageCard" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 rounded-2xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <span id="hijrahIcon" class="text-3xl bg-white p-2 rounded-xl shadow-xs">🌙</span>
+          <h4 id="hijrahTitle" class="text-lg font-bold text-amber-950"></h4>
+        </div>
+        <p id="hijrahDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+      </div>
+
+      <!-- 4 Teladan Hijrah dalam Kehidupan Sehari-hari -->
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5">
+        <h3 class="text-lg font-bold text-emerald-950 mb-3">🌟 4 Teladan Hijrah dalam Kehidupan Sehari-hari:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+            <strong class="text-emerald-800">1. Berhijrah Menuju Kebaikan:</strong> Meninggalkan sifat malas dan perilaku buruk menuju sikap rajin belajar, jujur, dan disiplin.
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+            <strong class="text-emerald-800">2. Ikhtiar dan Tawakal:</strong> Merencanakan tugas dengan sungguh-sungguh lalu berserah diri memohon pertolongan Allah SWT.
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+            <strong class="text-emerald-800">3. Persaudaraan dan Tolong-menolong:</strong> Meneladani persaudaraan tulus kaum Muhajirin dan Ansar dengan berbagi kepada sesama.
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+            <strong class="text-emerald-800">4. Hidup Rukun dalam Keberagaman:</strong> Menghormati teman dan tetangga meskipun berbeda suku maupun latar belakang.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 8. AKTIVITAS INTERAKTIF: PILIH SIKAP YANG TEPAT! (3 STUDI KASUS) -->
+    <!-- ======================================================================= -->
+    <section id="aktivitasScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-sky-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Latihan Penerapan Sikap • 3 Studi Kasus
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🤝 Aktivitas Interaktif: Pilih Sikap yang Tepat!</h2>
+        </div>
+        <button onclick="speakText('Aktivitas interaktif pilih sikap yang tepat. Bacalah tiga studi kasus perilaku berikut, pilih sikap terbaik pada setiap nomor, lalu klik tombol Periksa Jawaban.')" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 mb-5">
+        Bacalah ketiga peristiwa di bawah ini dengan saksama, pilih satu sikap paling tepat untuk setiap kasus, kemudian klik tombol <strong>Periksa Jawaban</strong>!
+      </p>
+
+      <div id="attitudeCasesContainer" class="space-y-4"></div>
+
+      <div id="attitudeSummaryBanner" class="hidden mt-5 p-4 rounded-2xl text-sm sm:text-base font-bold"></div>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button onclick="checkAttitudeCases()" class="btn-islami bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl text-sm sm:text-base cursor-pointer">
+          ✅ Periksa Jawaban
+        </button>
+        <button onclick="playClick(); resetAttitudeCases()" class="btn-islami bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl text-sm sm:text-base cursor-pointer">
+          🔄 Ulangi
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 9. EVALUASI — KUIS PEMAHAMAN (10 SOAL PILIHAN GANDA) -->
+    <!-- ======================================================================= -->
+    <section id="kuisScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-rose-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <span class="inline-block bg-rose-100 text-rose-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Evaluasi Pembelajaran • 10 Soal Pilihan Ganda
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🏆 Kuis Pemahaman PAI &amp; Budi Pekerti</h2>
+        </div>
+        <div class="bg-amber-100 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl">
+          Progres Dijawab: <span id="quizAnsweredCounter">0</span> / 10 Soal
+        </div>
+      </div>
+
+      <!-- Input Nama Siswa -->
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center gap-3">
+        <label class="font-bold text-slate-800 text-sm shrink-0">Nama Lengkap Siswa:</label>
+        <input type="text" id="paiStudentName" placeholder="Tulis nama lengkapmu di sini..." class="flex-1 p-2.5 border-2 border-slate-300 focus:border-emerald-600 focus:outline-none rounded-xl text-sm bg-white">
+      </div>
+
+      <!-- Daftar 10 Soal Pilihan Ganda -->
+      <div id="quiz10ListContainer" class="space-y-4"></div>
+
+      <!-- Tombol Nilai Kuis & Ulangi -->
+      <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="gradePaiQuiz10()" class="btn-islami bg-rose-600 hover:bg-rose-700 text-white font-black px-7 py-3.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+          📊 Nilai Kuis
+        </button>
+        <button onclick="playClick(); renderPaiQuiz10()" class="btn-islami bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3.5 rounded-2xl text-sm cursor-pointer">
+          🔄 Reset Jawaban Kuis
+        </button>
+      </div>
+
+      <!-- Panel Hasil Nilai Akhir -->
+      <div id="quiz10ResultBox" class="hidden mt-6 rounded-3xl bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 text-white p-6 sm:p-8 border-4 border-amber-300 text-center">
+        <div class="text-4xl mb-1">🌟</div>
+        <h3 id="quiz10StudentTitle" class="text-2xl sm:text-3xl font-bold text-amber-300">Hasil Evaluasi Siswa</h3>
+        <p id="quiz10Predicate" class="text-sm sm:text-base font-bold text-emerald-100 mt-1 mb-4">Predikat: Mumtaz (Sangat Baik)</p>
+        <div class="flex justify-center gap-4 flex-wrap">
+          <div class="bg-white/15 border-2 border-amber-300 rounded-2xl px-6 py-3">
+            <small class="text-amber-200 font-bold block">NILAI AKHIR</small>
+            <div id="quiz10ScoreVal" class="text-3xl sm:text-4xl font-black">100</div>
+          </div>
+          <div class="bg-white/15 border-2 border-emerald-300 rounded-2xl px-6 py-3">
+            <small class="text-emerald-200 font-bold block">BENAR</small>
+            <div id="quiz10RightVal" class="text-3xl sm:text-4xl font-black text-emerald-300">10</div>
+          </div>
+          <div class="bg-white/15 border-2 border-rose-300 rounded-2xl px-6 py-3">
+            <small class="text-rose-200 font-bold block">SALAH</small>
+            <div id="quiz10WrongVal" class="text-3xl sm:text-4xl font-black text-rose-300">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 10. BAGIAN PENUTUP — RANGKUMAN, REFLEKSI, REFERENSI & PROFIL PENGEMBANG -->
+    <!-- ======================================================================= -->
+    <section id="penutupScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-purple-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-purple-100 text-purple-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Bagian Penutup • Kesimpulan &amp; Sumber Belajar
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">📚 Rangkuman, Refleksi, Referensi &amp; Profil</h2>
+        </div>
+        <button onclick="speakPenutup()" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Dengarkan Materi
+        </button>
+      </div>
+
+      <!-- 4 Poin Rangkuman -->
+      <h3 class="text-lg font-bold text-emerald-950 mb-3">📝 4 Poin Rangkuman Pembelajaran:</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-xs sm:text-sm text-slate-800">
+          <strong>1. Norma Hidup Tertib:</strong> Norma agama, kesusilaan, kesopanan, dan hukum menjadi pedoman agar kehidupan di rumah, sekolah, dan masyarakat berjalan damai.
+        </div>
+        <div class="bg-teal-50 border border-teal-300 rounded-2xl p-4 text-xs sm:text-sm text-slate-800">
+          <strong>2. Kedewasaan Usia Balig:</strong> Tanda balig ditandai oleh mimpi basah (laki-laki), haid (perempuan), atau genap berusia 15 tahun qamariah dalam fikih.
+        </div>
+        <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-xs sm:text-sm text-slate-800">
+          <strong>3. Kewajiban Mukalaf:</strong> Anak yang sudah balig wajib menjalankan salat lima waktu, puasa Ramadan, menutup aurat, dan menjaga akhlak terpuji.
+        </div>
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-slate-800">
+          <strong>4. Hikmah Hijrah Nabi SAW:</strong> Hijrah ke Madinah mengajarkan keteguhan iman, kesetiaan sahabat seperti Abu Bakar Ash-Shiddiq, serta indahnya persaudaraan Muhajirin dan Ansar.
+        </div>
+      </div>
+
+      <!-- Pertanyaan Refleksi Diri -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-amber-950 mb-2">🪞 Pertanyaan Refleksi Diri:</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-800 font-semibold">
+          <li>Norma apa yang sudah kamu patuhi hari ini di rumah maupun di SD Global Mandiri Patrol?</li>
+          <li>Kebiasaan ibadah dan sikap mandiri apa yang akan kamu tingkatkan untuk mempersiapkan diri menuju usia balig?</li>
+          <li>Sikap terpuji apa dari kaum Muhajirin dan Ansar yang dapat kamu praktikkan kepada teman sekelasmu?</li>
+        </ul>
+      </div>
+
+      <!-- Referensi Belajar -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-2">📖 Referensi Belajar:</h3>
+        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <li>Al-Qur'an dan Terjemahannya, <strong>QS. Al-Hasyr [59]: 9</strong> tentang keutamaan kaum Ansar yang mencintai dan mengutamakan kaum Muhajirin yang berhijrah. Kementerian Agama Republik Indonesia.</li>
+          <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Buku Panduan Guru &amp; Buku Siswa Pendidikan Agama Islam dan Budi Pekerti untuk SD Kelas IV</em> (Ahmad Faozan dan Jamaluddin). Jakarta: Pusat Perbukuan BSKAP Kemendikbudristek.</li>
+        </ol>
+      </div>
+
+      <!-- Profil Pengembang -->
+      <div class="bg-gradient-to-r from-emerald-50 to-purple-50 border-2 border-purple-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+        <div class="w-16 h-16 bg-emerald-700 text-white rounded-2xl flex items-center justify-center text-3xl shadow-md shrink-0">
+          👩‍🏫
+        </div>
+        <div class="text-center sm:text-left">
+          <h3 class="text-lg font-bold text-slate-900">Guru PAI SD Global Mandiri Patrol</h3>
+          <p class="text-xs sm:text-sm font-extrabold text-emerald-700 mb-1">Pengembang Media Pembelajaran Interaktif PAI &amp; Budi Pekerti Kelas IV</p>
+          <p class="text-xs text-slate-600">Disusun sesuai Capaian Pembelajaran Kurikulum Merdeka (Fase B) untuk mendukung pembelajaran interaktif di SD Global Mandiri Patrol.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- BILAH NAVIGASI BAWAH LENGKAP (BOTTOM NAVIGATION BAR) -->
+  <!-- ========================================================================= -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t-4 border-emerald-500 shadow-2xl px-3 py-2.5 z-40">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <button id="navPrevBtn" onclick="playClick(); stepScreen(-1)" class="btn-islami bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+        ◀️ Sebelumnya
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="playClick(); goScreen('berandaScreen')" class="btn-islami bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-extrabold px-3 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🏠 Beranda
+        </button>
+        <button onclick="playClick(); goScreen('menuScreen')" class="btn-islami bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🧭 Menu Utama
+        </button>
+        <button onclick="playClick(); goScreen('kuisScreen')" class="btn-islami bg-rose-100 hover:bg-rose-200 text-rose-950 font-extrabold px-3 py-2 rounded-xl text-xs sm:text-sm hidden sm:inline-block cursor-pointer">
+          🏆 Kuis
+        </button>
+      </div>
+
+      <button id="navNextBtn" onclick="playClick(); stepScreen(1)" class="btn-islami bg-amber-300 hover:bg-amber-400 text-emerald-950 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+        Selanjutnya ▶️
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. EFEK SUARA KLIK & UMPAN BALIK (WEB AUDIO API TANPA URL EKSTERNAL)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playClick() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(560, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } catch (e) {}
+    }
+
+    function playSuccessTone() {
+      try {
+        const ctx = getAudioCtx();
+        const freqs = [523.25, 659.25, 783.99, 1046.5];
+        freqs.forEach((f, idx) => {
+          const now = ctx.currentTime + idx * 0.08;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. WEB SPEECH API EKSPLISIT BAHASA INDONESIA (id-ID)
+    // =========================================================================
+    let speechEnabled = true;
+    let idVoice = null;
+
+    function detectIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      idVoice =
+        voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+        voices.find(v => v.name.toLowerCase().includes('indonesia')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      detectIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = detectIndonesianVoice;
+    }
+
+    function toggleGlobalSpeech() {
+      speechEnabled = !speechEnabled;
+      const btn = document.getElementById('audioGlobalBtn');
+      if (speechEnabled) {
+        btn.textContent = '🔊 Suara: Aktif';
+        speakText('Narasi suara Bahasa Indonesia diaktifkan.');
+      } else {
+        btn.textContent = '🔇 Suara: Nonaktif';
+        cancelSpeech();
+      }
+    }
+
+    function cancelSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakText(text) {
+      if (!speechEnabled || !('speechSynthesis' in window)) return;
+      cancelSpeech();
+      if (!idVoice) detectIndonesianVoice();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      if (idVoice) u.voice = idVoice;
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI STRUKTUR PEDAGOGIS (PENDAHULUAN - ISI - PENUTUP)
+    // =========================================================================
+    const screenSequence = [
+      { id: 'berandaScreen', label: 'Bagian Pendahuluan • Beranda' },
+      { id: 'petunjukScreen', label: 'Bagian Pendahuluan • Petunjuk Penggunaan' },
+      { id: 'tujuanScreen', label: 'Bagian Pendahuluan • Tujuan Pembelajaran' },
+      { id: 'menuScreen', label: 'Pusat Navigasi • Menu Utama' },
+      { id: 'materi1Screen', label: 'Bagian Isi • Materi 1: Norma' },
+      { id: 'materi2Screen', label: 'Bagian Isi • Materi 2: Usia Balig' },
+      { id: 'materi3Screen', label: 'Bagian Isi • Materi 3: Hijrah ke Madinah' },
+      { id: 'aktivitasScreen', label: 'Latihan Sikap • Aktivitas Interaktif' },
+      { id: 'kuisScreen', label: 'Evaluasi • Kuis Pemahaman (10 Soal)' },
+      { id: 'penutupScreen', label: 'Bagian Penutup • Rangkuman & Referensi' }
+    ];
+    let currentScreenIdx = 0;
+
+    function goScreen(screenId) {
+      cancelSpeech();
+      const foundIdx = screenSequence.findIndex(item => item.id === screenId);
+      if (foundIdx !== -1) currentScreenIdx = foundIdx;
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+
+      document.getElementById('stageBadgeTop').textContent = screenSequence[currentScreenIdx].label;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepScreen(delta) {
+      const next = Math.max(0, Math.min(screenSequence.length - 1, currentScreenIdx + delta));
+      goScreen(screenSequence[next].id);
+    }
+
+    // =========================================================================
+    // 4. KONTEN INTERAKTIF MATERI 1 (NORMA) & MATERI 3 (HIJRAH)
+    // =========================================================================
+    const normEnvironments = [
+      [
+        '🕌 Mengucapkan salam ketika masuk dan keluar rumah serta berdoa sebelum makan (Norma Agama & Kesopanan).',
+        '💖 Berkata jujur kepada ayah dan ibu serta membantu merapikan tempat tidur (Norma Kesusilaan).',
+        '⏰ Mematuhi jadwal belajar dan waktu istirahat yang disepakati keluarga di rumah.'
+      ],
+      [
+        '🏫 Mengikuti upacara bendera dengan khidmat dan memakai seragam SD Global Mandiri Patrol sesuai jadwal (Norma Hukum / Tata Tertib Sekolah).',
+        '🙏 Menyapa Bapak/Ibu Guru dengan sopan dan meminta izin ketika hendak berbicara di kelas (Norma Kesopanan).',
+        '💎 Tidak menyontek saat mengerjakan ulangan harian (Norma Kesusilaan).'
+      ],
+      [
+        '🌳 Menjaga kebersihan lingkungan sekitar dengan tidak membuang sampah sembarangan (Norma Hukum & Kesusilaan).',
+        '🤝 Menjenguk tetangga yang sakit dan menghormati orang yang lebih tua saat berpapasan di jalan (Norma Kesopanan).',
+        '🚦 Menyeberang jalan di tempat penyeberangan dan mematuhi rambu lalu lintas (Norma Hukum).'
+      ]
+    ];
+
+    function setNormEnv(idx) {
+      [0, 1, 2].forEach(i => {
+        document.getElementById('envBtn' + i).className = (i === idx)
+          ? 'btn-islami bg-emerald-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer'
+          : 'bg-white border border-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer';
+      });
+      const box = document.getElementById('normEnvContent');
+      box.innerHTML = normEnvironments[idx].map(line => `<div class="p-2 bg-emerald-50/60 rounded-lg">${line}</div>`).join('');
+    }
+
+    function speakMateri1() {
+      speakText('Materi satu: Norma dalam kehidupan sehari-hari. Norma adalah aturan hidup yang disepakati bersama agar tercipta ketertiban dan kedamaian. Terdapat empat jenis norma: pertama norma agama yang bersumber dari wahyu Allah Subhanahu Wa Taala; kedua norma kesusilaan yang bersumber dari hati nurani; ketiga norma kesopanan yang tumbuh dari kebiasaan pergaulan masyarakat; dan keempat norma hukum yang tertulis dan memiliki sanksi tegas.');
+    }
+
+    function speakMateri2() {
+      speakText('Materi dua: Mengenal usia balig. Balig berarti sampai pada kedewasaan syariat sehingga seseorang menjadi mukalaf. Tanda-tanda balig adalah mimpi basah bagi anak laki-laki, haid bagi anak perempuan, atau telah genap berusia lima belas tahun qamariah menurut ilmu fikih. Setelah balig, seorang muslim wajib mendirikan salat lima waktu, berpuasa Ramadan, menutup aurat, dan menjaga akhlak mulia.');
+    }
+
+    // 5 Alur Kisah Hijrah Nabi Muhammad SAW ke Madinah
+    const hijrahSteps = [
+      {
+        icon: '🌙',
+        title: '1. Persiapan Hijrah dengan Penuh Kehati-hatian',
+        desc: 'Atas izin Allah SWT, Nabi Muhammad SAW merencanakan hijrah ke Madinah secara rahasia untuk menghindari kepungan kaum kafir Quraisy. Ali bin Abi Thalib RA dengan berani menggantikan tempat tidur Nabi SAW untuk mengembalikan barang-barang titipan penduduk Makkah.'
+      },
+      {
+        icon: '🤝',
+        title: '2. Perjalanan Bersama Sahabat Setia Abu Bakar Ash-Shiddiq RA',
+        desc: 'Nabi Muhammad SAW ditemani oleh sahabat terdekatnya, Abu Bakar Ash-Shiddiq RA. Keduanya menempuh perjalanan melintasi padang pasir yang terik dengan penuh kesabaran, ketabahan, dan tawakal kepada Allah SWT.'
+      },
+      {
+        icon: '⛰️',
+        title: '3. Berlindung di Gua Tsur Selama Tiga Malam',
+        desc: 'Untuk mengelabui pengejaran pasukan Quraisy, Rasulullah SAW dan Abu Bakar berlindung di Gua Tsur selama tiga malam. Allah SWT melindungi mereka dengan sarang laba-laba dan burung merpati yang bertelur di mulut gua.'
+      },
+      {
+        icon: '🎶',
+        title: '4. Tiba di Madinah dan Persaudaraan Muhajirin – Ansar',
+        desc: 'Penduduk Madinah (kaum Ansar) menyambut kedatangan Rasulullah SAW dengan penuh sukacita sambil melantunkan syair Thala al-Badru Alayna. Nabi SAW kemudian mempersaudarakan kaum Muhajirin dari Makkah dengan kaum Ansar di Madinah.'
+      },
+      {
+        icon: '🕌',
+        title: '5. Membangun Masyarakat Madani yang Damai',
+        desc: 'Di Madinah, Nabi Muhammad SAW mendirikan Masjid Nabawi sebagai pusat ibadah dan pendidikan, serta menyusun Piagam Madinah agar seluruh warga hidup rukun, adil, dan saling menghormati.'
+      }
+    ];
+
+    function setHijrahStep(idx) {
+      [0, 1, 2, 3, 4].forEach(i => {
+        document.getElementById('hijrahStepBtn' + i).className = (i === idx)
+          ? 'btn-islami bg-amber-400 text-emerald-950 font-extrabold py-2.5 px-2 rounded-xl text-xs cursor-pointer'
+          : 'bg-slate-100 hover:bg-amber-50 text-slate-700 font-bold py-2.5 px-2 rounded-xl text-xs cursor-pointer';
+      });
+      document.getElementById('hijrahIcon').textContent = hijrahSteps[idx].icon;
+      document.getElementById('hijrahTitle').textContent = hijrahSteps[idx].title;
+      document.getElementById('hijrahDesc').textContent = hijrahSteps[idx].desc;
+    }
+
+    function speakMateri3() {
+      speakText('Materi tiga: Hijrah Nabi Muhammad Shallallahu Alaihi Wasallam ke Madinah. Hijrah adalah perpindahan Nabi Muhammad dan para sahabat dari Makkah ke Madinah atas perintah Allah Subhanahu Wa Taala. Ditemani Abu Bakar Ash-Shiddiq, beliau berlindung di Gua Tsur hingga tiba di Madinah dan mempersaudarakan kaum Muhajirin serta kaum Ansar.');
+    }
+
+    function speakPenutup() {
+      speakText('Rangkuman pembelajaran. Norma menjaga ketertiban hidup bersama. Usia balig menandai kewajiban ibadah seorang mukalaf. Hijrah Nabi Muhammad Shallallahu Alaihi Wasallam mengajarkan keteguhan iman dan persaudaraan Muhajirin serta Ansar sebagaimana diabadikan dalam Al-Quran surat Al-Hasyr ayat sembilan.');
+    }
+
+    // =========================================================================
+    // 5. AKTIVITAS INTERAKTIF: PILIH SIKAP YANG TEPAT! (3 STUDI KASUS)
+    // =========================================================================
+    const attitudeCases = [
+      {
+        id: 'case1',
+        title: 'Studi Kasus 1 — Menjaga Kebersihan & Norma Lingkungan',
+        story: 'Saat jam istirahat di halaman SD Global Mandiri Patrol, kamu melihat bungkus jajanan plastik terjatuh di dekat tempat dudukmu padahal tempat sampah berada tidak jauh dari sana.',
+        options: [
+          'Membiarkannya saja karena bukan sampah milikku.',
+          'Segera mengambilnya dan membuangnya ke tempat sampah demi menjaga kebersihan dan norma lingkungan.',
+          'Menendangnya ke bawah kursi agar tidak terlihat orang lain.'
+        ],
+        correct: 1,
+        explanation: 'Mengambil sampah dan membuangnya pada tempatnya mencerminkan kepatuhan terhadap norma kesusilaan, norma hukum/tata tertib sekolah, serta ajaran Islam bahwa kebersihan sebagian dari iman.'
+      },
+      {
+        id: 'case2',
+        title: 'Studi Kasus 2 — Menghormati Privasi Pertumbuhan Teman',
+        story: 'Suara teman laki-laki di kelasmu mulai terdengar lebih berat karena memasuki tanda-tanda pertumbuhan menuju usia balig, lalu beberapa anak tertawa saat ia membaca teks di depan kelas.',
+        options: [
+          'Ikut menertawakannya agar suasana kelas menjadi ramai.',
+          'Menghormati teman tersebut, tidak mengejeknya, dan mengingatkan teman lain agar menjaga adab serta privasi.',
+          'Mengejek suaranya setiap kali bertemu di lorong sekolah.'
+        ],
+        correct: 1,
+        explanation: 'Perubahan fisik dan suara saat menuju usia balig adalah ketetapan Allah SWT. Menghormati teman dan menjaga privasinya adalah wujud akhlak terpuji.'
+      },
+      {
+        id: 'case3',
+        title: 'Studi Kasus 3 — Teladan Persaudaraan Muhajirin dan Ansar',
+        story: 'Ada murid pindahan baru dari luar kota yang belum memiliki teman akrab di kelas dan tampak kebingungan saat jam pelajaran kelompok dimulai.',
+        options: [
+          'Menyambutnya dengan ramah, mengajaknya bergabung dalam kelompok, dan membantu menjelaskan tugas kelas.',
+          'Mendiamkannya karena ia bukan teman lama kita.',
+          'Menyuruhnya duduk sendirian di pojok kelas.'
+        ],
+        correct: 0,
+        explanation: 'Menyambut hangat dan menolong saudara baru meneladani akhlak mulia kaum Ansar di Madinah yang memuliakan kaum Muhajirin.'
+      }
+    ];
+
+    function renderAttitudeCases() {
+      const container = document.getElementById('attitudeCasesContainer');
+      container.innerHTML = '';
+      attitudeCases.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-5';
+        card.innerHTML = `
+          <h3 class="font-bold text-sky-950 text-base sm:text-lg mb-1.5">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3 bg-white p-3.5 rounded-xl border border-slate-200">${c.story}</p>
+          <div class="space-y-2">
+            ${c.options.map((opt, optIdx) => `
+              <label class="flex items-start gap-2.5 bg-white hover:bg-sky-50 border border-slate-300 rounded-xl p-3 cursor-pointer text-xs sm:text-sm font-semibold text-slate-800">
+                <input type="radio" name="att_${idx}" value="${optIdx}" class="mt-1 accent-emerald-600">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="attFb_${idx}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-bold"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkAttitudeCases() {
+      let allAnswered = true;
+      let rightTotal = 0;
+
+      attitudeCases.forEach((c, idx) => {
+        const selected = document.querySelector(`input[name="att_${idx}"]:checked`);
+        const fbEl = document.getElementById(`attFb_${idx}`);
+        fbEl.classList.remove('hidden');
+
+        if (!selected) {
+          allAnswered = false;
+          fbEl.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 border border-amber-300';
+          fbEl.textContent = '⚠️ Kamu belum memilih jawaban untuk studi kasus ini.';
+        } else if (parseInt(selected.value, 10) === c.correct) {
+          rightTotal++;
+          fbEl.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-950 border border-emerald-300';
+          fbEl.textContent = `✅ Sikap Tepat! ${c.explanation}`;
+        } else {
+          fbEl.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 text-rose-950 border border-rose-300';
+          fbEl.textContent = `❌ Kurang tepat. ${c.explanation}`;
+        }
+      });
+
+      const banner = document.getElementById('attitudeSummaryBanner');
+      banner.classList.remove('hidden');
+      if (!allAnswered) {
+        banner.className = 'mt-5 p-4 rounded-2xl text-sm sm:text-base font-bold bg-amber-100 text-amber-950 border-2 border-amber-300';
+        banner.textContent = 'Silakan pilih jawaban untuk ketiga studi kasus terlebih dahulu, lalu tekan Periksa Jawaban.';
+      } else if (rightTotal === 3) {
+        playSuccessTone();
+        banner.className = 'mt-5 p-4 rounded-2xl text-sm sm:text-base font-extrabold bg-emerald-100 text-emerald-950 border-2 border-emerald-400';
+        banner.textContent = '🎉 Masya Allah! Ketiga pilihan sikapmu tepat semua (3/3). Kamu mencerminkan akhlak mulia pelajar SD Global Mandiri Patrol!';
+        speakText('Masya Allah! Ketiga pilihan sikapmu tepat semua. Kamu mencerminkan akhlak mulia.');
+      } else {
+        banner.className = 'mt-5 p-4 rounded-2xl text-sm sm:text-base font-bold bg-sky-100 text-sky-950 border-2 border-sky-300';
+        banner.textContent = `Kamu memilih ${rightTotal} dari 3 sikap dengan tepat. Baca kembali penjelasannya atau klik Ulangi untuk berlatih lagi.`;
+      }
+    }
+
+    function resetAttitudeCases() {
+      renderAttitudeCases();
+      document.getElementById('attitudeSummaryBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. EVALUASI — KUIS PEMAHAMAN 10 SOAL PILIHAN GANDA + NILAI KUIS
+    // =========================================================================
+    const paiQuiz10Data = [
+      {
+        q: '1. Aturan atau kaidah yang bersumber dari wahyu Allah SWT dan ajaran agama disebut norma...',
+        opts: ['Norma Kesopanan', 'Norma Agama', 'Norma Hukum', 'Norma Adat'],
+        ans: 1,
+        exp: 'Norma agama bersumber langsung dari wahyu Allah SWT (Al-Qur\'an dan Hadis).'
+      },
+      {
+        q: '2. Ketika bertamu ke rumah teman, kita mengetuk pintu dan mengucapkan salam dengan ramah. Perilaku tersebut sesuai dengan norma...',
+        opts: ['Norma Hukum', 'Norma Kesopanan', 'Norma Lalu Lintas', 'Norma Ekonomi'],
+        ans: 1,
+        exp: 'Mengucapkan salam dan bertutur kata ramah adalah contoh norma kesopanan.'
+      },
+      {
+        q: '3. Tidak menyontek saat mengerjakan ulangan meskipun tidak diawasi guru merupakan wujud ketaatan terhadap norma...',
+        opts: ['Norma Kesusilaan', 'Norma Lalu Lintas', 'Norma Perdagangan', 'Norma Olahraga'],
+        ans: 0,
+        exp: 'Norma kesusilaan bersumber dari suara hati nurani yang mendorong seseorang bersikap jujur.'
+      },
+      {
+        q: '4. Menurut istilah ilmu fikih, seseorang yang telah sampai pada usia balig dan mulai dibebani kewajiban syariat disebut...',
+        opts: ['Musafir', 'Mukalaf', 'Muhajirin', 'Muazin'],
+        ans: 1,
+        exp: 'Mukalaf adalah muslim yang telah balig dan berakal sehat sehingga wajib menjalankan perintah agama.'
+      },
+      {
+        q: '5. Tanda utama seorang anak perempuan telah memasuki usia balig secara biologis adalah...',
+        opts: ['Suara menjadi berat', 'Mengalami haid (menstruasi)', 'Tumbuh jakun', 'Pandai berhitung'],
+        ans: 1,
+        exp: 'Mengalami haid (menstruasi) merupakan tanda biologis usia balig pada anak perempuan.'
+      },
+      {
+        q: '6. Apabila seorang anak laki-laki maupun perempuan belum mengalami tanda biologis balig, maka menurut ilmu fikih ia dianggap telah balig ketika berusia...',
+        opts: ['10 tahun qamariah', '12 tahun qamariah', '15 tahun qamariah', '20 tahun qamariah'],
+        ans: 2,
+        exp: 'Batas usia balig menurut ketentuan fikih apabila belum muncul tanda biologis adalah genap 15 tahun qamariah.'
+      },
+      {
+        q: '7. Salah satu kewajiban utama yang harus dilaksanakan oleh anak yang sudah memasuki usia balig adalah...',
+        opts: ['Meninggalkan salat saat bermain', 'Mendirikan salat fardu lima waktu', 'Mengejek teman yang lebih kecil', 'Menunda-nunda pekerjaan rumah'],
+        ans: 1,
+        exp: 'Salat fardu lima waktu menjadi kewajiban utama bagi setiap muslim yang telah balig.'
+      },
+      {
+        q: '8. Sahabat setia yang menemani Nabi Muhammad SAW dalam perjalanan hijrah dari Makkah menuju Madinah adalah...',
+        opts: ['Abu Bakar Ash-Shiddiq RA', 'Utsman bin Affan RA', 'Bilal bin Rabah RA', 'Zaid bin Tsabit RA'],
+        ans: 0,
+        exp: 'Abu Bakar Ash-Shiddiq RA mendampingi Rasulullah SAW sejak berangkat dari Makkah hingga berlindung di Gua Tsur dan tiba di Madinah.'
+      },
+      {
+        q: '9. Sebutan bagi penduduk asli kota Madinah yang menyambut hangat dan menolong Nabi Muhammad SAW serta para sahabat dari Makkah adalah kaum...',
+        opts: ['Muhajirin', 'Ansar', 'Quraisy', 'Badui'],
+        ans: 1,
+        exp: 'Kaum Ansar adalah penduduk asli Madinah yang menjadi penolong bagi kaum Muhajirin yang berhijrah dari Makkah.'
+      },
+      {
+        q: '10. Keteladanan sikap persaudaraan kaum Muhajirin dan Ansar dalam kisah hijrah Nabi SAW diabadikan dalam Al-Qur\'an surah...',
+        opts: ['QS. Al-Fil ayat 1–5', 'QS. Al-Hasyr ayat 9', 'QS. Al-Kautsar ayat 1–3', 'QS. Al-Lahab ayat 1–5'],
+        ans: 1,
+        exp: 'QS. Al-Hasyr ayat 9 memuji kaum Ansar yang mencintai dan mengutamakan kaum Muhajirin.'
+      }
+    ];
+
+    function renderPaiQuiz10() {
+      const container = document.getElementById('quiz10ListContainer');
+      container.innerHTML = '';
+      document.getElementById('quizAnsweredCounter').textContent = '0';
+      document.getElementById('quiz10ResultBox').classList.add('hidden');
+
+      paiQuiz10Data.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-5';
+        card.innerHTML = `
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-3 leading-snug">${item.q}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, optIdx) => `
+              <label class="flex items-center gap-2.5 bg-white hover:bg-emerald-50 border border-slate-300 rounded-xl px-3.5 py-2.5 cursor-pointer text-xs sm:text-sm font-semibold text-slate-800">
+                <input type="radio" name="paiQ_${qIdx}" value="${optIdx}" onchange="updateQuiz10Progress()" class="accent-rose-600">
+                <span>${['A', 'B', 'C', 'D'][optIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="paiQFb_${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateQuiz10Progress() {
+      let count = 0;
+      for (let i = 0; i < paiQuiz10Data.length; i++) {
+        if (document.querySelector(`input[name="paiQ_${i}"]:checked`)) count++;
+      }
+      document.getElementById('quizAnsweredCounter').textContent = count;
+    }
+
+    function gradePaiQuiz10() {
+      let right = 0;
+      let answeredCount = 0;
+
+      paiQuiz10Data.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="paiQ_${idx}"]:checked`);
+        const fb = document.getElementById(`paiQFb_${idx}`);
+        fb.classList.remove('hidden');
+
+        if (!chosen) {
+          fb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 border border-amber-300';
+          fb.textContent = `⚠️ Belum dijawab. Kunci: ${['A', 'B', 'C', 'D'][item.ans]}. ${item.opts[item.ans]} (${item.exp})`;
+        } else {
+          answeredCount++;
+          const val = parseInt(chosen.value, 10);
+          if (val === item.ans) {
+            right++;
+            fb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-950 border border-emerald-300';
+            fb.textContent = `✅ Benar! ${item.exp}`;
+          } else {
+            fb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 text-rose-950 border border-rose-300';
+            fb.textContent = `❌ Kurang tepat. Jawaban benar: ${['A', 'B', 'C', 'D'][item.ans]}. ${item.opts[item.ans]}. ${item.exp}`;
+          }
+        }
+      });
+
+      const score = right * 10;
+      const studentName = document.getElementById('paiStudentName').value.trim() || 'Murid SD Global Mandiri Patrol';
+      const resultBox = document.getElementById('quiz10ResultBox');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('quiz10StudentTitle').textContent = `Hasil Kuis: ${studentName}`;
+      document.getElementById('quiz10ScoreVal').textContent = score;
+      document.getElementById('quiz10RightVal').textContent = right;
+      document.getElementById('quiz10WrongVal').textContent = paiQuiz10Data.length - right;
+
+      let pred = 'Predikat: Perlu Bimbingan — Ayo baca kembali materi dan coba lagi!';
+      if (score >= 90) pred = 'Predikat: Mumtaz (Istimewa) — Teladan Anak Saleh & Salehah!';
+      else if (score >= 70) pred = 'Predikat: Jayyid Jiddan (Sangat Baik) — Pertahankan prestasimu!';
+      else if (score >= 60) pred = 'Predikat: Jayyid (Baik) — Terus tingkatkan pemahamanmu!';
+
+      document.getElementById('quiz10Predicate').textContent = pred;
+      playSuccessTone();
+      speakText(`Alhamdulillah, penilaian selesai. Nilai akhir ${studentName} adalah ${score}. ${pred}`);
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // =========================================================================
+    // 7. INISIALISASI AWAL HALAMAN
+    // =========================================================================
+    setNormEnv(0);
+    setHijrahStep(0);
+    renderAttitudeCases();
+    renderPaiQuiz10();
+  </script>
+</body>
+</html>
