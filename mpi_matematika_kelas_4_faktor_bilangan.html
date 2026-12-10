@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mengenal &amp; Menentukan Faktor Bilangan | SD Global Mandiri Patrol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 50%, #fefce8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .screen {
+      display: none;
+      animation: fadePop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .btn-math {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2);
+    }
+    .btn-math:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.2);
+    }
+    /* Animasi mengambang ikon matematika */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-anim {
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+    /* Panen Faktor 16 */
+    .factor-chip.selected {
+      background-color: #f59e0b !important;
+      color: #0f172a !important;
+      border-color: #b45309 !important;
+      transform: scale(1.08);
+    }
+    .factor-chip.collected {
+      opacity: 0.32;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+    #basketDropZone.drag-over {
+      background-color: #fef08a !important;
+      border-color: #d97706 !important;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- 1. HEADER NAVIGASI LENGKAP RAMAH ANAK -->
+  <!-- ========================================================================= -->
+  <header class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white px-4 py-3 shadow-lg sticky top-0 z-40 border-b-4 border-amber-300">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Identitas Aplikasi & Sekolah -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 bg-amber-300 text-teal-950 rounded-2xl flex items-center justify-center text-2xl shadow-md shrink-0 font-black">
+          🔢
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-wide leading-tight">
+            Faktor Bilangan <span class="hidden md:inline text-amber-200 text-xs font-semibold">• Matematika Kelas IV</span>
+          </h1>
+          <p class="text-xs text-emerald-100 font-bold">SD Global Mandiri Patrol • Kurikulum Merdeka (Fase B)</p>
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi Utama -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button onclick="playClick(); navigateStep(-1)" class="btn-math bg-teal-800/85 hover:bg-teal-900 text-white border border-teal-300/40 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          ◀️ Kembali
+        </button>
+        <button onclick="playClick(); goScreen('menuScreen')" class="btn-math bg-white text-teal-950 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🗺️ Menu Utama
+        </button>
+        <button onclick="playClick(); navigateStep(1)" class="btn-math bg-teal-800/85 hover:bg-teal-900 text-white border border-teal-300/40 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          Lanjut ▶️
+        </button>
+        <button onclick="playClick(); openModal('guideModal')" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          📖 Petunjuk
+        </button>
+        <button id="ttsToggleBtn" onclick="toggleNarration()" class="btn-math bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Audio: On
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ======================================================================= -->
+    <!-- 2. SPLASH SCREEN (LAYAR PEMBUKA) -->
+    <!-- ======================================================================= -->
+    <section id="splashScreen" class="screen active bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-emerald-300">
+      <div class="rounded-2xl bg-gradient-to-b from-teal-600 via-emerald-600 to-cyan-800 text-white px-6 py-10 sm:py-12 text-center relative overflow-hidden border-2 border-amber-300">
+        <!-- Dekorasi Latar -->
+        <div class="hidden sm:block absolute top-6 left-8 text-5xl opacity-25 select-none">🍎</div>
+        <div class="hidden sm:block absolute top-8 right-10 text-5xl opacity-25 select-none">🔵</div>
+        <div class="hidden sm:block absolute bottom-6 left-12 text-5xl opacity-25 select-none">🍩</div>
+        <div class="hidden sm:block absolute bottom-8 right-12 text-5xl opacity-25 select-none">🧱</div>
+
+        <div class="inline-flex items-center gap-2 bg-white text-teal-950 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-md mb-4">
+          <span>🏫</span>
+          <span>SD GLOBAL MANDIRI PATROL • TAHUN 2026</span>
+        </div>
+
+        <div class="text-xs sm:text-sm uppercase tracking-wider font-extrabold text-amber-200 mb-3">
+          Media Pembelajaran Interaktif • Matematika Kelas IV (Fase B)
+        </div>
+
+        <!-- Ilustrasi SVG Benda Konkret -->
+        <div class="w-40 h-40 sm:w-44 sm:h-44 mx-auto mb-5 bg-white/15 backdrop-blur-xs rounded-3xl p-3 shadow-xl border-4 border-amber-300 flex items-center justify-center float-anim">
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <!-- Piring -->
+            <ellipse cx="90" cy="138" rx="68" ry="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" />
+            <ellipse cx="90" cy="135" rx="46" ry="10" fill="#fde68a" />
+            <!-- 3 Apel Merah -->
+            <circle cx="62" cy="112" r="20" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
+            <path d="M62 92 Q66 82 74 84" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round" />
+            <circle cx="90" cy="106" r="21" fill="#f43f5e" stroke="#881337" stroke-width="2.5" />
+            <path d="M90 85 Q95 75 103 77" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round" />
+            <circle cx="118" cy="112" r="20" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
+            <path d="M118 92 Q122 82 130 84" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round" />
+            <!-- Label Perkalian -->
+            <rect x="34" y="22" width="112" height="36" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="3" />
+            <text x="90" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">2 × 3 = 6</text>
+          </svg>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-bold text-amber-300 mb-2 drop-shadow">
+          Mengenal &amp; Menentukan Faktor Bilangan
+        </h2>
+        <p class="text-base sm:text-xl font-bold text-white mb-4">
+          Belajar Matematika Seru dengan Benda Konkret &amp; Gambar
+        </p>
+        <p class="max-w-2xl mx-auto text-emerald-50 text-sm sm:text-base leading-relaxed mb-7">
+          Ayo jelajahi 4 Pos Petualangan Belajar dengan membagikan apel, menyusun kelereng, merapikan rak buku, hingga memanen faktor bilangan!
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startLearningJourney()" class="btn-math bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:brightness-105 text-teal-950 font-black text-base sm:text-xl px-8 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🚀</span>
+            <span>MULAI PETUALANGAN BELAJAR</span>
+          </button>
+          <button onclick="playClick(); openModal('guideModal')" class="btn-math bg-white/95 hover:bg-white text-teal-950 font-extrabold text-base px-6 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>📖</span>
+            <span>Petunjuk Penggunaan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 3. PETA PETUALANGAN BELAJAR (MENU UTAMA: 4 POS + RANGKUMAN, PETUNJUK, PROFIL) -->
+    <!-- ======================================================================= -->
+    <section id="menuScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-200">
+      <div class="flex flex-wrap justify-between items-center gap-3 pb-5 border-b-2 border-slate-100">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            🗺️ Peta Petualangan Belajar • Pendekatan Konkret-Piktorial-Abstrak (CPA)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Pilih Pos Petualangan Matematiku!</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Ikuti keempat pos belajar secara berurutan atau pilih menu bantuan di bawah ini.</p>
+        </div>
+        <button onclick="speakMenuWelcome()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🔊 Bacakan Peta Pos
+        </button>
+      </div>
+
+      <!-- 4 Pos Utama -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
+        <!-- Pos 1 -->
+        <div onclick="playClick(); goScreen('pos1Screen')" class="group bg-gradient-to-br from-sky-50 to-white border-3 border-sky-300 hover:border-sky-500 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">POS 1 • Awal</span>
+            <span class="text-3xl">🎯</span>
+          </div>
+          <h3 class="text-xl font-bold text-sky-950 mb-1.5 group-hover:text-sky-700">Pos 1: Tujuan Belajar</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Memahami Capaian Pembelajaran Fase B, Tujuan Pembelajaran, serta 2 Indikator Ketercapaian materi Faktor Bilangan.
+          </p>
+          <span class="text-xs font-extrabold text-sky-700">Masuk Pos 1 ▶</span>
+        </div>
+
+        <!-- Pos 2 -->
+        <div onclick="playClick(); goScreen('pos2Screen')" class="group bg-gradient-to-br from-emerald-50 to-white border-3 border-emerald-300 hover:border-emerald-500 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">POS 2 • Inti Materi</span>
+            <span class="text-3xl">🍎</span>
+          </div>
+          <h3 class="text-xl font-bold text-emerald-950 mb-1.5 group-hover:text-emerald-700">Pos 2: Ayo Pahami Materi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Eksplorasi benda konkret: <strong>Bagi Apel (6)</strong>, <strong>Susun Kelereng (8)</strong>, dan <strong>Studi Kasus Rak Buku (12)</strong>.
+          </p>
+          <span class="text-xs font-extrabold text-emerald-700">Masuk Pos 2 ▶</span>
+        </div>
+
+        <!-- Pos 3 -->
+        <div onclick="playClick(); goScreen('pos3Screen')" class="group bg-gradient-to-br from-amber-50 to-white border-3 border-amber-300 hover:border-amber-500 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-amber-500 text-teal-950 text-xs font-extrabold px-3 py-1 rounded-full">POS 3 • Simulasi &amp; Game</span>
+            <span class="text-3xl">🍩</span>
+          </div>
+          <h3 class="text-xl font-bold text-amber-950 mb-1.5 group-hover:text-amber-700">Pos 3: Mari Bereksplorasi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Bermain <strong>Kotak Kue Ibu (10 Donat)</strong> dan tantangan <strong>Panen Faktor 16</strong> ke dalam keranjang faktor!
+          </p>
+          <span class="text-xs font-extrabold text-amber-800">Masuk Pos 3 ▶</span>
+        </div>
+
+        <!-- Pos 4 -->
+        <div onclick="playClick(); goScreen('pos4Screen')" class="group bg-gradient-to-br from-rose-50 to-white border-3 border-rose-300 hover:border-rose-500 rounded-3xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all">
+          <div class="flex justify-between items-center mb-3">
+            <span class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">POS 4 • Evaluasi</span>
+            <span class="text-3xl">🏆</span>
+          </div>
+          <h3 class="text-xl font-bold text-rose-950 mb-1.5 group-hover:text-rose-700">Pos 4: Tantangan Kuis</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Jawab 5 soal pilihan ganda bergambar, kumpulkan skor hingga 100, dan raih predikat Bintang Tiga!
+          </p>
+          <span class="text-xs font-extrabold text-rose-700">Masuk Pos 4 ▶</span>
+        </div>
+      </div>
+
+      <!-- 3 Tombol Akses Cepat Pendukung -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('rangkumanScreen')" class="btn-math bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-950 font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>🧠</span><span>Rangkuman Materi</span>
+        </button>
+        <button onclick="playClick(); openModal('guideModal')" class="btn-math bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-950 font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>📖</span><span>Petunjuk Penggunaan</span>
+        </button>
+        <button onclick="playClick(); goScreen('profilScreen')" class="btn-math bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 text-purple-950 font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>ℹ️</span><span>Referensi &amp; Profil Pengembang</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 4. POS 1: TUJUAN BELAJAR (CP FASE B, TP, 2 INDIKATOR) -->
+    <!-- ======================================================================= -->
+    <section id="pos1Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-sky-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            POS 1 • Kurikulum Merdeka Matematika Kelas IV (Fase B)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🎯 Kompetensi &amp; Tujuan Pembelajaran</h2>
+        </div>
+        <button onclick="speakPos1()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span><span>Bacakan Tujuan</span>
+        </button>
+      </div>
+
+      <!-- CP Fase B -->
+      <div class="bg-sky-50 border-l-4 border-sky-600 rounded-2xl p-5 mb-4">
+        <h3 class="text-lg font-bold text-sky-950 mb-1">Capaian Pembelajaran (CP) Fase B — Elemen Bilangan</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Pada akhir Fase B, peserta didik dapat menunjukkan pemahaman dan intuisi bilangan (<em>number sense</em>) pada bilangan cacah sampai 10.000, melakukan operasi perkalian dan pembagian bilangan cacah sampai 100 menggunakan benda-benda konkret, gambar, dan simbol matematika, serta menyelesaikan masalah berkaitan dengan <strong>kelipatan dan faktor</strong>.
+        </p>
+      </div>
+
+      <!-- Tujuan Pembelajaran -->
+      <div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-bold text-emerald-950 mb-1">Tujuan Pembelajaran (TP)</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Melalui kegiatan mengeksplorasi pembagian dan susunan benda konkret serta gambar, murid kelas IV <strong>SD Global Mandiri Patrol</strong> mampu mengenal dan menentukan semua faktor suatu bilangan cacah dengan tepat dan penuh percaya diri.
+        </p>
+      </div>
+
+      <!-- 2 Indikator Ketercapaian -->
+      <h3 class="text-lg font-bold text-slate-900 mb-3">2 Indikator Ketercapaian Pembelajaran:</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+          <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">Indikator 1</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Memahami Konsep Pembagian Habis Tanpa Sisa</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Menjelaskan bahwa faktor bilangan adalah bilangan-bilangan yang dapat membagi habis suatu bilangan tanpa menyisakan sisa melalui peragaan benda konkret.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+          <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">Indikator 2</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Menentukan Faktor Melalui Susunan Gambar &amp; Tabel Perkalian</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Menentukan seluruh pasangan perkalian dan daftar faktor dari suatu bilangan cacah (seperti 6, 8, 10, 12, dan 16) dengan teliti.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('menuScreen')" class="btn-math bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          🗺️ Menu Utama
+        </button>
+        <button onclick="playClick(); goScreen('pos2Screen')" class="btn-math bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lanjut ke Pos 2: Ayo Pahami Materi ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 5. POS 2: INTI MATERI (3 TAB KONKRET & VISUAL) -->
+    <!-- ======================================================================= -->
+    <section id="pos2Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-300">
+      <div class="mb-5">
+        <span class="inline-block bg-emerald-100 text-emerald-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+          POS 2 • Inti Materi Konkret - Piktorial - Abstrak
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🍎 Ayo Pahami Materi Faktor Bilangan</h2>
+      </div>
+
+      <!-- 3 Tab Interaktif -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-100 p-2 rounded-2xl mb-6">
+        <button id="pos2Tab1" onclick="playClick(); switchPos2Tab(1)" class="btn-math bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+          1️⃣ Bagi Apel (6)
+        </button>
+        <button id="pos2Tab2" onclick="playClick(); switchPos2Tab(2)" class="bg-white hover:bg-emerald-50 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+          2️⃣ Susun Kelereng (8)
+        </button>
+        <button id="pos2Tab3" onclick="playClick(); switchPos2Tab(3)" class="bg-white hover:bg-emerald-50 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+          3️⃣ Rak Buku (12)
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: BAGI APEL (6) KE 1, 2, 3, 4, ATAU 6 PIRING -->
+      <!-- =================================================================== -->
+      <div id="pos2Panel1" class="space-y-4">
+        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <h3 class="text-xl font-bold text-rose-950">🍎 Aktivitas 1: Membagikan 6 Buah Apel Sama Banyak</h3>
+            <button onclick="speakAppleIntro()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+              🔊 Dengarkan Penjelasan
+            </button>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+            Ibu memiliki <strong>6 buah apel segar</strong>. Coba klik jumlah piring di bawah ini (<strong>1, 2, 3, 4, atau 6 piring</strong>) untuk melihat piring mana saja yang dapat menampung 6 apel sama banyak <strong>tanpa sisa</strong>!
+          </p>
+
+          <!-- Tombol Pilih Jumlah Piring -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button onclick="divideApples(1)" id="appBtn1" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">🍽️ 1 Piring</button>
+            <button onclick="divideApples(2)" id="appBtn2" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">🍽️ 2 Piring</button>
+            <button onclick="divideApples(3)" id="appBtn3" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">🍽️ 3 Piring</button>
+            <button onclick="divideApples(4)" id="appBtn4" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">🍽️ 4 Piring</button>
+            <button onclick="divideApples(6)" id="appBtn6" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">🍽️ 6 Piring</button>
+          </div>
+
+          <!-- Area Visual Piring & Sisa Apel -->
+          <div id="appleVisualStage" class="bg-white border-2 border-dashed border-rose-300 rounded-2xl p-5 min-h-[160px] flex flex-col justify-center">
+            <div id="applePlatesGrid" class="flex flex-wrap justify-center gap-3"></div>
+            <div id="appleRemainderTray" class="hidden mt-4 pt-3 border-t-2 border-dashed border-amber-300 text-center"></div>
+          </div>
+
+          <!-- Penjelasan Hasil Pembagian -->
+          <div id="appleFeedbackBanner" class="mt-4 p-4 rounded-xl text-sm sm:text-base font-bold bg-white border-2 border-slate-200 text-slate-800">
+            Klik salah satu tombol jumlah piring di atas untuk memulai pembagian 6 apel!
+          </div>
+        </div>
+
+        <!-- Ringkasan Faktor 6 -->
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm sm:text-base font-bold text-emerald-950">
+            💡 <strong>Kesimpulan Faktor dari 6:</strong> Bilangan yang membagi habis 6 tanpa sisa adalah
+          </div>
+          <div class="flex gap-2">
+            <span class="bg-emerald-600 text-white font-black px-3.5 py-1 rounded-xl text-base">1</span>
+            <span class="bg-emerald-600 text-white font-black px-3.5 py-1 rounded-xl text-base">2</span>
+            <span class="bg-emerald-600 text-white font-black px-3.5 py-1 rounded-xl text-base">3</span>
+            <span class="bg-emerald-600 text-white font-black px-3.5 py-1 rounded-xl text-base">6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: SUSUN KELERENG (8) BARIS x KOLOM + TABEL PERKALIAN 8 -->
+      <!-- =================================================================== -->
+      <div id="pos2Panel2" class="hidden space-y-4">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5">
+          <h3 class="text-xl font-bold text-sky-950 mb-1">🔵 Aktivitas 2: Menyusun 8 Butir Kelereng (Baris × Kolom)</h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+            Bima memiliki <strong>8 butir kelereng biru</strong>. Ia ingin menyusun kelereng tersebut membentuk persegi panjang rapi (setiap baris berisi kelereng sama banyak). Uji ketiga susunan berikut!
+          </p>
+
+          <!-- 3 Tombol Susunan Baris x Kolom -->
+          <div class="flex flex-wrap gap-2.5 mb-4">
+            <button onclick="arrangeMarbles('1x8')" id="mBtn1x8" class="btn-math bg-sky-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+              Susunan 1 × 8 (1 Baris, 8 Kolom)
+            </button>
+            <button onclick="arrangeMarbles('2x4')" id="mBtn2x4" class="btn-math bg-white hover:bg-sky-100 border-2 border-sky-400 text-sky-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+              Susunan 2 × 4 (2 Baris, 4 Kolom)
+            </button>
+            <button onclick="arrangeMarbles('3rows')" id="mBtn3rows" class="btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer">
+              Uji 3 Baris (3 × 2 + Sisa 2)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <!-- Visual Susunan Kelereng -->
+            <div class="bg-white border-2 border-sky-300 rounded-2xl p-5 text-center">
+              <div id="marbleStageTitle" class="text-xs font-extrabold uppercase text-sky-700 mb-3">Susunan 1 Baris × 8 Kolom</div>
+              <div id="marbleGridVisual" class="flex flex-col items-center gap-2.5 my-2"></div>
+              <div id="marbleResultCaption" class="mt-3 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-xl">
+                ✅ Rapi tanpa sisa! 1 × 8 = 8 (1 dan 8 adalah faktor dari 8).
+              </div>
+            </div>
+
+            <!-- Tabel Perkalian 8 -->
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-5">
+              <h4 class="font-bold text-indigo-950 text-base mb-2">📊 Tabel Perkalian Bilangan 8</h4>
+              <table class="w-full text-sm border-collapse overflow-hidden rounded-xl">
+                <thead>
+                  <tr class="bg-indigo-600 text-white">
+                    <th class="p-2.5 text-left">Perkalian</th>
+                    <th class="p-2.5 text-center">Hasil</th>
+                    <th class="p-2.5 text-center">Pasangan Faktor</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 font-bold">
+                  <tr class="bg-indigo-50/60">
+                    <td class="p-2.5">1 × 8</td>
+                    <td class="p-2.5 text-center">8</td>
+                    <td class="p-2.5 text-center text-indigo-700">1 dan 8</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">2 × 4</td>
+                    <td class="p-2.5 text-center">8</td>
+                    <td class="p-2.5 text-center text-indigo-700">2 dan 4</td>
+                  </tr>
+                  <tr class="bg-rose-50 text-rose-800">
+                    <td class="p-2.5">3 × ...</td>
+                    <td class="p-2.5 text-center">Sisa 2</td>
+                    <td class="p-2.5 text-center">Bukan faktor</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="mt-3 p-3 bg-amber-100 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 text-center">
+                Jadi, semua faktor dari 8 adalah: <span class="text-indigo-900">1, 2, 4, dan 8</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: STUDI KASUS RAK BUKU (12) BERTAHAP -->
+      <!-- =================================================================== -->
+      <div id="pos2Panel3" class="hidden space-y-4">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <h3 class="text-xl font-bold text-amber-950">📚 Aktivitas 3: Studi Kasus Merapikan 12 Buku Cerita</h3>
+            <span class="bg-amber-300 text-teal-950 font-black text-xs px-3 py-1 rounded-full">
+              Langkah <span id="shelfStepNumber">1</span> / 3
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+            Perpustakaan kelas IV <strong>SD Global Mandiri Patrol</strong> memiliki <strong>12 buku cerita baru</strong>. Mari bantu Dira menata 12 buku ke dalam tumpukan yang sama banyak secara bertahap!
+          </p>
+
+          <!-- Panggung Tahapan Rak Buku -->
+          <div id="shelfStepCard" class="bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-xs">
+            <h4 id="shelfStepTitle" class="text-lg font-bold text-indigo-950 mb-2"></h4>
+            <div id="shelfVisualBoxes" class="flex flex-wrap justify-center gap-3 my-4"></div>
+            <p id="shelfStepDesc" class="text-sm sm:text-base text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200 font-semibold"></p>
+          </div>
+
+          <!-- Navigasi Tahap -->
+          <div class="flex flex-wrap justify-between items-center gap-3 mt-4">
+            <button onclick="playClick(); setShelfStep(Math.max(0, shelfStepIdx - 1))" class="btn-math bg-white border-2 border-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+              ◀ Tahap Sebelumnya
+            </button>
+            <div class="flex gap-1.5">
+              <button onclick="playClick(); setShelfStep(0)" id="sDot0" class="w-8 h-8 rounded-full font-extrabold text-xs bg-amber-400 text-teal-950 cursor-pointer">1</button>
+              <button onclick="playClick(); setShelfStep(1)" id="sDot1" class="w-8 h-8 rounded-full font-extrabold text-xs bg-slate-200 text-slate-700 cursor-pointer">2</button>
+              <button onclick="playClick(); setShelfStep(2)" id="sDot2" class="w-8 h-8 rounded-full font-extrabold text-xs bg-slate-200 text-slate-700 cursor-pointer">3</button>
+            </div>
+            <button onclick="playClick(); setShelfStep(Math.min(2, shelfStepIdx + 1))" class="btn-math bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+              Tahap Berikutnya ▶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('pos1Screen')" class="btn-math bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Pos 1: Tujuan Belajar
+        </button>
+        <button onclick="playClick(); goScreen('pos3Screen')" class="btn-math bg-amber-400 hover:bg-amber-500 text-teal-950 font-extrabold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Lanjut ke Pos 3: Mari Bereksplorasi ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 6. POS 3: SIMULASI & PERMAINAN (KOTAK KUE IBU 10 + PANEN FAKTOR 16) -->
+    <!-- ======================================================================= -->
+    <section id="pos3Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-300">
+      <div class="mb-5">
+        <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+          POS 3 • Simulasi &amp; Permainan Interaktif
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🍩 Mari Bereksplorasi &amp; Bermain!</h2>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SIMULASI 1: KOTAK KUE IBU (10 BUAH DONAT) -->
+      <!-- =================================================================== -->
+      <div class="bg-orange-50 border-2 border-orange-300 rounded-3xl p-5 sm:p-6 mb-7">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <h3 class="text-xl font-bold text-orange-950">🍩 Simulasi 1: Kotak Kue Ibu (10 Buah Donat)</h3>
+          <span class="bg-white border border-orange-300 text-orange-950 font-extrabold text-xs px-3.5 py-1.5 rounded-full">
+            Faktor 10 Terbukti: <strong id="donutFoundCount">0</strong> / 4
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+          Ibu baru saja membuat <strong>10 buah donat cokelat</strong>. Coba masukkan 10 donat ke dalam <strong>1, 2, 3, 4, 5, atau 10 kotak</strong> untuk menemukan semua bilangan yang membagi habis 10!
+        </p>
+
+        <!-- Pilihan Jumlah Kotak -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="testDonutBoxes(1)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 1 Kotak</button>
+          <button onclick="testDonutBoxes(2)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 2 Kotak</button>
+          <button onclick="testDonutBoxes(3)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 3 Kotak</button>
+          <button onclick="testDonutBoxes(4)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 4 Kotak</button>
+          <button onclick="testDonutBoxes(5)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 5 Kotak</button>
+          <button onclick="testDonutBoxes(10)" class="btn-math bg-white hover:bg-orange-100 border-2 border-orange-400 text-orange-950 font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">📦 10 Kotak</button>
+        </div>
+
+        <!-- Panggung Kotak Donat -->
+        <div class="bg-white border-2 border-dashed border-orange-300 rounded-2xl p-4 min-h-[120px]">
+          <div id="donutBoxesGrid" class="flex flex-wrap justify-center gap-2.5"></div>
+          <div id="donutRemainderBar" class="hidden mt-3 pt-2 border-t border-dashed border-rose-300 text-center text-sm font-bold text-rose-700"></div>
+        </div>
+
+        <div id="donutStatusMsg" class="mt-3 p-3.5 rounded-xl bg-white border border-orange-200 text-sm font-bold text-slate-800">
+          Klik tombol jumlah kotak di atas untuk menguji pembagian 10 donat!
+        </div>
+
+        <!-- Pelacak Faktor 10 yang Terbukti -->
+        <div class="mt-3 flex flex-wrap items-center gap-2 bg-white p-3.5 rounded-2xl border-2 border-emerald-200">
+          <span class="text-xs sm:text-sm font-extrabold text-emerald-950">📋 Catatan Faktor 10 yang Terbukti:</span>
+          <div id="donutFactorBadges" class="flex flex-wrap gap-2">
+            <span class="text-xs text-slate-500 italic">Belum ada yang diuji...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PERMAINAN 2: PANEN FAKTOR 16 (VISUAL BALOK + KERANJANG FAKTOR 0/5) -->
+      <!-- =================================================================== -->
+      <div class="bg-teal-50 border-2 border-teal-300 rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <h3 class="text-xl font-bold text-teal-950">🧺 Permainan 2: Panen Faktor 16</h3>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-300 text-teal-950 font-black text-xs sm:text-sm px-3.5 py-1 rounded-full">
+              Keranjang Faktor 16: <strong id="basket16Count">0</strong> / 5
+            </span>
+            <button onclick="playClick(); initHarvest16()" class="btn-math bg-white border border-slate-300 text-slate-800 font-bold px-3 py-1 rounded-xl text-xs cursor-pointer">
+              🔄 Ulangi
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 mb-4">
+          Perhatikan 3 gambar susunan balok untuk bilangan <strong>16</strong> di bawah ini! Lalu <strong>seret (drag)</strong> atau <strong>klik 5 angka yang merupakan faktor dari 16</strong> ke dalam <strong>Keranjang Faktor 16</strong>.
+        </p>
+
+        <!-- Visual Susunan Balok 1x16, 2x8, 4x4 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+          <div class="bg-white border border-teal-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-teal-800 mb-2">Susunan 1 × 16 = 16</div>
+            <div class="grid grid-cols-16 gap-0.5 justify-center max-w-[220px] mx-auto" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+              <span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span>
+              <span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span>
+              <span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span>
+              <span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span><span class="h-3.5 bg-teal-500 rounded-xs"></span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-teal-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-teal-800 mb-2">Susunan 2 × 8 = 16</div>
+            <div class="grid gap-1 max-w-[160px] mx-auto" style="grid-template-columns: repeat(8, minmax(0, 1fr));">
+              <span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span>
+              <span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span>
+              <span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span>
+              <span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span><span class="h-3.5 bg-sky-500 rounded-xs"></span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-teal-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-teal-800 mb-2">Susunan 4 × 4 = 16</div>
+            <div class="grid gap-1 max-w-[92px] mx-auto" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span>
+              <span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span>
+              <span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span>
+              <span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span><span class="h-3.5 bg-amber-500 rounded-xs"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilihan Kartu Angka -->
+        <div id="harvest16Pool" class="flex flex-wrap justify-center gap-2.5 mb-4"></div>
+
+        <!-- Keranjang Faktor 16 (Target Drop & Klik) -->
+        <div id="basketDropZone" onclick="handleBasketClick()" ondragover="event.preventDefault(); this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleBasketDrop(event)" class="bg-white border-4 border-dashed border-teal-500 rounded-2xl p-5 text-center cursor-pointer transition-all">
+          <div class="text-3xl mb-1">🧺</div>
+          <div class="font-extrabold text-teal-950 text-base">Keranjang Faktor 16 (<span id="basket16InnerCount">0</span>/5)</div>
+          <p class="text-xs text-slate-500 mb-3">Seret angka ke sini atau klik angka di atas lalu klik keranjang ini!</p>
+          <div id="basket16Items" class="flex flex-wrap justify-center gap-2 min-h-[36px]"></div>
+        </div>
+
+        <div id="harvest16Feedback" class="mt-3 p-3.5 rounded-xl bg-white border border-teal-200 text-sm font-bold text-teal-950">
+          Ayo panen 5 bilangan faktor dari 16!
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('pos2Screen')" class="btn-math bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Pos 2: Ayo Pahami Materi
+        </button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="playClick(); goScreen('rangkumanScreen')" class="btn-math bg-indigo-100 hover:bg-indigo-200 text-indigo-950 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🧠 Rangkuman Materi
+          </button>
+          <button onclick="playClick(); goScreen('pos4Screen')" class="btn-math bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Lanjut ke Pos 4: Tantangan Kuis ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 7. HALAMAN RANGKUMAN MATERI (PETA KONSEP 3 POIN) -->
+    <!-- ======================================================================= -->
+    <section id="rangkumanScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-indigo-300">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <span class="inline-block bg-indigo-100 text-indigo-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1.5">
+            Peta Konsep Inti • Faktor Bilangan Kelas IV
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🧠 Rangkuman Materi Faktor Bilangan</h2>
+        </div>
+        <button onclick="speakRangkuman()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span><span>Bacakan Rangkuman</span>
+        </button>
+      </div>
+
+      <!-- Peta Konsep 3 Poin Utama -->
+      <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-3xl p-5 sm:p-6">
+        <div class="text-center mb-5">
+          <span class="inline-block bg-indigo-600 text-white font-black text-base sm:text-lg px-6 py-2.5 rounded-2xl shadow-sm">
+            🔢 FAKTOR BILANGAN CACAH
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border-2 border-sky-300 rounded-2xl p-5 shadow-xs">
+            <div class="text-3xl mb-2">➗</div>
+            <h3 class="text-lg font-bold text-sky-950 mb-1.5">1. Pengertian Faktor Bilangan</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Faktor suatu bilangan adalah semua bilangan asli yang dapat <strong>membagi habis</strong> bilangan tersebut <strong>tanpa menyisakan sisa</strong> (sisa = 0).
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-emerald-300 rounded-2xl p-5 shadow-xs">
+            <div class="text-3xl mb-2">✖️</div>
+            <h3 class="text-lg font-bold text-emerald-950 mb-1.5">2. Cara Menentukan Faktor</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Gunakan <strong>benda konkret</strong> (membagi sama banyak), <strong>gambar susunan baris × kolom</strong>, atau mencari seluruh pasangan perkalian yang menghasilkan bilangan tersebut.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-xs">
+            <div class="text-3xl mb-2">⭐</div>
+            <h3 class="text-lg font-bold text-amber-950 mb-1.5">3. Sifat Istimewa Faktor</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Angka <strong>1</strong> selalu menjadi faktor terkecil dari setiap bilangan, dan <strong>bilangan itu sendiri</strong> selalu menjadi faktor terbesarnya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-8 pt-5 border-t-2 border-dashed border-slate-200">
+        <button onclick="playClick(); goScreen('pos3Screen')" class="btn-math bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          ◀ Pos 3: Mari Bereksplorasi
+        </button>
+        <button onclick="playClick(); goScreen('pos4Screen')" class="btn-math bg-rose-600 hover:bg-rose-700 text-white font-black px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          Siap Hadapi Pos 4: Tantangan Kuis 🏆
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 8. POS 4: TANTANGAN KUIS (5 SOAL BERGAMBAR + SKOR & BINTANG) -->
+    <!-- ======================================================================= -->
+    <section id="pos4Screen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-rose-300">
+      <span class="inline-block bg-rose-100 text-rose-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">
+        POS 4 • Evaluasi Akhir (5 Soal Bergambar)
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🏆 Tantangan Kuis Faktor Bilangan</h2>
+
+      <!-- Form Nama Peserta -->
+      <div id="quizStartBox" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 mt-5 max-w-xl">
+        <label class="font-bold text-slate-800 text-sm block mb-1.5">Masukkan Nama Lengkap Peserta Didik:</label>
+        <input type="text" id="studentNameInput" placeholder="Contoh: Ahmad Zidan Pratama" class="w-full p-3 border-2 border-slate-300 focus:border-emerald-600 focus:outline-none rounded-xl text-base bg-white mb-4">
+        <button onclick="startMathQuiz()" class="btn-math bg-rose-600 hover:bg-rose-700 text-white font-black px-6 py-3 rounded-xl text-sm sm:text-base cursor-pointer">
+          Mulai Tantangan Kuis ▶
+        </button>
+      </div>
+
+      <!-- Area Pertanyaan Kuis Bergambar -->
+      <div id="quizPlayBox" class="hidden bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 mt-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 font-extrabold text-teal-950 text-sm mb-3">
+          <span>Peserta: <span id="lblStudentName">Siswa</span></span>
+          <span class="bg-amber-200 text-amber-950 px-3.5 py-1 rounded-full">
+            <span id="lblQuizStep">Soal 1 / 5</span> · Skor: <span id="lblQuizScore">0</span>
+          </span>
+        </div>
+
+        <!-- Ilustrasi Visual Soal -->
+        <div id="quizVisualBox" class="bg-white border-2 border-emerald-200 rounded-2xl p-4 mb-4 text-center"></div>
+
+        <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+          <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug flex-1">Pertanyaan...</h3>
+          <button onclick="speakQuizQuestion()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0 cursor-pointer">
+            🔊 Bacakan Soal
+          </button>
+        </div>
+
+        <div id="quizOptionsGrid" class="space-y-2.5"></div>
+        <div id="quizFeedbackBox" class="hidden mt-4 p-4 rounded-xl text-sm sm:text-base font-bold"></div>
+
+        <div class="text-right mt-5">
+          <button id="quizNextBtn" onclick="nextMathQuiz()" class="hidden btn-math bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+            Soal Berikutnya ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Layar Skor Akhir & Predikat Bintang -->
+      <div id="quizEndPanel" class="hidden text-center bg-gradient-to-b from-teal-600 via-emerald-700 to-cyan-900 text-white border-4 border-amber-300 rounded-3xl p-6 sm:p-8 mt-5">
+        <div id="endStarsRow" class="text-4xl sm:text-5xl mb-2 tracking-widest">⭐⭐⭐</div>
+        <span id="endStarTitle" class="inline-block bg-amber-300 text-teal-950 font-black text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+          PREDIKAT BINTANG TIGA • JUARA FAKTOR BILANGAN
+        </span>
+        <h2 id="endStudentHeadline" class="text-2xl sm:text-3xl font-bold text-amber-300 my-1">Luar Biasa, Siswa!</h2>
+        <p class="text-xs sm:text-sm text-emerald-100">SD Global Mandiri Patrol • Matematika Kelas IV</p>
+
+        <div class="flex justify-center gap-4 flex-wrap my-6">
+          <div class="bg-white/10 px-6 py-4 rounded-2xl border-2 border-amber-300">
+            <small class="font-bold text-amber-300 block">SKOR AKHIR</small>
+            <div id="endFinalScore" class="text-3xl sm:text-4xl font-black text-white">100</div>
+          </div>
+          <div class="bg-white/10 px-6 py-4 rounded-2xl border-2 border-emerald-300">
+            <small class="font-bold text-emerald-300 block">BENAR</small>
+            <div id="endRightCount" class="text-3xl sm:text-4xl font-black text-emerald-300">5</div>
+          </div>
+          <div class="bg-white/10 px-6 py-4 rounded-2xl border-2 border-rose-300">
+            <small class="font-bold text-rose-300 block">SALAH</small>
+            <div id="endWrongCount" class="text-3xl sm:text-4xl font-black text-rose-300">0</div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-3 flex-wrap">
+          <button onclick="playClick(); startMathQuiz()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-black px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🔄 Ulangi Kuis
+          </button>
+          <button onclick="playClick(); goScreen('menuScreen')" class="btn-math bg-white text-teal-950 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+            🗺️ Kembali ke Menu Utama
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 9. REFERENSI & PROFIL PENGEMBANG -->
+    <!-- ======================================================================= -->
+    <section id="profilScreen" class="screen bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-purple-300">
+      <span class="inline-block bg-purple-100 text-purple-900 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">
+        Informasi Pengembang &amp; Sumber Rujukan
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-5">ℹ️ Referensi &amp; Profil Pengembang</h2>
+
+      <div class="bg-gradient-to-r from-emerald-50 to-purple-50 border-2 border-purple-200 rounded-2xl p-6 mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div class="w-20 h-20 bg-gradient-to-br from-emerald-600 to-teal-800 text-white rounded-2xl flex items-center justify-center text-4xl shadow-md shrink-0">
+          👩‍🏫
+        </div>
+        <div class="text-center sm:text-left">
+          <h3 class="text-xl font-bold text-slate-900">Tim Guru Matematika Kelas IV</h3>
+          <p class="text-sm font-extrabold text-emerald-700 mb-2">SD Global Mandiri Patrol • Tahun 2026</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+            <div><strong>Judul MPI:</strong> Mengenal &amp; Menentukan Faktor Bilangan</div>
+            <div><strong>Mata Pelajaran:</strong> Matematika</div>
+            <div><strong>Fase / Kelas:</strong> Fase B / Kelas IV SD</div>
+            <div><strong>Kurikulum:</strong> Kurikulum Merdeka</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Daftar Referensi:</h3>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700 bg-slate-50 p-5 rounded-2xl border border-slate-200 leading-relaxed">
+        <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Buku Panduan Guru &amp; Buku Siswa Matematika untuk SD/MI Kelas IV</em> (Hobri, dkk.). Jakarta: Pusat Perbukuan Badan Standar, Kurikulum, dan Asesmen Pendidikan.</li>
+        <li>Tim Gakko Tosho. (2021). <em>Belajar Bersama Temanmu Matematika untuk Sekolah Dasar Kelas IV Volume 1</em>. Jakarta: Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</li>
+      </ol>
+
+      <div class="mt-6 text-right">
+        <button onclick="playClick(); goScreen('menuScreen')" class="btn-math bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+          🗺️ Kembali ke Menu Utama
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-4 px-4 text-xs sm:text-sm text-slate-600">
+    © 2026 <strong>SD Global Mandiri Patrol</strong> — Matematika Kelas IV (Kurikulum Merdeka Fase B)
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL PETUNJUK PENGGUNAAN -->
+  <!-- ========================================================================= -->
+  <div id="guideModal" onclick="if(event.target===this) closeModal('guideModal')" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-amber-300">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-xl font-bold text-teal-950">📖 Petunjuk Penggunaan Media</h3>
+        <button onclick="speakGuideModal()" class="btn-math bg-amber-300 hover:bg-amber-400 text-teal-950 font-extrabold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+          🔊 Dengarkan
+        </button>
+      </div>
+      <ul class="space-y-2.5 text-sm text-slate-700 bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+        <li>🗺️ <strong>Menu Utama:</strong> Kembali ke Peta Petualangan Belajar untuk memilih Pos 1 sampai Pos 4.</li>
+        <li>◀️ / ▶️ <strong>Kembali &amp; Lanjut:</strong> Berpindah mundur atau maju antar-pos belajar secara berurutan.</li>
+        <li>🔊 <strong>Tombol Audio:</strong> Mengaktifkan atau mematikan suara narasi Bahasa Indonesia (<code>id-ID</code>) dari guru.</li>
+        <li>🍎 <strong>Pos 2 &amp; Pos 3:</strong> Klik tombol piring, kelereng, kotak donat, atau seret angka ke <em>Keranjang Faktor 16</em> untuk membuktikan faktor bilangan.</li>
+      </ul>
+      <div class="text-right mt-5">
+        <button onclick="playClick(); closeModal('guideModal')" class="btn-math bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+          Siap Belajar! 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER (EFEK SUARA KLIK, BENAR, SALAH)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playClick() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(820, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } catch (e) {}
+    }
+
+    function playDing() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const now = ctx.currentTime + i * 0.08;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        });
+      } catch (e) {}
+    }
+
+    function playBuzz() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. WEB SPEECH API EKSPLISIT BAHASA INDONESIA (id-ID)
+    // =========================================================================
+    let narrationOn = true;
+    let idVoice = null;
+
+    function resolveIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      idVoice =
+        voices.find(v => v.lang === 'id-ID' || v.lang === 'id_ID') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+        voices.find(v => v.name.toLowerCase().includes('indonesia')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      resolveIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = resolveIndonesianVoice;
+    }
+
+    function toggleNarration() {
+      narrationOn = !narrationOn;
+      const btn = document.getElementById('ttsToggleBtn');
+      if (narrationOn) {
+        btn.textContent = '🔊 Audio: On';
+        speakID('Narasi suara Bahasa Indonesia diaktifkan.');
+      } else {
+        btn.textContent = '🔇 Audio: Off';
+        stopSpeech();
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakID(text) {
+      if (!narrationOn || !('speechSynthesis' in window)) return;
+      stopSpeech();
+      if (!idVoice) resolveIndonesianVoice();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      if (idVoice) u.voice = idVoice;
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI LAYAR & MODAL
+    // =========================================================================
+    const screenFlow = [
+      'splashScreen',
+      'menuScreen',
+      'pos1Screen',
+      'pos2Screen',
+      'pos3Screen',
+      'rangkumanScreen',
+      'pos4Screen',
+      'profilScreen'
+    ];
+    let activeScreenId = 'splashScreen';
+
+    function goScreen(id) {
+      stopSpeech();
+      activeScreenId = id;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+
+      if (id === 'pos2Screen') {
+        arrangeMarbles('1x8');
+        setShelfStep(0);
+      }
+      if (id === 'pos3Screen') {
+        resetDonutSimulation();
+        initHarvest16();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateStep(delta) {
+      const idx = screenFlow.indexOf(activeScreenId);
+      const next = Math.max(0, Math.min(screenFlow.length - 1, idx + delta));
+      goScreen(screenFlow[next]);
+    }
+
+    function startLearningJourney() {
+      playDing();
+      speakID('Selamat datang di Petualangan Belajar Faktor Bilangan! Silakan pilih Pos satu sampai Pos empat pada Peta Petualangan Belajar.');
+      goScreen('menuScreen');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function speakGuideModal() {
+      speakID('Petunjuk penggunaan media. Gunakan tombol Kembali, Menu Utama, dan Lanjut di bagian atas untuk berpindah pos belajar. Klik tombol Audio untuk mengatur suara guru. Di Pos dua dan Pos tiga, klik benda konkret seperti piring apel, kelereng, kotak donat, serta keranjang faktor enam belas.');
+    }
+
+    function speakMenuWelcome() {
+      speakID('Peta Petualangan Belajar Matematika Kelas empat. Terdiri dari Pos satu Tujuan Belajar, Pos dua Ayo Pahami Materi, Pos tiga Mari Bereksplorasi, dan Pos empat Tantangan Kuis.');
+    }
+
+    function speakPos1() {
+      speakID('Tujuan pembelajaran kelas empat. Murid SD Global Mandiri Patrol mampu memahami konsep pembagian habis tanpa sisa serta menentukan semua faktor bilangan cacah melalui peragaan benda konkret, gambar susunan baris dan kolom, dan tabel perkalian.');
+    }
+
+    function speakRangkuman() {
+      speakID('Rangkuman materi faktor bilangan. Pertama, faktor bilangan adalah bilangan asli yang membagi habis suatu bilangan tanpa sisa. Kedua, faktor dapat ditentukan dengan benda konkret, gambar susunan baris kali kolom, dan tabel perkalian. Ketiga, angka satu dan bilangan itu sendiri selalu menjadi faktor bilangan tersebut.');
+    }
+
+    // =========================================================================
+    // 4. POS 2: INTI MATERI (TAB 1 BAGI APEL 6, TAB 2 KELERENG 8, TAB 3 RAK BUKU 12)
+    // =========================================================================
+    function switchPos2Tab(num) {
+      stopSpeech();
+      [1, 2, 3].forEach(i => {
+        document.getElementById('pos2Panel' + i).classList.add('hidden');
+        document.getElementById('pos2Tab' + i).className = 'bg-white hover:bg-emerald-50 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer';
+      });
+      document.getElementById('pos2Panel' + num).classList.remove('hidden');
+      document.getElementById('pos2Tab' + num).className = 'btn-math bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer';
+
+      if (num === 2) arrangeMarbles('1x8');
+      if (num === 3) setShelfStep(0);
+    }
+
+    function speakAppleIntro() {
+      speakID('Ibu memiliki enam buah apel segar. Klik tombol satu, dua, tiga, empat, atau enam piring untuk melihat piring mana yang membagi habis enam apel tanpa sisa.');
+    }
+
+    // Tab 1: Bagi Apel (6)
+    function divideApples(platesCount) {
+      const totalApples = 6;
+      const perPlate = Math.floor(totalApples / platesCount);
+      const remainder = totalApples % platesCount;
+
+      [1, 2, 3, 4, 6].forEach(n => {
+        const b = document.getElementById('appBtn' + n);
+        b.className = (n === platesCount)
+          ? 'btn-math bg-rose-600 text-white border-2 border-rose-700 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer'
+          : 'btn-math bg-white hover:bg-rose-100 border-2 border-rose-400 text-rose-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer';
+      });
+
+      const grid = document.getElementById('applePlatesGrid');
+      grid.innerHTML = '';
+      for (let p = 1; p <= platesCount; p++) {
+        const plateEl = document.createElement('div');
+        plateEl.className = 'bg-amber-50 border-2 border-amber-400 rounded-2xl px-4 py-3 text-center shadow-xs min-w-[105px]';
+        plateEl.innerHTML = `
+          <div class="text-xs font-extrabold text-amber-900 mb-1">Piring ${p}</div>
+          <div class="text-2xl tracking-wider">${'🍎'.repeat(perPlate)}</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">${perPlate} apel</div>
+        `;
+        grid.appendChild(plateEl);
+      }
+
+      const remTray = document.getElementById('appleRemainderTray');
+      const banner = document.getElementById('appleFeedbackBanner');
+
+      if (remainder === 0) {
+        playDing();
+        remTray.classList.add('hidden');
+        banner.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-extrabold bg-emerald-100 border-2 border-emerald-400 text-emerald-950';
+        banner.textContent = `✅ Membagi habis! 6 ÷ ${platesCount} = ${perPlate} apel tiap piring (Sisa = 0). Jadi, ${platesCount} adalah FAKTOR dari 6!`;
+        speakID(`Membagi habis! Enam dibagi ${platesCount} sama dengan ${perPlate} apel setiap piring tanpa sisa. Jadi, ${platesCount} adalah faktor dari enam.`);
+      } else {
+        playBuzz();
+        remTray.classList.remove('hidden');
+        remTray.innerHTML = `<span class="bg-rose-100 text-rose-900 font-extrabold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">⚠️ Sisa Apel di Luar Piring: ${'🍎'.repeat(remainder)} (${remainder} apel tersisa)</span>`;
+        banner.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-extrabold bg-rose-100 border-2 border-rose-400 text-rose-950';
+        banner.textContent = `❌ Bersisa! 6 ÷ ${platesCount} = ${perPlate} apel tiap piring, tetapi bersisa ${remainder} apel. Jadi, ${platesCount} BUKAN faktor dari 6.`;
+        speakID(`Bersisa! Enam dibagi ${platesCount} menyisakan ${remainder} apel. Jadi, ${platesCount} bukan faktor dari enam.`);
+      }
+    }
+
+    // Tab 2: Susun Kelereng (8)
+    function arrangeMarbles(mode) {
+      playClick();
+      ['1x8', '2x4', '3rows'].forEach(m => {
+        const b = document.getElementById('mBtn' + m);
+        b.className = (m === mode)
+          ? 'btn-math bg-sky-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer'
+          : 'btn-math bg-white hover:bg-sky-100 border-2 border-sky-400 text-sky-950 font-extrabold px-4 py-2.5 rounded-xl text-sm cursor-pointer';
+      });
+
+      const title = document.getElementById('marbleStageTitle');
+      const grid = document.getElementById('marbleGridVisual');
+      const cap = document.getElementById('marbleResultCaption');
+      grid.innerHTML = '';
+
+      if (mode === '1x8') {
+        title.textContent = 'Susunan 1 Baris × 8 Kolom';
+        grid.innerHTML = `<div class="flex gap-1.5 text-2xl bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">${'🔵'.repeat(8)}</div>`;
+        cap.className = 'mt-3 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 p-2.5 rounded-xl';
+        cap.textContent = '✅ Rapi tanpa sisa! 1 × 8 = 8 (1 dan 8 adalah faktor dari 8).';
+        speakID('Susunan satu baris kali delapan kolom. Rapi tanpa sisa, sehingga satu dan delapan adalah faktor dari delapan.');
+      } else if (mode === '2x4') {
+        title.textContent = 'Susunan 2 Baris × 4 Kolom';
+        grid.innerHTML = `
+          <div class="flex gap-2 text-2xl bg-sky-50 px-4 py-1.5 rounded-xl border border-sky-200">${'🔵'.repeat(4)}</div>
+          <div class="flex gap-2 text-2xl bg-sky-50 px-4 py-1.5 rounded-xl border border-sky-200">${'🔵'.repeat(4)}</div>
+        `;
+        cap.className = 'mt-3 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 p-2.5 rounded-xl';
+        cap.textContent = '✅ Rapi tanpa sisa! 2 × 4 = 8 (2 dan 4 adalah faktor dari 8).';
+        speakID('Susunan dua baris kali empat kolom. Rapi tanpa sisa, sehingga dua dan empat adalah faktor dari delapan.');
+      } else {
+        title.textContent = 'Uji 3 Baris (Setiap Baris 2 Kelereng + Sisa 2)';
+        grid.innerHTML = `
+          <div class="flex gap-2 text-2xl bg-slate-50 px-4 py-1 rounded-xl border border-slate-200">${'🔵'.repeat(2)}</div>
+          <div class="flex gap-2 text-2xl bg-slate-50 px-4 py-1 rounded-xl border border-slate-200">${'🔵'.repeat(2)}</div>
+          <div class="flex gap-2 text-2xl bg-slate-50 px-4 py-1 rounded-xl border border-slate-200">${'🔵'.repeat(2)}</div>
+          <div class="text-xs font-extrabold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">⚠️ Sisa 2 kelereng: 🔵🔵</div>
+        `;
+        cap.className = 'mt-3 text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border border-rose-300 p-2.5 rounded-xl';
+        cap.textContent = '❌ Tidak membentuk persegi panjang penuh (bersisa 2 kelereng). Jadi, 3 BUKAN faktor dari 8.';
+        speakID('Jika disusun menjadi tiga baris, tersisa dua kelereng. Jadi tiga bukan faktor dari delapan.');
+      }
+    }
+
+    // Tab 3: Studi Kasus Rak Buku (12) Bertahap
+    const shelfStepsData = [
+      {
+        title: 'Tahap 1: Tumpukan 1 × 12 dan 12 × 1',
+        boxes: [
+          { label: '1 Rak × 12 Buku', books: '📕'.repeat(12) },
+          { label: '12 Tumpukan × 1 Buku', books: '12 tumpukan masing-masing 1 buku 📕' }
+        ],
+        desc: '12 buku dapat diletakkan dalam 1 rak panjang berisi 12 buku (1 × 12 = 12) atau 12 tumpukan berisi 1 buku. Kita memperoleh faktor: 1 dan 12.',
+        speech: 'Tahap satu. Dua belas buku dapat disusun satu kali dua belas. Kita memperoleh faktor satu dan dua belas.'
+      },
+      {
+        title: 'Tahap 2: Tumpukan 2 × 6 dan 6 × 2',
+        boxes: [
+          { label: 'Rak Atas (6 Buku)', books: '📘📘📘📘📘📘' },
+          { label: 'Rak Bawah (6 Buku)', books: '📘📘📘📘📘📘' }
+        ],
+        desc: '12 buku dibagi ke 2 tingkat rak sehingga masing-masing berisi 6 buku (2 × 6 = 12), atau 6 tumpukan berisi 2 buku. Kita memperoleh faktor tambahan: 2 dan 6.',
+        speech: 'Tahap dua. Dua belas buku dibagi ke dua tingkat rak masing-masing enam buku. Kita memperoleh faktor dua dan enam.'
+      },
+      {
+        title: 'Tahap 3: Tumpukan 3 × 4 dan 4 × 3 (Semua Faktor 12 Lengkap!)',
+        boxes: [
+          { label: 'Tumpukan 1 (4 Buku)', books: '📗📗📗📗' },
+          { label: 'Tumpukan 2 (4 Buku)', books: '📗📗📗📗' },
+          { label: 'Tumpukan 3 (4 Buku)', books: '📗📗📗📗' }
+        ],
+        desc: '12 buku ditata menjadi 3 tumpukan sama banyak berisi 4 buku (3 × 4 = 12). Jadi, seluruh faktor dari bilangan 12 adalah: 1, 2, 3, 4, 6, dan 12!',
+        speech: 'Tahap tiga. Dua belas buku ditata menjadi tiga tumpukan berisi empat buku. Jadi seluruh faktor dari dua belas adalah satu, dua, tiga, empat, enam, dan dua belas.'
+      }
+    ];
+    let shelfStepIdx = 0;
+
+    function setShelfStep(idx) {
+      shelfStepIdx = idx;
+      const item = shelfStepsData[idx];
+      document.getElementById('shelfStepNumber').textContent = idx + 1;
+      document.getElementById('shelfStepTitle').textContent = item.title;
+      document.getElementById('shelfStepDesc').textContent = item.desc;
+
+      const boxContainer = document.getElementById('shelfVisualBoxes');
+      boxContainer.innerHTML = '';
+      item.boxes.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'bg-amber-50 border-2 border-amber-300 rounded-xl px-4 py-3 text-center';
+        div.innerHTML = `<div class="text-xs font-extrabold text-amber-900 mb-1">${b.label}</div><div class="text-lg sm:text-xl">${b.books}</div>`;
+        boxContainer.appendChild(div);
+      });
+
+      [0, 1, 2].forEach(d => {
+        document.getElementById('sDot' + d).className = (d === idx)
+          ? 'w-8 h-8 rounded-full font-extrabold text-xs bg-amber-400 text-teal-950 cursor-pointer'
+          : 'w-8 h-8 rounded-full font-extrabold text-xs bg-slate-200 text-slate-700 cursor-pointer';
+      });
+      speakID(item.speech);
+    }
+
+    // =========================================================================
+    // 5. POS 3: SIMULASI 1 (KOTAK KUE IBU 10 DONAT) & PERMAINAN 2 (PANEN FAKTOR 16)
+    // =========================================================================
+    let provenDonutFactors = new Set();
+
+    function resetDonutSimulation() {
+      provenDonutFactors = new Set();
+      document.getElementById('donutFoundCount').textContent = '0';
+      document.getElementById('donutBoxesGrid').innerHTML = '';
+      document.getElementById('donutRemainderBar').classList.add('hidden');
+      document.getElementById('donutStatusMsg').className = 'mt-3 p-3.5 rounded-xl bg-white border border-orange-200 text-sm font-bold text-slate-800';
+      document.getElementById('donutStatusMsg').textContent = 'Klik tombol jumlah kotak di atas untuk menguji pembagian 10 donat!';
+      document.getElementById('donutFactorBadges').innerHTML = '<span class="text-xs text-slate-500 italic">Belum ada yang diuji...</span>';
+    }
+
+    function testDonutBoxes(boxCount) {
+      const totalDonuts = 10;
+      const perBox = Math.floor(totalDonuts / boxCount);
+      const rem = totalDonuts % boxCount;
+
+      const grid = document.getElementById('donutBoxesGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= boxCount; i++) {
+        const box = document.createElement('div');
+        box.className = 'bg-orange-50 border-2 border-orange-300 rounded-xl px-3 py-2 text-center min-w-[88px]';
+        box.innerHTML = `<div class="text-[11px] font-extrabold text-orange-900">Kotak ${i}</div><div class="text-lg my-0.5">${'🍩'.repeat(perBox)}</div><div class="text-[11px] font-bold text-slate-600">${perBox} donat</div>`;
+        grid.appendChild(box);
+      }
+
+      const remBar = document.getElementById('donutRemainderBar');
+      const msg = document.getElementById('donutStatusMsg');
+
+      if (rem === 0) {
+        playDing();
+        remBar.classList.add('hidden');
+        provenDonutFactors.add(boxCount);
+        const sorted = Array.from(provenDonutFactors).sort((a, b) => a - b);
+        document.getElementById('donutFoundCount').textContent = sorted.length;
+
+        const badges = document.getElementById('donutFactorBadges');
+        badges.innerHTML = sorted.map(f => `<span class="bg-emerald-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-xl">✅ ${f}</span>`).join('');
+
+        msg.className = 'mt-3 p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-400 text-sm font-extrabold text-emerald-950';
+        msg.textContent = `✅ Tepat! 10 ÷ ${boxCount} = ${perBox} donat per kotak tanpa sisa. Angka ${boxCount} terbukti faktor dari 10!`;
+        speakID(`Tepat! Sepuluh dibagi ${boxCount} sama dengan ${perBox} donat setiap kotak tanpa sisa. Angka ${boxCount} adalah faktor dari sepuluh.`);
+      } else {
+        playBuzz();
+        remBar.classList.remove('hidden');
+        remBar.textContent = `⚠️ Sisa Donat di Luar Kotak: ${'🍩'.repeat(rem)} (${rem} donat tersisa)`;
+        msg.className = 'mt-3 p-3.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-sm font-extrabold text-rose-950';
+        msg.textContent = `❌ Bersisa ${rem} donat! Jadi ${boxCount} bukan faktor dari 10.`;
+        speakID(`Bersisa ${rem} donat! Jadi ${boxCount} bukan faktor dari sepuluh.`);
+      }
+    }
+
+    // Permainan 2: Panen Faktor 16
+    const harvestCandidates = [1, 2, 3, 4, 5, 6, 8, 12, 16];
+    const validFactors16 = [1, 2, 4, 8, 16];
+    let selectedHarvestNum = null;
+    let collectedFactors16 = [];
+
+    function initHarvest16() {
+      selectedHarvestNum = null;
+      collectedFactors16 = [];
+      document.getElementById('basket16Count').textContent = '0';
+      document.getElementById('basket16InnerCount').textContent = '0';
+      document.getElementById('basket16Items').innerHTML = '';
+
+      const fb = document.getElementById('harvest16Feedback');
+      fb.className = 'mt-3 p-3.5 rounded-xl bg-white border border-teal-200 text-sm font-bold text-teal-950';
+      fb.textContent = 'Ayo panen 5 bilangan faktor dari 16!';
+
+      const pool = document.getElementById('harvest16Pool');
+      pool.innerHTML = '';
+      harvestCandidates.forEach(num => {
+        const chip = document.createElement('button');
+        chip.id = 'hchip-' + num;
+        chip.draggable = true;
+        chip.className = 'factor-chip btn-math bg-white border-2 border-teal-600 text-teal-950 font-black text-base sm:text-lg w-12 h-12 rounded-2xl cursor-grab transition-transform';
+        chip.textContent = num;
+
+        chip.onclick = () => {
+          playClick();
+          document.querySelectorAll('.factor-chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          selectedHarvestNum = num;
+          evaluateHarvestNumber(num);
+        };
+
+        chip.ondragstart = (e) => {
+          selectedHarvestNum = num;
+          e.dataTransfer.setData('text/plain', String(num));
+        };
+
+        pool.appendChild(chip);
+      });
+    }
+
+    function handleBasketClick() {
+      if (selectedHarvestNum !== null) {
+        evaluateHarvestNumber(selectedHarvestNum);
+      }
+    }
+
+    function handleBasketDrop(e) {
+      e.preventDefault();
+      document.getElementById('basketDropZone').classList.remove('drag-over');
+      const raw = e.dataTransfer.getData('text/plain');
+      const num = raw ? parseInt(raw, 10) : selectedHarvestNum;
+      if (!isNaN(num)) evaluateHarvestNumber(num);
+    }
+
+    function evaluateHarvestNumber(num) {
+      if (collectedFactors16.includes(num)) return;
+      const fb = document.getElementById('harvest16Feedback');
+
+      if (validFactors16.includes(num)) {
+        playDing();
+        collectedFactors16.push(num);
+        collectedFactors16.sort((a, b) => a - b);
+
+        const chip = document.getElementById('hchip-' + num);
+        chip.classList.remove('selected');
+        chip.classList.add('collected');
+        chip.draggable = false;
+        selectedHarvestNum = null;
+
+        document.getElementById('basket16Count').textContent = collectedFactors16.length;
+        document.getElementById('basket16InnerCount').textContent = collectedFactors16.length;
+        document.getElementById('basket16Items').innerHTML = collectedFactors16
+          .map(v => `<span class="bg-emerald-600 text-white font-black px-3.5 py-1 rounded-xl text-sm">🌟 ${v}</span>`)
+          .join('');
+
+        if (collectedFactors16.length === 5) {
+          fb.className = 'mt-3 p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-400 text-sm font-extrabold text-emerald-950';
+          fb.textContent = '🎉 Selamat! Keranjang Faktor 16 sudah penuh (5/5): 1, 2, 4, 8, dan 16!';
+          speakID('Selamat! Keranjang Faktor enam belas sudah penuh. Semua faktor dari enam belas adalah satu, dua, empat, delapan, dan enam belas.');
+        } else {
+          fb.className = 'mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-sm font-bold text-emerald-900';
+          fb.textContent = `✅ Bagus! ${num} adalah faktor dari 16 (16 ÷ ${num} = ${16 / num}). Cari ${5 - collectedFactors16.length} faktor lagi!`;
+        }
+      } else {
+        playBuzz();
+        fb.className = 'mt-3 p-3.5 rounded-xl bg-rose-100 border border-rose-300 text-sm font-bold text-rose-900';
+        fb.textContent = `❌ Ups! Bilangan ${num} tidak membagi habis 16 tanpa sisa. Coba perhatikan susunan balok di atas!`;
+        speakID(`Ups! Bilangan ${num} bukan faktor dari enam belas.`);
+      }
+    }
+
+    // =========================================================================
+    // 6. POS 4: TANTANGAN KUIS 5 SOAL BERGAMBAR + SKOR & BINTANG
+    // =========================================================================
+    const mathQuizBank = [
+      {
+        visual: `<div class="text-2xl tracking-widest mb-1">🍎🍎🍎🍎 &nbsp;|&nbsp; 🍎🍎🍎🍎</div><div class="text-xs font-bold text-slate-600">8 buah apel dibagi ke dalam 2 piring sama banyak (masing-masing 4 apel, sisa 0)</div>`,
+        q: '1. Berdasarkan gambar di atas, mengapa angka 2 disebut sebagai faktor dari bilangan 8?',
+        opts: [
+          'Karena 2 lebih kecil dari 8',
+          'Karena 2 dapat membagi habis 8 tanpa menyisakan sisa',
+          'Karena 8 ditambah 2 hasilnya 10'
+        ],
+        ans: 1,
+        exp: 'Faktor bilangan adalah bilangan yang membagi habis bilangan tersebut tanpa sisa (8 ÷ 2 = 4, sisa 0).'
+      },
+      {
+        visual: `<div class="inline-grid grid-cols-5 gap-1 bg-sky-50 p-2.5 rounded-xl border border-sky-200">${'<span class="w-4 h-4 bg-sky-500 rounded-full inline-block"></span>'.repeat(10)}</div><div class="text-xs font-bold text-slate-600 mt-1">Susunan 2 baris × 5 kolom = 10 kelereng</div>`,
+        q: '2. Pasangan perkalian yang sesuai dengan gambar susunan kelereng di atas adalah...',
+        opts: ['2 × 5 = 10', '3 × 4 = 12', '2 × 4 = 8'],
+        ans: 0,
+        exp: 'Gambar menunjukkan 2 baris dan 5 kolom (2 × 5 = 10), sehingga 2 dan 5 adalah faktor dari 10.'
+      },
+      {
+        visual: `<div class="text-xl font-black text-emerald-800 bg-emerald-50 inline-block px-4 py-2 rounded-xl border border-emerald-200">Faktor dari 6 = { 1, 2, ..., 6 }</div>`,
+        q: '3. Bilangan yang tepat untuk melengkapi daftar seluruh faktor dari 6 di atas adalah...',
+        opts: ['3', '4', '5'],
+        ans: 0,
+        exp: '6 ÷ 3 = 2 (tanpa sisa), sehingga faktor lengkap dari 6 adalah 1, 2, 3, dan 6.'
+      },
+      {
+        visual: `<div class="text-2xl mb-1">📦 🍩🍩🍩 &nbsp; 📦 🍩🍩🍩 &nbsp; 📦 🍩🍩🍩 &nbsp;|&nbsp; Sisa: 🍩</div><div class="text-xs font-bold text-rose-700">10 donat dimasukkan ke 3 kotak (masing-masing 3 donat, bersisa 1 donat)</div>`,
+        q: '4. Ibu mencoba membagi 10 donat ke dalam 3 kotak sama banyak dan ternyata tersisa 1 donat. Kesimpulan yang benar adalah...',
+        opts: [
+          '3 adalah faktor dari 10',
+          '3 bukan faktor dari 10 karena pembagiannya bersisa',
+          '10 tidak memiliki faktor sama sekali'
+        ],
+        ans: 1,
+        exp: 'Karena 10 dibagi 3 menyisakan 1 donat, maka 3 bukan faktor dari 10.'
+      },
+      {
+        visual: `<div class="text-base font-extrabold text-indigo-900 bg-indigo-50 inline-block px-4 py-2 rounded-xl border border-indigo-200">1 × 12 = 12 &nbsp;•&nbsp; 2 × 6 = 12 &nbsp;•&nbsp; 3 × 4 = 12</div>`,
+        q: '5. Berdasarkan tabel perkalian di atas, banyaknya seluruh faktor dari bilangan 12 adalah...',
+        opts: ['4 bilangan', '5 bilangan', '6 bilangan (1, 2, 3, 4, 6, dan 12)'],
+        ans: 2,
+        exp: 'Bilangan 12 memiliki 6 faktor, yaitu 1, 2, 3, 4, 6, dan 12.'
+      }
+    ];
+
+    let qCurrent = 0;
+    let qRight = 0;
+    let qLocked = false;
+
+    function startMathQuiz() {
+      playClick();
+      const studentName = document.getElementById('studentNameInput').value.trim() || 'Murid Hebat Kelas IV';
+      document.getElementById('lblStudentName').textContent = studentName;
+      document.getElementById('endStudentHeadline').textContent = `Hebat, ${studentName}!`;
+
+      qCurrent = 0;
+      qRight = 0;
+      document.getElementById('quizStartBox').classList.add('hidden');
+      document.getElementById('quizEndPanel').classList.add('hidden');
+      document.getElementById('quizPlayBox').classList.remove('hidden');
+      renderMathQuestion();
+    }
+
+    function renderMathQuestion() {
+      qLocked = false;
+      const item = mathQuizBank[qCurrent];
+      document.getElementById('lblQuizStep').textContent = `Soal ${qCurrent + 1} / ${mathQuizBank.length}`;
+      document.getElementById('lblQuizScore').textContent = qRight * 20;
+      document.getElementById('quizVisualBox').innerHTML = item.visual;
+      document.getElementById('quizQuestionText').textContent = item.q;
+      document.getElementById('quizFeedbackBox').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const grid = document.getElementById('quizOptionsGrid');
+      grid.innerHTML = '';
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 hover:border-emerald-600 rounded-xl px-4 py-3 font-bold text-sm sm:text-base transition-colors cursor-pointer';
+        btn.textContent = `${['A', 'B', 'C'][idx]}. ${opt}`;
+        btn.onclick = () => checkMathAnswer(idx, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function speakQuizQuestion() {
+      const item = mathQuizBank[qCurrent];
+      speakID(`${item.q}. Pilihan A: ${item.opts[0]}. Pilihan B: ${item.opts[1]}. Pilihan C: ${item.opts[2]}.`);
+    }
+
+    function checkMathAnswer(chosenIdx, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = mathQuizBank[qCurrent];
+      const allBtns = document.querySelectorAll('#quizOptionsGrid button');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.classList.remove('hidden');
+
+      if (chosenIdx === item.ans) {
+        playDing();
+        btn.className = 'w-full text-left bg-emerald-100 border-2 border-emerald-600 text-emerald-950 rounded-xl px-4 py-3 font-extrabold text-sm sm:text-base';
+        qRight++;
+        document.getElementById('lblQuizScore').textContent = qRight * 20;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-bold bg-emerald-100 text-emerald-950 border border-emerald-300';
+        fb.textContent = `✅ Benar! ${item.exp}`;
+        speakID('Jawaban benar! ' + item.exp);
+      } else {
+        playBuzz();
+        btn.className = 'w-full text-left bg-rose-100 border-2 border-rose-500 text-rose-950 rounded-xl px-4 py-3 font-extrabold text-sm sm:text-base';
+        allBtns[item.ans].className = 'w-full text-left bg-emerald-100 border-2 border-emerald-600 text-emerald-950 rounded-xl px-4 py-3 font-extrabold text-sm sm:text-base';
+        fb.className = 'mt-4 p-4 rounded-xl text-sm sm:text-base font-bold bg-rose-100 text-rose-950 border border-rose-300';
+        fb.textContent = `❌ Kurang tepat. ${item.exp}`;
+        speakID('Kurang tepat. ' + item.exp);
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = (qCurrent === mathQuizBank.length - 1) ? 'Lihat Skor & Predikat Bintang ⭐' : 'Soal Berikutnya ▶';
+    }
+
+    function nextMathQuiz() {
+      playClick();
+      qCurrent++;
+      if (qCurrent < mathQuizBank.length) {
+        renderMathQuestion();
+      } else {
+        finishMathQuiz();
+      }
+    }
+
+    function finishMathQuiz() {
+      document.getElementById('quizPlayBox').classList.add('hidden');
+      document.getElementById('quizEndPanel').classList.remove('hidden');
+
+      const score = qRight * 20;
+      document.getElementById('endFinalScore').textContent = score;
+      document.getElementById('endRightCount').textContent = qRight;
+      document.getElementById('endWrongCount').textContent = mathQuizBank.length - qRight;
+
+      let stars = '⭐';
+      let label = 'PREDIKAT BINTANG SATU • TERUS BERLATIH!';
+      if (score >= 80) {
+        stars = '⭐⭐⭐';
+        label = 'PREDIKAT BINTANG TIGA • JUARA FAKTOR BILANGAN!';
+      } else if (score >= 60) {
+        stars = '⭐⭐';
+        label = 'PREDIKAT BINTANG DUA • PENJELAJAH MATEMATIKA HEBAT!';
+      }
+      document.getElementById('endStarsRow').textContent = stars;
+      document.getElementById('endStarTitle').textContent = label;
+      playDing();
+      speakID(`Selamat! Skor akhir kamu ${score}. Kamu memperoleh ${label}.`);
+    }
+  </script>
+</body>
+</html>
