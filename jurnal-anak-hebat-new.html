@@ -38,8 +38,7 @@ tr.selected{background:#FFF4E8}#printArea{display:none}
 <button type="button" class="btn btn-light" onclick="loadStudents()">↻ Tarik Daftar_Siswa</button>
 <button type="button" class="btn btn-light" onclick="loadJurnal()">⬇️ Pulihkan dari Cloud</button>
 <button type="button" class="btn btn-orange" onclick="exportPDFCurrent()">🖨️ Export PDF A4 Siswa Ini</button>
-<button type="button" id="unlockBtn" class="btn btn-light hidden" onclick="guruUnlock()">🔓 Buka Kunci (Guru)</button>
-<span class="text-[11px] font-bold text-slate-500">Sheet: Daftar_Siswa • Jurnal_Harian • Rekap_Bulanan • Tanggapan_Ortu</span></div></section>
+<button type="button" id="unlockBtn" class="btn btn-light hidden" onclick="guruUnlock()">🔓 Buka Kunci (Guru)</button></div></section>
 <details class="card" open><summary class="font-black cursor-pointer">📖 Panduan Contoh Kegiatan 7 Habit <span class="badge bg-amber-100 text-amber-800">35 inspirasi • klik untuk auto-isi tanggal aktif</span></summary>
 <div id="panduan" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div></details>
 <section class="grid lg:grid-cols-[1.15fr_.85fr] gap-4">
@@ -69,19 +68,19 @@ tr.selected{background:#FFF4E8}#printArea{display:none}
 <button type="button" class="btn btn-light" onclick="document.getElementById('observasi').value='';onObservasi()">🧹 Kosongkan</button>
 <button type="button" class="btn btn-light" onclick="document.getElementById('tglTanggapan').value=new Date().toISOString().slice(0,10)">📅 Set tgl hari ini</button>
 <button type="button" class="btn btn-main" onclick="kirimTanggapan(true)">📤 Kirim Sekarang</button></div>
-<p class="text-[11px] font-bold text-slate-500 mt-2">⏱️ Auto kirim ke Tanggapan_Ortu tiap 2 detik • Min 10 karakter • Upsert, tidak duplikat</p>
+<p class="text-[11px] font-bold text-slate-500 mt-2">Tanggapan tersimpan otomatis.</p>
 <div class="bg-slate-50 rounded-2xl p-3 mt-3 max-w-xl"><b class="text-sm">💡 Tips Menulis Observasi</b>
 <ul class="list-disc pl-5 text-xs font-bold text-slate-600 mt-1 space-y-1"><li>Fokus pada 1-2 kebiasaan yang paling berkembang</li><li>Ceritakan contoh konkret (jam, kegiatan)</li><li>Sebutkan tantangan &amp; solusi dari rumah</li><li>Akhiri dengan apresiasi &amp; harapan</li></ul></div></section>
 <section class="card" style="background:#F0FAF4"><div class="flex flex-wrap justify-between gap-2 items-center">
 <h2 class="font-black text-lg">💬 Balasan / Apresiasi Guru</h2>
 <button type="button" class="btn btn-light" onclick="loadBalasan()">↻ Cek Balasan Guru</button></div>
-<p class="text- font-bold text-slate-500 mt-1">Balasan guru tersimpan di sheet Balasan_Guru dan tampil di sini untuk siswa, kelas, dan bulan yang dipilih.</p>
+<p class="text- font-bold text-slate-500 mt-1">Balasan dari guru untuk bulan yang dipilih.</p>
 <div id="balasanGuruView" class="mt-3 bg-white border-2 border-emerald-100 rounded-2xl p-4 text-sm font-bold text-slate-600 whitespace-pre-wrap">Pilih kelas dan nama siswa dulu, lalu balasan guru akan tampil di sini.</div></section>
 </main>
 <main id="modeGuru" class="mt-4 space-y-4 hidden">
 <section id="guruLogin" class="card max-w-md mx-auto text-center"><div class="text-4xl">👩‍🏫</div>
 <h2 class="font-black text-xl mt-2">Login Dashboard Guru</h2>
-<p class="text-xs font-bold text-slate-500">Password guru: <b>guru123</b> atau admin123 (ganti di kode sebelum dibagikan)</p>
+<p class="text-xs font-bold text-slate-500">Khusus guru. Masukkan password untuk membuka dashboard.</p>
 <input id="guruPass" type="password" class="inp mt-3 text-center" placeholder="Password guru" onkeydown="if(event.key==='Enter')loginGuru()">
 <button type="button" class="btn btn-main w-full mt-3" onclick="loginGuru()">Masuk Dashboard</button></section>
 <section id="guruPanel" class="hidden space-y-4">
@@ -164,14 +163,14 @@ function onSiswa(){try{localStorage.setItem("jurnal_last",JSON.stringify({kelas:
 function onPeriode(){tanggalAktif=Math.min(tanggalAktif,daysInMonth());loadJurnal()}
 function setTanggal(d){tanggalAktif=d;renderAll()}
 async function loadJurnal(){if(!$("nama").value||!$("kelas").value){renderAll();return}setStatus("Menarik jurnal dari cloud...");loadBalasan();
- try{let r=await fetch(`${API}?action=getJurnal&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+  try{let r=await fetch(`${API}?action=getJurnal&password=${PASS}&kelas=${encodeURIComponent($("kelas").value)}&bulan=${encodeURIComponent($("bulan").value)}&tahun=${encodeURIComponent($("tahun").value)}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
   let V=await r.json(),arr=Array.isArray(V)?V:(V.data||V.jurnal||[]);jurnal={};
   parseJurnalInto(arr,$("nama").value,$("kelas").value,$("bulan").value,$("tahun").value,jurnal);setStatus("Jurnal dimuat ☁️");
  }catch(e){setStatus("❌ Gagal tarik jurnal: "+e.message)}renderAll()}
 async function loadBalasan(){const box=$("balasanGuruView");if(!box)return;
  if(!$("nama").value||!$("kelas").value){box.textContent="Pilih kelas dan nama siswa dulu, lalu balasan guru akan tampil di sini.";return}
  box.textContent="Mengecek balasan guru...";
- try{let r=await fetch(`${API}?action=getBalasan&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+  try{let r=await fetch(`${API}?action=getBalasan&password=${PASS}&kelas=${encodeURIComponent($("kelas").value)}&bulan=${encodeURIComponent($("bulan").value)}&tahun=${encodeURIComponent($("tahun").value)}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
   let V=await r.json();if(V&&V.ok===false)throw new Error(V.error||"Server menolak");
   let arr=Array.isArray(V)?V:(V.data||[]);
   const nama=$("nama").value.toLowerCase().trim(),first=nama.split(" ")[0];
@@ -259,7 +258,7 @@ function loginGuru(){if(GURU_PASS.includes($("guruPass").value)){$("guruLogin").
  $("guruPanel").classList.remove("hidden");loadDashboard()}else alert("Password guru salah")}
 async function loadDashboard(){$("dashInfo").textContent="Menarik data kelas dari cloud...";
  try{if(!students.length)await loadStudents();
-  let r=await fetch(`${API}?action=getJurnal&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+    let r=await fetch(`${API}?action=getJurnal&password=${PASS}&kelas=${encodeURIComponent($("dKelas").value)}&bulan=${encodeURIComponent($("dBulan").value)}&tahun=${encodeURIComponent($("dTahun").value)}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
   let V=await r.json();dashJurnalRaw=Array.isArray(V)?V:(V.data||V.jurnal||[]);
   buildDashRows();$("dashInfo").textContent="Data cloud dimuat • "+new Date().toLocaleTimeString("id-ID");
  }catch(e){$("dashInfo").textContent="Gagal tarik cloud: "+e.message+" • Klik Lihat Contoh Dashboard"}}
@@ -327,7 +326,7 @@ function exportCSV(){if(!dashRows.length){alert("Tarik data dulu");return}
   ...HABITS.map(h=>r.per[h.id])].join(",")+"\n");
  let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
  a.download=`Rekap_Kelas_${$("dKelas").value}_${$("dBulan").value}_${$("dTahun").value}.csv`;a.click()}
-function buildPrintSiswa(r,observasiText){let body="";
+function buildPrintSiswa(r,observasiText,balasanText){let body="";
  for(let d=1;d<=r.dim;d++){body+=`<tr><td>${d}</td>`+HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];
   return`<td>${v&&v.checked?"✓":""}${v&&v.mulai?"<br><small>"+esc(v.mulai)+"</small>":""}</td>`}).join("")
   +`<td class="left">${esc(HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];return v&&v.kegiatan?h.emoji+" "+v.kegiatan:""}).filter(Boolean).join("; "))}</td></tr>`}
@@ -341,15 +340,31 @@ function buildPrintSiswa(r,observasiText){let body="";
  <table><thead><tr><th>Tgl</th>${HABITS.map(h=>`<th>${h.emoji}<br>${esc(h.name)}</th>`).join("")}<th>Kegiatan</th></tr></thead>
  <tbody>${body}</tbody><tfoot><tr><td><b>Total</b></td>${HABITS.map(h=>`<td><b>${r.per[h.id]}/${r.dim}</b></td>`).join("")}<td></td></tr></tfoot></table>
  ${observasiText?`<h3 style="font-weight:900;margin-top:16px">Tanggapan Orang Tua</h3><div style="border:1px solid #CBD5E1;border-radius:10px;padding:12px;white-space:pre-wrap">${esc(observasiText)}</div>`:""}
+ ${balasanText?`<h3 style="font-weight:900;margin-top:16px">Balasan / Apresiasi Guru</h3><div style="border:1px solid #A7F3D0;background:#F0FAF4;border-radius:10px;padding:12px;white-space:pre-wrap">${esc(balasanText)}</div>`:""}
  <div style="display:flex;justify-content:space-between;margin-top:36px;text-align:center">
  <div>Orang Tua / Wali<br><br><br>__________________</div>
  <div>Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`}
-function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
- $("printArea").innerHTML=buildPrintSiswa(r,"");setTimeout(()=>window.print(),100)}
+async function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
+ let observasiText="",balasanText="";
+ try{let q=`&kelas=${encodeURIComponent(r.kelas)}&bulan=${encodeURIComponent(r.bulan)}&tahun=${encodeURIComponent(r.tahun)}`;
+  let hasil=await Promise.all([
+   fetch(`${API}?action=getTanggapan&password=${PASS}${q}&_=${Date.now()}`),
+   fetch(`${API}?action=getBalasan&password=${PASS}${q}&_=${Date.now()}`)]);
+  let at=await hasil[0].json(),ab=await hasil[1].json();
+  at=Array.isArray(at)?at:[];ab=Array.isArray(ab)?ab:[];
+  let nama=r.nama.toLowerCase();
+  let ft=at.filter(o=>String(o.nama||"").toLowerCase()===nama);
+  let fb=ab.filter(o=>String(o.nama||"").toLowerCase()===nama);
+  if(ft.length)observasiText=ft[ft.length-1].observasi||"";
+  if(fb.length)balasanText=fb[fb.length-1].balasan||"";
+ }catch(e){}
+ $("printArea").innerHTML=buildPrintSiswa(r,observasiText,balasanText);setTimeout(()=>window.print(),100)}
 function exportPDFCurrent(){if(!$("nama").value){alert("Pilih siswa dulu");return}
  let dim=daysInMonth(),st=statsFor(jurnal,dim);
  let r={nama:$("nama").value,kelas:$("kelas").value,bulan:$("bulan").value,tahun:$("tahun").value,dim,jurnal,...st};
- $("printArea").innerHTML=buildPrintSiswa(r,$("observasi").value);setTimeout(()=>window.print(),100)}
+ let balasanText=$("balasanGuruView")?$("balasanGuruView").textContent.trim():"";
+ if(balasanText.startsWith("Pilih kelas")||balasanText.startsWith("Belum ada")||balasanText.startsWith("Mengecek")||balasanText.startsWith("Balasan guru belum"))balasanText="";
+ $("printArea").innerHTML=buildPrintSiswa(r,$("observasi").value,balasanText);setTimeout(()=>window.print(),100)}
 function printRekapKelas(){if(!dashRows.length){alert("Tarik data kelas dulu");return}
  let rows=dashRows.map((r,i)=>`<tr><td>${i+1}</td><td class="left">${esc(r.nama)}</td><td>${r.hariIni}/7</td>
  <td>${r.total}/${r.target}</td><td>${r.persen}%</td><td>${esc(r.level)}</td><td>⭐ ${r.bintang}</td>
