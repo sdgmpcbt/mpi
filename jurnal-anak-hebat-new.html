@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jurnal 7 Kebiasaan Anak Indonesia Hebat - Fase 2 Final</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:Nunito,system-ui,sans-serif}body{background:#F3FAF5;color:#0A3D33}
+.card{background:#fff;border:2px solid #E6F2EA;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(10,61,51,.05)}
+.btn{border-radius:999px;padding:9px 16px;font-weight:900;font-size:12px;display:inline-block;cursor:pointer}.btn:hover{transform:scale(1.03)}
+.btn-main{background:#0A7A64;color:#fff}.btn-orange{background:#FF8C42;color:#fff}.btn-light{background:#fff;border:2px solid #D9EDE2;color:#0A7A64}
+.inp{width:100%;border:2px solid #E2EFE7;border-radius:14px;padding:10px 12px;font-weight:800;background:#fff;outline:none}.inp:focus{border-color:#FF8C42}.inp:disabled{background:#F1F5F3;color:#94A3B8}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:900}
+.tab{padding:10px 18px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;border:2px solid #D9EDE2;background:#fff}.tab.active{background:#0A3D33;color:#fff;border-color:#0A3D33}
+.day{aspect-ratio:1;border-radius:14px;border:2px solid #E6F2EA;background:#fff;font-weight:900;font-size:12px;cursor:pointer}
+.day.active{border-color:#FF8C42;background:#FFF4E8}.day.full{background:#0A7A64;color:#fff;border-color:#0A7A64}.day.part{background:#FFF7D6}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid #EEF5F0;text-align:left}th{background:#F0FAF4}
+tr.selected{background:#FFF4E8}#printArea{display:none}
+@media print{body{background:#fff}body>*{display:none!important}#printArea{display:block!important}@page{size:A4;margin:12mm}}
+.print-a4{color:#111;font-size:12px}.print-a4 h1{font-size:19px;font-weight:900;text-align:center}
+.print-a4 table{font-size:10.5px}.print-a4 th,.print-a4 td{border:1px solid #CBD5E1;padding:5px;text-align:center}.print-a4 td.left{text-align:left}
+</style></head><body>
+<div class="max-w-7xl mx-auto px-3 md:px-6 py-4">
+<header class="card flex flex-col md:flex-row md:items-center gap-4 justify-between">
+<div class="flex items-center gap-3"><div class="w-14 h-14 rounded-2xl bg-[#0A7A64] text-white grid place-items-center text-2xl font-black">7</div>
+<div><h1 class="text-lg md:text-2xl font-black leading-tight">Jurnal 7 Kebiasaan Anak Indonesia Hebat</h1>
+<p class="text-xs font-bold text-slate-500">SD GLOBAL MANDIRI PATROL • Fase 2 Final: Dashboard Guru • Rekap A4 • Kunci Bulan</p>
+<span id="status" class="badge bg-emerald-50 text-emerald-700 border border-emerald-100 mt-1">Siap sync</span>
+<span id="lockBadge" class="badge bg-amber-50 text-amber-700 border border-amber-200 mt-1 hidden"></span></div></div>
+<div class="flex gap-2"><button type="button" id="tabOrtu" class="tab active" onclick="setMode('ortu')">👨‍👩‍👧 Jurnal Anak</button>
+<button type="button" id="tabGuru" class="tab" onclick="setMode('guru')">👩‍🏫 Dashboard Guru</button></div></header>
+<main id="modeOrtu" class="mt-4 space-y-4">
+<section class="card grid md:grid-cols-4 gap-3">
+<label class="text-xs font-black">Pilih Kelas<select id="kelas" class="inp mt-1" onchange="onKelas()"><option value="">— Pilih Kelas —</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label class="text-xs font-black">Pilih Nama Siswa<select id="nama" class="inp mt-1" onchange="onSiswa()"><option value="">Pilih Kelas Dulu</option></select></label>
+<label class="text-xs font-black">Bulan<select id="bulan" class="inp mt-1" onchange="onPeriode()"></select></label>
+<label class="text-xs font-black">Tahun<select id="tahun" class="inp mt-1" onchange="onPeriode()"><option>2025</option><option>2026</option><option>2027</option></select></label>
+<div class="md:col-span-4 flex flex-wrap gap-2 items-center">
+<button type="button" class="btn btn-light" onclick="loadStudents()">↻ Tarik Daftar_Siswa</button>
+<button type="button" class="btn btn-light" onclick="loadJurnal()">⬇️ Pulihkan dari Cloud</button>
+<button type="button" class="btn btn-orange" onclick="exportPDFCurrent()">🖨️ Export PDF A4 Siswa Ini</button>
+<button type="button" id="unlockBtn" class="btn btn-light hidden" onclick="guruUnlock()">🔓 Buka Kunci (Guru)</button>
+<span class="text-[11px] font-bold text-slate-500">Sheet: Daftar_Siswa • Jurnal_Harian • Rekap_Bulanan • Tanggapan_Ortu</span></div></section>
+<details class="card" open><summary class="font-black cursor-pointer">📖 Panduan Contoh Kegiatan 7 Habit <span class="badge bg-amber-100 text-amber-800">35 inspirasi • klik untuk auto-isi tanggal aktif</span></summary>
+<div id="panduan" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div></details>
+<section class="grid lg:grid-cols-[1.15fr_.85fr] gap-4">
+<div class="card"><div class="flex justify-between items-center"><h2 class="font-black">Kalender <span id="calTitle"></span></h2><span id="todayInfo" class="badge bg-orange-50 text-orange-700"></span></div>
+<div id="calendar" class="grid grid-cols-7 gap-2 mt-3"></div>
+<p class="text-[11px] font-bold text-slate-500 mt-2">Hijau = 7/7 • Kuning = sebagian • Klik tanggal untuk mengisi</p>
+<h3 class="font-black mt-5 mb-2">Isi Tanggal <span id="activeDateLabel"></span></h3><div id="habitList" class="space-y-3"></div></div>
+<div class="space-y-4"><div class="card"><h2 class="font-black">Progress Kebiasaan</h2>
+<div class="flex items-end gap-2 mt-2 flex-wrap"><span id="persen" class="text-4xl font-black text-[#0A7A64]">0%</span><span id="level" class="badge bg-emerald-600 text-white">Pemula</span><span id="bintang" class="badge bg-amber-100 text-amber-800">⭐ 0</span></div>
+<div class="h-4 bg-emerald-50 rounded-full overflow-hidden mt-2"><div id="bar" class="h-full bg-[#0A7A64]" style="width:0%"></div></div>
+<p class="text-xs font-bold text-slate-500 mt-2">Total Centang: <b id="totalCentang">0</b> • Pemula 0-30 • Rajin 31-60 • Hebat 61-85 • Super 86-100</p>
+<div id="perHabit" class="mt-3 space-y-2"></div>
+<div class="mt-4 bg-[#FFF7D6] border border-amber-100 rounded-2xl p-3"><b class="text-xs">Motivasi Hari Ini</b><p id="motivasi" class="text-sm font-bold mt-1"></p></div></div>
+<div class="card"><h2 class="font-black">📱 Ganti HP?</h2><p class="text-xs font-bold text-slate-500 mt-1">Data tersimpan di cloud per bulan. Klik pulihkan untuk menarik lagi.</p>
+<button type="button" class="btn btn-main w-full mt-3" onclick="loadJurnal()">⬇️ Pulihkan dari Cloud (Jika Ganti HP)</button></div></div></section>
+<section class="card"><h2 class="font-black">Rekap Jurnal Bulan Ini</h2>
+<div class="overflow-auto max-h-[360px] mt-2"><table><thead><tr><th>Tgl</th><th>Kebiasaan</th><th>Jam</th><th>Kegiatan</th><th>✓</th></tr></thead><tbody id="rekapBody"></tbody></table></div>
+<p id="rekapEmpty" class="text-xs font-bold text-slate-500 mt-2 hidden">📭 Belum ada jurnal di bulan ini.</p></section>
+<section class="card"><h2 class="font-black text-lg">👨‍👩‍👧 Tanggapan Orang Tua / Wali</h2>
+<div class="grid md:grid-cols-3 gap-3 mt-3">
+<label class="text-xs font-black">Nama Orang Tua<input id="namaOrtu" class="inp mt-1" placeholder="Nama ayah/ibu"></label>
+<label class="text-xs font-black">Nama Guru<input id="namaGuru" class="inp mt-1" placeholder="Nama wali kelas"></label>
+<label class="text-xs font-black">Tanggal Tanggapan<input id="tglTanggapan" type="date" class="inp mt-1"></label></div>
+<textarea id="observasi" class="inp mt-3" style="min-height:240px" placeholder="Tulis observasi perkembangan ananda bulan ini..." oninput="onObservasi()"></textarea>
+<div class="flex flex-wrap gap-2 mt-3 items-center"><span id="obsCount" class="badge bg-white border">0 karakter • otomatis tersimpan 💾 cloud</span>
+<button type="button" class="btn btn-light" onclick="pakaiContoh()">📋 Gunakan Contoh</button>
+<button type="button" class="btn btn-light" onclick="document.getElementById('observasi').value='';onObservasi()">🧹 Kosongkan</button>
+<button type="button" class="btn btn-light" onclick="document.getElementById('tglTanggapan').value=new Date().toISOString().slice(0,10)">📅 Set tgl hari ini</button>
+<button type="button" class="btn btn-main" onclick="kirimTanggapan(true)">📤 Kirim Sekarang</button></div>
+<p class="text-[11px] font-bold text-slate-500 mt-2">⏱️ Auto kirim ke Tanggapan_Ortu tiap 2 detik • Min 10 karakter • Upsert, tidak duplikat</p>
+<div class="bg-slate-50 rounded-2xl p-3 mt-3 max-w-xl"><b class="text-sm">💡 Tips Menulis Observasi</b>
+<ul class="list-disc pl-5 text-xs font-bold text-slate-600 mt-1 space-y-1"><li>Fokus pada 1-2 kebiasaan yang paling berkembang</li><li>Ceritakan contoh konkret (jam, kegiatan)</li><li>Sebutkan tantangan &amp; solusi dari rumah</li><li>Akhiri dengan apresiasi &amp; harapan</li></ul></div></section>
+</main>
+<main id="modeGuru" class="mt-4 space-y-4 hidden">
+<section id="guruLogin" class="card max-w-md mx-auto text-center"><div class="text-4xl">👩‍🏫</div>
+<h2 class="font-black text-xl mt-2">Login Dashboard Guru</h2>
+<p class="text-xs font-bold text-slate-500">Password guru: <b>guru123</b> atau admin123 (ganti di kode sebelum dibagikan)</p>
+<input id="guruPass" type="password" class="inp mt-3 text-center" placeholder="Password guru" onkeydown="if(event.key==='Enter')loginGuru()">
+<button type="button" class="btn btn-main w-full mt-3" onclick="loginGuru()">Masuk Dashboard</button></section>
+<section id="guruPanel" class="hidden space-y-4">
+<div class="card grid md:grid-cols-5 gap-3 items-end">
+<label class="text-xs font-black">Kelas<select id="dKelas" class="inp mt-1"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label>
+<label class="text-xs font-black">Bulan<select id="dBulan" class="inp mt-1"></select></label>
+<label class="text-xs font-black">Tahun<select id="dTahun" class="inp mt-1"><option>2025</option><option>2026</option><option>2027</option></select></label>
+<button type="button" class="btn btn-main" onclick="loadDashboard()">📊 Tarik Data Kelas</button>
+<button type="button" class="btn btn-light" onclick="demoDashboard()">👀 Lihat Contoh Dashboard</button>
+<div class="md:col-span-5 flex flex-wrap gap-2">
+<button type="button" class="btn btn-orange" onclick="printRekapKelas()">🖨️ Rekap Kelas A4</button>
+<button type="button" class="btn btn-light" onclick="exportCSV()">⬇️ Export CSV / Excel</button>
+<input id="searchSiswa" class="inp" style="max-width:260px" placeholder="🔎 Cari nama siswa..." oninput="renderDashboard()">
+<select id="filterStatus" class="inp" style="max-width:220px" onchange="renderDashboard()"><option value="">Semua status hari ini</option><option value="belum">Belum isi hari ini</option><option value="sebagian">Sebagian</option><option value="full">7/7 hari ini</option></select>
+</div></div>
+<div class="grid md:grid-cols-5 gap-3" id="dashSummary"></div>
+<div class="card"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-black">Rekap 1 Kelas</h2><span id="dashInfo" class="text-xs font-bold text-slate-500"></span></div>
+<div class="overflow-auto mt-2"><table><thead><tr><th>No</th><th>Nama Siswa</th><th>Hari Ini</th><th>Total</th><th>%</th><th>Level</th><th>Per Habit</th><th>Aksi</th></tr></thead><tbody id="dashBody"></tbody></table></div></div>
+</section></main>
+<footer class="text-center text-[11px] font-black tracking-widest text-emerald-900/60 py-6">© 2026 SD GLOBAL MANDIRI PATROL • Jurnal 7 Kebiasaan Anak Indonesia Hebat • Fase 2 Final</footer>
+</div>
+<div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 p-3 overflow-y-auto" onclick="if(event.target===this)closeDetail()">
+<div class="card max-w-3xl mx-auto my-6" style="max-height:92vh;overflow-y:auto"><div id="detailContent"></div></div></div>
+<div id="printArea"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbzcM2pmhzWcG9swdY_5eLeF1xRobvjd5BF0v8CobzG-KVGf9lRSpZaF9nyZ74Wl3jat/exec";
+const PASS="admin123",GURU_PASS=["guru123","admin123"];
+const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const HABITS=[
+{id:"bangun",name:"Bangun Pagi",emoji:"🌅",color:"#FFB800",bg:"#FFF7D6",info:"Biasakan bangun sebelum jam 5 pagi!",contoh:["Bangun 04:30","Merapi tempat tidur","Mandi pagi","Sholat Subuh","Sarapan"]},
+{id:"ibadah",name:"Beribadah",emoji:"🕌",color:"#6A9CFF",bg:"#E6EFFF",info:"Jangan lupa ibadah tepat waktu!",contoh:["Sholat 5 waktu","Mengaji 15 menit","Berdoa","Dzikir pagi petang","Siapkan alat sholat"]},
+{id:"olahraga",name:"Berolahraga",emoji:"⚽",color:"#4ADE80",bg:"#E6FBE6",info:"15 menit bergerak setiap hari!",contoh:["Senam 10 menit","Lari kecil","Push-up 10x","Skipping","Bersepeda"]},
+{id:"makan",name:"Makan Sehat & Bergizi",emoji:"🥗",color:"#FF8A6B",bg:"#FFF0EC",info:"Makan sayur, buah, minum air!",contoh:["Sarapan telur+sayur","Makan buah","Minum susu & 8 gelas air","Tidak jajan sembarangan","Makan malam tidak larut"]},
+{id:"belajar",name:"Gemar Belajar",emoji:"📚",color:"#B48FD8",bg:"#F3E8FF",info:"Belajar 30 menit setiap hari!",contoh:["Baca buku 30 menit","Kerjakan PR","Belajar kelompok","Tulis diary","Menggambar edukatif"]},
+{id:"masyarakat",name:"Bermasyarakat",emoji:"🤝",color:"#FF9E5C",bg:"#FFF1E6",info:"Sapa tetangga & bantu orang tua!",contoh:["Sapa tetangga","Bantu ortu cuci piring","Kerja bakti","Berbagi mainan","Ucap terima kasih"]},
+{id:"tidur",name:"Tidur Cepat",emoji:"🌙",color:"#10B981",bg:"#E6FFF0",info:"Anak 6-13 th: 9-11 jam tidur",contoh:["Tidur 20:00","Matikan HP 30 menit sebelum","Baca doa","Gosok gigi","Merapi kamar"]}];
+const MOTIVASI=["Terus lanjutkan, anak hebat tumbuh dari kebiasaan baik harian! 🌟","Orangtua & guru bangga melihat usaha ananda 💛","Sedikit demi sedikit, hari membentuk karakter besar 🌱"];
+let students=[],jurnal={},tanggalAktif=new Date().getDate(),dashRows=[],dashJurnalRaw=[],selectedId=null,unlocked=new Set(),obsTimer=null,saveTimers={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function setStatus(t){$("status").textContent=t}
+function formatJam(v){if(!v)return"";let s=String(v).trim();let m=s.match(/T(\d{2}:\d{2})/);if(m)return m[1];
+ if(s.includes("1899")||s.includes("GMT")){let d=new Date(s);if(!isNaN(d))return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+ m=s.match(/(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,"0")+":"+m[2]:s.slice(0,5)}
+function normKelas(v){let m=String(v||"").toLowerCase().replace(/kelas/g,"").match(/[1-6]/);return m?m[0]:String(v||"").trim()}
+function daysInMonth(){return new Date(+$("tahun").value,MONTHS.indexOf($("bulan").value)+1,0).getDate()}
+function lockKey(){return [$("nama").value,$("kelas").value,$("bulan").value,$("tahun").value].join("|")}
+function isLocked(){const now=new Date(),sel=new Date(+$("tahun").value,MONTHS.indexOf($("bulan").value),1),cur=new Date(now.getFullYear(),now.getMonth(),1);
+ if(sel>=cur)return false;const diff=(cur.getFullYear()-sel.getFullYear())*12+(cur.getMonth()-sel.getMonth());return diff>1||now.getDate()>5}
+function canEdit(){return !isLocked()||unlocked.has(lockKey())}
+function init(){const now=new Date();
+ [$("bulan"),$("dBulan")].forEach(sel=>sel.innerHTML=MONTHS.map(m=>`<option ${m===MONTHS[now.getMonth()]?"selected":""}>${m}</option>`).join(""));
+ $("tahun").value=String(now.getFullYear());$("dTahun").value=String(now.getFullYear());
+ $("tglTanggapan").value=now.toISOString().slice(0,10);$("motivasi").textContent=MOTIVASI[now.getDate()%MOTIVASI.length];
+ try{let last=JSON.parse(localStorage.getItem("jurnal_last")||"null");if(last&&last.kelas)$("kelas").value=last.kelas}catch(e){}
+ renderPanduan();renderAll();loadStudents()}
+function setMode(m){$("modeOrtu").classList.toggle("hidden",m!=="ortu");$("modeGuru").classList.toggle("hidden",m!=="guru");
+ $("tabOrtu").classList.toggle("active",m==="ortu");$("tabGuru").classList.toggle("active",m==="guru")}
+function renderPanduan(){$("panduan").innerHTML=HABITS.map(h=>`<div class="rounded-2xl p-3" style="background:${h.bg}"><b>${h.emoji} ${esc(h.name)}</b>
+ <p class="text-[11px] font-bold text-slate-500">${esc(h.info)}</p><div class="flex flex-wrap gap-1.5 mt-2">
+ ${h.contoh.map((c,i)=>`<button type="button" class="badge bg-white border" onclick="pakaiPanduan('${h.id}',${i})">${esc(c)}</button>`).join("")}</div></div>`).join("")}
+function ensureDay(d){if(!jurnal[d]){jurnal[d]={};HABITS.forEach(h=>jurnal[d][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:""})}return jurnal[d]}
+function pakaiPanduan(hid,idx){if(!$("nama").value){alert("Pilih kelas & nama siswa dulu");return}
+ if(!canEdit()){alert("Bulan ini terkunci. Minta guru membuka kunci.");return}
+ let h=HABITS.find(x=>x.id===hid);ensureDay(tanggalAktif)[hid].checked=true;ensureDay(tanggalAktif)[hid].kegiatan=h.contoh[idx];renderAll();saveJurnal(tanggalAktif,hid)}
+async function loadStudents(){setStatus("Menarik daftar siswa...");
+ try{let r=await fetch(`${API}?action=getStudents&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+  let T=await r.json(),arr=Array.isArray(T)?T:(T.data||T.students||[]);
+  students=arr.map(e=>({nama:String(e.nama||e.name||e.Nama||"").trim(),kelas:normKelas(e.kelas||e.class||e.kelas_nama||e.Kelas||"")})).filter(e=>e.nama);
+  setStatus(students.length?students.length+" siswa dimuat":"Daftar siswa kosong - cek sheet Daftar_Siswa");
+ }catch(e){setStatus("❌ Gagal tarik siswa: "+e.message)}onKelas(true)}
+function onKelas(keep){const k=$("kelas").value,sel=$("nama"),prev=sel.value;
+ let list=students.filter(s=>!k||s.kelas===k).map(s=>s.nama).sort();
+ sel.innerHTML=list.length?`<option value="">— Pilih Nama —</option>`+list.map(n=>`<option>${esc(n)}</option>`).join("")
+  :`<option value="">${k?"Tidak ada siswa di kelas ini":"Pilih Kelas Dulu"}</option>`;
+ try{let last=JSON.parse(localStorage.getItem("jurnal_last")||"null");
+  if(last&&last.kelas===k&&list.includes(last.nama))sel.value=last.nama;else if(keep&&list.includes(prev))sel.value=prev}catch(e){}
+ if(sel.value)loadJurnal();renderAll()}
+function onSiswa(){try{localStorage.setItem("jurnal_last",JSON.stringify({kelas:$("kelas").value,nama:$("nama").value}))}catch(e){}loadJurnal()}
+function onPeriode(){tanggalAktif=Math.min(tanggalAktif,daysInMonth());loadJurnal()}
+function setTanggal(d){tanggalAktif=d;renderAll()}
+async function loadJurnal(){if(!$("nama").value||!$("kelas").value){renderAll();return}setStatus("Menarik jurnal dari cloud...");
+ try{let r=await fetch(`${API}?action=getJurnal&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+  let V=await r.json(),arr=Array.isArray(V)?V:(V.data||V.jurnal||[]);jurnal={};
+  parseJurnalInto(arr,$("nama").value,$("kelas").value,$("bulan").value,$("tahun").value,jurnal);setStatus("Jurnal dimuat ☁️");
+ }catch(e){setStatus("❌ Gagal tarik jurnal: "+e.message)}renderAll()}
+function habitIdFromText(s){s=String(s||"").toLowerCase();
+ if(s.includes("bangun"))return"bangun";if(s.includes("ibadah"))return"ibadah";if(s.includes("olahraga"))return"olahraga";
+ if(s.includes("makan")||s.includes("sehat"))return"makan";if(s.includes("belajar"))return"belajar";
+ if(s.includes("masyarakat"))return"masyarakat";if(s.includes("tidur"))return"tidur";
+ let f=HABITS.find(h=>h.id===s);return f?f.id:"bangun"}
+function parseJurnalInto(arr,nama,kelas,bulan,tahun,target){const namaLow=nama.toLowerCase().trim(),first=namaLow.split(" ")[0];
+ arr.filter(o=>{let n=String(o.nama||o.Nama||"").toLowerCase(),k=normKelas(o.kelas||o.Kelas||""),
+  b=String(o.bulan||o.Bulan||"").toLowerCase(),t=String(o.tahun||o.Tahun||"").trim();
+  return (n.includes(namaLow)||n.includes(first))&&k===normKelas(kelas)&&b===bulan.toLowerCase()&&(t===String(tahun)||t==="")})
+ .forEach(o=>{let tgl=Number(o.tanggal||o.hari||o.tgl||0);if(!tgl)return;
+  if(!target[tgl]){target[tgl]={};HABITS.forEach(h=>target[tgl][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:""})}
+  let hid=habitIdFromText(o.kebiasaan||o.habit||o.habitName||o.jenis||"");
+  target[tgl][hid]={checked:(o.checked===true||String(o.checked).toUpperCase()==="TRUE"||String(o.checked)==="1"),
+   mulai:formatJam(o.mulai||o.jam_mulai||""),berakhir:formatJam(o.berakhir||o.jam_selesai||o.jam_berakhir||""),
+   kegiatan:String(o.kegiatan||o.catatan||"")}});return target}
+function statsFor(j,days){let total=0,per={};HABITS.forEach(h=>per[h.id]=0);
+ for(let d=1;d<=days;d++)HABITS.forEach(h=>{if(j[d]&&j[d][h.id]&&j[d][h.id].checked){total++;per[h.id]++}});
+ let target=days*7,persen=target?Math.round(total/target*100):0;
+ return{total,target,persen,per,bintang:Math.round(persen/10),level:persen>=86?"Super Hebat":persen>=61?"Hebat":persen>=31?"Rajin":"Pemula"}}
+function renderAll(){const locked=isLocked(),editable=canEdit(),dim=daysInMonth();
+ $("lockBadge").classList.toggle("hidden",!locked);
+ $("lockBadge").textContent=locked?(editable?"🔓 Bulan terkunci - dibuka guru":"🔒 Bulan terkunci (lewat tgl 5)"):"";
+ $("unlockBtn").classList.toggle("hidden",!locked||editable);
+ $("calTitle").textContent=$("bulan").value+" "+$("tahun").value;$("activeDateLabel").textContent=tanggalAktif+" "+$("bulan").value;
+ let cal="";for(let d=1;d<=dim;d++){let c=HABITS.filter(h=>jurnal[d]&&jurnal[d][h.id]&&jurnal[d][h.id].checked).length;
+  cal+=`<button type="button" class="day ${d===tanggalAktif?"active":""} ${c===7?"full":c>0?"part":""}" onclick="setTanggal(${d})">${d}<div style="font-size:9px">${c?c+"/7":""}</div></button>`}
+ $("calendar").innerHTML=cal;ensureDay(tanggalAktif);
+ let tc=HABITS.filter(h=>jurnal[tanggalAktif][h.id].checked).length;$("todayInfo").textContent=tc===7?"🎉 7/7 HEBAT!":tc+"/7 hari ini";
+ $("habitList").innerHTML=HABITS.map(h=>{let v=jurnal[tanggalAktif][h.id];return `
+ <div class="rounded-2xl p-3 border-2" style="background:${h.bg};border-color:#fff">
+ <label class="flex items-center gap-2 font-black cursor-pointer"><input type="checkbox" ${v.checked?"checked":""} ${editable?"":"disabled"}
+  onchange="updHabit('${h.id}','checked',this.checked)" class="w-5 h-5 accent-emerald-600">${h.emoji} ${esc(h.name)}
+  <span class="text-[11px] text-slate-500">${esc(h.info)}</span></label>
+ <div class="grid grid-cols-2 md:grid-cols-[110px_110px_1fr] gap-2 mt-2">
+ <input type="time" value="${esc(v.mulai)}" ${editable?"":"disabled"} onchange="updHabit('${h.id}','mulai',this.value)" class="inp">
+ <input type="time" value="${esc(v.berakhir)}" ${editable?"":"disabled"} onchange="updHabit('${h.id}','berakhir',this.value)" class="inp">
+ <input value="${esc(v.kegiatan)}" ${editable?"":"disabled"} oninput="updHabit('${h.id}','kegiatan',this.value,true)" placeholder="Kegiatan..." class="inp col-span-2 md:col-span-1">
+ </div></div>`}).join("");
+ let st=statsFor(jurnal,dim);$("persen").textContent=st.persen+"%";$("level").textContent=st.level;
+ $("bintang").textContent="⭐ "+st.bintang;$("bar").style.width=st.persen+"%";$("totalCentang").textContent=st.total+" / "+st.target;
+ $("perHabit").innerHTML=HABITS.map(h=>`<div class="flex items-center gap-2 text-xs font-black"><span class="w-32">${h.emoji} ${esc(h.name)}</span>
+ <div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full" style="width:${dim?st.per[h.id]/dim*100:0}%;background:${h.color}"></div></div>
+ <span>${st.per[h.id]}/${dim}</span></div>`).join("");
+ let rows=[];for(let d=1;d<=dim;d++)HABITS.forEach(h=>{let v=jurnal[d]&&jurnal[d][h.id];
+  if(v&&(v.checked||v.kegiatan))rows.push(`<tr><td>${d}</td><td>${h.emoji} ${esc(h.name)}</td><td>${esc(v.mulai)}${v.berakhir?" - "+esc(v.berakhir):""}</td><td>${esc(v.kegiatan)}</td><td>${v.checked?"✓":""}</td></tr>`)});
+ $("rekapBody").innerHTML=rows.join("");$("rekapEmpty").classList.toggle("hidden",rows.length>0)}
+function updHabit(hid,field,val,debounce){if(!$("nama").value){alert("Pilih siswa dulu");renderAll();return}
+ ensureDay(tanggalAktif)[hid][field]=val;let key=tanggalAktif+"_"+hid;clearTimeout(saveTimers[key]);
+ saveTimers[key]=setTimeout(()=>{saveJurnal(tanggalAktif,hid);renderAll()},debounce?800:150);if(field==="checked")renderAll()}
+async function postJSON(body){await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)})}
+async function saveJurnal(tgl,hid){if(!canEdit())return;let h=HABITS.find(x=>x.id===hid),v=jurnal[tgl][hid];
+ setStatus(`Menyimpan tgl ${tgl} • ${h.name}...`);
+ try{await postJSON({action:"saveJurnal",password:PASS,nama:$("nama").value,kelas:normKelas($("kelas").value),
+  bulan:$("bulan").value,tahun:$("tahun").value,tanggal:tgl,habitName:h.name,checked:v.checked,
+  mulai:formatJam(v.mulai),berakhir:formatJam(v.berakhir),kegiatan:v.kegiatan});setStatus(`Tersimpan tgl ${tgl} ☁️`);saveRekap()}
+ catch(e){setStatus("Gagal simpan, coba lagi")}}
+async function saveRekap(){let st=statsFor(jurnal,daysInMonth());
+ try{await postJSON({action:"saveRekap",password:PASS,nama:$("nama").value,kelas:normKelas($("kelas").value),
+  bulan:$("bulan").value,tahun:$("tahun").value,totalChecked:st.total,totalTarget:st.target,persen:st.persen,perHabit:st.per})}catch(e){}}
+function guruUnlock(){let p=prompt("Password guru untuk membuka kunci bulan ini:");
+ if(GURU_PASS.includes(p)){unlocked.add(lockKey());alert("Kunci dibuka untuk sesi ini.");renderAll()}else if(p)alert("Password guru salah")}
+function pakaiContoh(){let nama=$("nama").value||"Kirana",bulan=$("bulan").value,ortu=$("namaOrtu").value||"(nama)";
+ $("observasi").value=`Assalamualaikum / Selamat pagi Bu Guru,\n\nBulan ${bulan} ini ananda ${nama} sudah mulai bangun jam 04:45 tanpa dibangunkan. Untuk beribadah, ia rutin sholat Subuh dan Maghrib berjamaah. Olahraga masih perlu diingatkan, tapi sudah mau sepedaan tiap Sabtu-Minggu.\n\nMakan sehat: sudah mau makan sayur bayam meski sedikit. Belajar: membaca 20 menit tiap malam. Bermasyarakat: membantu menyiram tanaman tetangga. Tidur: jam 20:30 sudah di kasur.\n\nTantangan: masih susah lepas gadget sebelum tidur.\nHarapan bulan depan: bisa tidur jam 20:00 konsisten.\n\nTerima kasih Bu Guru 🙏\n\nOrangtua,\n${ortu}`;onObservasi()}
+function onObservasi(){$("obsCount").textContent=$("observasi").value.length+" karakter • otomatis tersimpan 💾 cloud";
+ clearTimeout(obsTimer);obsTimer=setTimeout(()=>kirimTanggapan(false),2000)}
+async function kirimTanggapan(manual){let txt=$("observasi").value.trim();
+ if(txt.length<10){if(manual)alert("Minimal 10 karakter");return}
+ if(!$("nama").value){if(manual)alert("Pilih siswa dulu");return}setStatus("Mengirim tanggapan...");
+ try{await postJSON({action:"saveTanggapan",password:PASS,nama:$("nama").value,kelas:normKelas($("kelas").value),
+  bulan:$("bulan").value,tahun:$("tahun").value,namaOrtu:$("namaOrtu").value,namaGuru:$("namaGuru").value,
+  tanggalTanggapan:$("tglTanggapan").value,observasi:txt});setStatus("Tanggapan tersimpan ke Tanggapan_Ortu ☁️")}
+ catch(e){setStatus("Gagal kirim tanggapan")}}
+function loginGuru(){if(GURU_PASS.includes($("guruPass").value)){$("guruLogin").classList.add("hidden");
+ $("guruPanel").classList.remove("hidden");loadDashboard()}else alert("Password guru salah")}
+async function loadDashboard(){$("dashInfo").textContent="Menarik data kelas dari cloud...";
+ try{if(!students.length)await loadStudents();
+  let r=await fetch(`${API}?action=getJurnal&password=${PASS}&_=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+  let V=await r.json();dashJurnalRaw=Array.isArray(V)?V:(V.data||V.jurnal||[]);
+  buildDashRows();$("dashInfo").textContent="Data cloud dimuat • "+new Date().toLocaleTimeString("id-ID");
+ }catch(e){$("dashInfo").textContent="Gagal tarik cloud: "+e.message+" • Klik Lihat Contoh Dashboard"}}
+function buildDashRows(){const kelas=$("dKelas").value,bulan=$("dBulan").value,tahun=$("dTahun").value;
+ const dim=new Date(+tahun,MONTHS.indexOf(bulan)+1,0).getDate();
+ const today=(bulan===MONTHS[new Date().getMonth()]&&+tahun===new Date().getFullYear())?new Date().getDate():dim;
+ dashRows=students.filter(s=>s.kelas===kelas).map(s=>{let j={};parseJurnalInto(dashJurnalRaw,s.nama,kelas,bulan,tahun,j);
+  let st=statsFor(j,dim),hariIni=HABITS.filter(h=>j[today]&&j[today][h.id]&&j[today][h.id].checked).length;
+  return{nama:s.nama,kelas,bulan,tahun,dim,today,jurnal:j,...st,hariIni,status:hariIni===7?"full":hariIni>0?"sebagian":"belum"}})
+  .sort((a,b)=>b.persen-a.persen);dashRows.forEach((r,i)=>r.id=i);renderDashboard()}
+function demoDashboard(){const kelas=$("dKelas").value,bulan=$("dBulan").value,tahun=$("dTahun").value;
+ const names=["Ahmad Fauzi","Kirana Ayu","Budi Santoso","Siti Zahra","Rizky Pratama","Nabila Putri","Dimas Aditya","Aisyah Rahma","Fajar Nugroho","Intan Permata","Yusuf Hamzah","Laras Wulandari"];
+ students=names.map(n=>({nama:n,kelas}));dashJurnalRaw=[];
+ const dim=new Date(+tahun,MONTHS.indexOf(bulan)+1,0).getDate();
+ names.forEach((nama,idx)=>{for(let d=1;d<=dim;d++)HABITS.forEach((h,hi)=>{
+  if((idx*37+d*11+hi*7)%100<(88-idx*5))dashJurnalRaw.push({nama,kelas,bulan,tahun,tanggal:d,kebiasaan:h.name,checked:true,
+   mulai:hi===0?"04:45":hi===6?"20:00":"",berakhir:"",kegiatan:h.contoh[d%5]})})});
+ buildDashRows();$("dashInfo").textContent="Mode contoh / demo - bukan data cloud asli"}
+function renderDashboard(){if(!dashRows.length){
+  $("dashBody").innerHTML=`<tr><td colspan="8" class="font-bold text-slate-500">Belum ada data. Klik Tarik Data Kelas atau Lihat Contoh Dashboard.</td></tr>`;
+  $("dashSummary").innerHTML="";return}
+ const q=($("searchSiswa").value||"").toLowerCase(),f=$("filterStatus").value;
+ let rows=dashRows.filter(r=>(!q||r.nama.toLowerCase().includes(q))&&(!f||r.status===f));
+ let total=dashRows.length,full=dashRows.filter(r=>r.status==="full").length,belum=dashRows.filter(r=>r.status==="belum").length;
+ let rata=Math.round(dashRows.reduce((a,r)=>a+r.persen,0)/Math.max(total,1));
+ let perTotal={};HABITS.forEach(h=>perTotal[h.id]=dashRows.reduce((a,r)=>a+r.per[h.id],0));
+ let weakest=HABITS.slice().sort((a,b)=>perTotal[a.id]-perTotal[b.id])[0];
+ $("dashSummary").innerHTML=[[total,"Total Siswa Kelas "+$("dKelas").value],[full,"7/7 Hari Ini"],[belum,"Belum Isi Hari Ini"],
+  [rata+"%","Rata-rata Kelas"],[weakest.emoji+" "+weakest.name,"Habit Terlemah"]]
+  .map(c=>`<div class="card text-center"><div class="text-2xl font-black text-[#0A7A64]">${esc(c[0])}</div><div class="text-[11px] font-black text-slate-500">${esc(c[1])}</div></div>`).join("");
+ $("dashBody").innerHTML=rows.map((r,i)=>`<tr class="${r.id===selectedId?"selected":""}">
+ <td>${i+1}</td><td><b>${esc(r.nama)}</b><div class="text-[10px] text-slate-400">Kelas ${esc(r.kelas)} • ${esc(r.bulan)} ${esc(r.tahun)}</div></td>
+ <td><span class="badge ${r.status==="full"?"bg-emerald-600 text-white":r.status==="sebagian"?"bg-amber-100 text-amber-800":"bg-red-50 text-red-600 border border-red-100"}">${r.hariIni}/7 ${r.status==="full"?"🎉":r.status}</span></td>
+ <td>${r.total}/${r.target}</td><td><b>${r.persen}%</b><div class="h-2 w-20 bg-slate-100 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:${r.persen}%"></div></div></td>
+ <td><span class="badge bg-emerald-50 text-emerald-700">${esc(r.level)}</span><div>⭐ ${r.bintang}</div></td>
+ <td><div class="flex flex-wrap gap-1">${HABITS.map(h=>`<span class="badge" style="background:${h.bg}">${h.emoji} ${r.per[h.id]}</span>`).join("")}</div></td>
+ <td><div class="flex flex-wrap gap-1"><button type="button" class="btn btn-light" onclick="detailById(${r.id})">Detail</button>
+ <button type="button" class="btn btn-orange" onclick="exportPDFById(${r.id})">PDF A4</button>
+ <a class="btn btn-light" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Assalamualaikum Bapak/Ibu, mohon dibantu mengisi Jurnal 7 Kebiasaan ananda "+r.nama+" hari ini ya. Terima kasih 🙏")}">WA Ingatkan</a>
+ </div></td></tr>`).join("")||`<tr><td colspan="8" class="font-bold text-slate-500">Tidak ada siswa yang cocok.</td></tr>`}
+function detailById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;selectedId=id;renderDashboard();
+ let heat="";for(let d=1;d<=r.dim;d++){let c=HABITS.filter(h=>r.jurnal[d]&&r.jurnal[d][h.id]&&r.jurnal[d][h.id].checked).length;
+  heat+=`<div class="day ${c===7?"full":c>0?"part":""}" style="display:grid;place-items:center;cursor:default">${d}<small>${c}/7</small></div>`}
+ $("detailContent").innerHTML=`<div class="flex flex-wrap justify-between gap-2"><div><h3 class="font-black text-xl">${esc(r.nama)}</h3>
+ <p class="text-xs font-bold text-slate-500">Kelas ${esc(r.kelas)} • ${esc(r.bulan)} ${esc(r.tahun)} • ${r.persen}% • ${esc(r.level)} • ⭐ ${r.bintang} • Hari ini ${r.hariIni}/7</p></div>
+ <div class="flex gap-2"><button type="button" class="btn btn-orange" onclick="exportPDFById(${r.id})">🖨️ Rekap A4</button>
+ <button type="button" class="btn btn-light" onclick="closeDetail()">✕ Tutup</button></div></div>
+ ${r.total===0?`<p class="badge bg-amber-50 text-amber-700 border border-amber-200 mt-3">Belum ada jurnal pada bulan ini (0/7)</p>`:""}
+ <div class="grid grid-cols-7 gap-2 mt-4">${heat}</div>
+ <div class="grid md:grid-cols-2 gap-3 mt-4">${HABITS.map(h=>`<div class="flex items-center gap-2 text-xs font-black">
+ <span class="w-36">${h.emoji} ${esc(h.name)}</span><div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
+ <div class="h-full" style="width:${r.dim?r.per[h.id]/r.dim*100:0}%;background:${h.color}"></div></div>${r.per[h.id]}/${r.dim}</div>`).join("")}</div>
+ <label class="text-xs font-black block mt-5">Balasan / Apresiasi Guru
+ <textarea id="balasanGuru" class="inp mt-1" rows="3" placeholder="Terima kasih Bapak/Ibu, perkembangan ananda..."></textarea></label>
+ <button type="button" class="btn btn-main mt-2" onclick="kirimBalasan(${r.id})">Kirim Balasan Guru</button>`;
+ $("detailModal").classList.remove("hidden");document.body.style.overflow="hidden"}
+function closeDetail(){$("detailModal").classList.add("hidden");document.body.style.overflow=""}
+async function kirimBalasan(id){let r=dashRows.find(x=>x.id===id),txt=$("balasanGuru").value.trim();
+ if(!r||txt.length<3){alert("Tulis balasan dulu");return}
+ try{await postJSON({action:"saveBalasanGuru",password:PASS,nama:r.nama,kelas:r.kelas,bulan:r.bulan,tahun:r.tahun,balasan:txt});
+  alert("Balasan guru terkirim ☁️")}catch(e){alert("Gagal kirim balasan")}}
+function exportCSV(){if(!dashRows.length){alert("Tarik data dulu");return}
+ let csv="Nama,Kelas,Bulan,Tahun,Hari Ini,Total,Target,Persen,Level,Bintang,"+HABITS.map(h=>h.name).join(",")+"\n";
+ dashRows.forEach(r=>csv+=[`"${r.nama}"`,r.kelas,r.bulan,r.tahun,r.hariIni+"/7",r.total,r.target,r.persen+"%",r.level,r.bintang,
+  ...HABITS.map(h=>r.per[h.id])].join(",")+"\n");
+ let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+ a.download=`Rekap_Kelas_${$("dKelas").value}_${$("dBulan").value}_${$("dTahun").value}.csv`;a.click()}
+function buildPrintSiswa(r,observasiText){let body="";
+ for(let d=1;d<=r.dim;d++){body+=`<tr><td>${d}</td>`+HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];
+  return`<td>${v&&v.checked?"✓":""}${v&&v.mulai?"<br><small>"+esc(v.mulai)+"</small>":""}</td>`}).join("")
+  +`<td class="left">${esc(HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];return v&&v.kegiatan?h.emoji+" "+v.kegiatan:""}).filter(Boolean).join("; "))}</td></tr>`}
+ return`<div class="print-a4"><div style="text-align:center;border-bottom:3px double #0A7A64;padding-bottom:10px;margin-bottom:12px">
+ <div style="font-size:11px;letter-spacing:2px;font-weight:900">SD GLOBAL MANDIRI PATROL</div>
+ <h1>REKAP JURNAL 7 KEBAASAAN ANAK INDONESIA HEBAT</h1><div style="font-weight:800">${esc(r.bulan)} ${esc(r.tahun)}</div></div>
+ <table style="margin-bottom:12px"><tr><td class="left"><b>Nama Siswa</b></td><td class="left">${esc(r.nama)}</td>
+ <td class="left"><b>Kelas</b></td><td class="left">${esc(r.kelas)}</td><td class="left"><b>Level</b></td><td class="left">${esc(r.level)}</td></tr>
+ <tr><td class="left"><b>Total Centang</b></td><td class="left">${r.total} / ${r.target}</td>
+ <td class="left"><b>Persentase</b></td><td class="left">${r.persen}%</td><td class="left"><b>Bintang</b></td><td class="left">⭐ ${r.bintang}</td></tr></table>
+ <table><thead><tr><th>Tgl</th>${HABITS.map(h=>`<th>${h.emoji}<br>${esc(h.name)}</th>`).join("")}<th>Kegiatan</th></tr></thead>
+ <tbody>${body}</tbody><tfoot><tr><td><b>Total</b></td>${HABITS.map(h=>`<td><b>${r.per[h.id]}/${r.dim}</b></td>`).join("")}<td></td></tr></tfoot></table>
+ ${observasiText?`<h3 style="font-weight:900;margin-top:16px">Tanggapan Orang Tua</h3><div style="border:1px solid #CBD5E1;border-radius:10px;padding:12px;white-space:pre-wrap">${esc(observasiText)}</div>`:""}
+ <div style="display:flex;justify-content:space-between;margin-top:36px;text-align:center">
+ <div>Orang Tua / Wali<br><br><br>__________________</div>
+ <div>Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`}
+function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
+ $("printArea").innerHTML=buildPrintSiswa(r,"");setTimeout(()=>window.print(),100)}
+function exportPDFCurrent(){if(!$("nama").value){alert("Pilih siswa dulu");return}
+ let dim=daysInMonth(),st=statsFor(jurnal,dim);
+ let r={nama:$("nama").value,kelas:$("kelas").value,bulan:$("bulan").value,tahun:$("tahun").value,dim,jurnal,...st};
+ $("printArea").innerHTML=buildPrintSiswa(r,$("observasi").value);setTimeout(()=>window.print(),100)}
+function printRekapKelas(){if(!dashRows.length){alert("Tarik data kelas dulu");return}
+ let rows=dashRows.map((r,i)=>`<tr><td>${i+1}</td><td class="left">${esc(r.nama)}</td><td>${r.hariIni}/7</td>
+ <td>${r.total}/${r.target}</td><td>${r.persen}%</td><td>${esc(r.level)}</td><td>⭐ ${r.bintang}</td>
+ ${HABITS.map(h=>`<td>${r.per[h.id]}</td>`).join("")}</tr>`).join("");
+ $("printArea").innerHTML=`<div class="print-a4"><div style="text-align:center;border-bottom:3px double #0A7A64;padding-bottom:10px;margin-bottom:12px">
+ <div style="letter-spacing:2px;font-weight:900;font-size:11px">SD GLOBAL MANDIRI PATROL</div>
+ <h1>REKAP KELAS ${esc($("dKelas").value)} - JURNAL 7 KEBAASAAN</h1><b>${esc($("dBulan").value)} ${esc($("dTahun").value)}</b></div>
+ <table><thead><tr><th>No</th><th>Nama</th><th>Hari Ini</th><th>Total</th><th>%</th><th>Level</th><th>Bintang</th>
+ ${HABITS.map(h=>`<th>${h.emoji}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+ <div style="display:flex;justify-content:flex-end;margin-top:36px;text-align:center"><div>
+ Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`;
+ setTimeout(()=>window.print(),100)}
+init();
+</script></body></html>
