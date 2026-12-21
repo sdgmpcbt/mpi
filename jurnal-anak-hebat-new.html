@@ -385,18 +385,25 @@ function printAfterImages(){setStatus("Menyiapkan PDF, tunggu foto termuat...");
  imgs.forEach(img=>{if(img.complete)tick();else{img.onload=tick;img.onerror=tick}});
  setTimeout(go,2500)}
 async function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
+ setStatus("Menyiapkan PDF "+r.nama+"...");
  let observasiText="",balasanText="";
+ let balasanEl=document.getElementById("balasanGuru");
+ if(selectedId===id&&balasanEl&&balasanEl.value.trim())balasanText=balasanEl.value.trim();
  try{let q=`&kelas=${encodeURIComponent(r.kelas)}&bulan=${encodeURIComponent(r.bulan)}&tahun=${encodeURIComponent(r.tahun)}`;
   let hasil=await Promise.all([
    fetch(`${API}?action=getTanggapan&password=${PASS}${q}&_=${Date.now()}`),
    fetch(`${API}?action=getBalasan&password=${PASS}${q}&_=${Date.now()}`)]);
   let at=await hasil[0].json(),ab=await hasil[1].json();
-  at=Array.isArray(at)?at:[];ab=Array.isArray(ab)?ab:[];
-  let nama=r.nama.toLowerCase();
-  let ft=at.filter(o=>String(o.nama||"").toLowerCase()===nama);
-  let fb=ab.filter(o=>String(o.nama||"").toLowerCase()===nama);
-  if(ft.length)observasiText=ft[ft.length-1].observasi||"";
-  if(fb.length)balasanText=fb[fb.length-1].balasan||"";
+  at=Array.isArray(at)?at:((at&&at.data)||(at&&at.tanggapan)||[]);
+  ab=Array.isArray(ab)?ab:((ab&&ab.data)||(ab&&ab.balasan)||[]);
+  let nama=r.nama.toLowerCase().trim();
+  let cocok=o=>String(o.nama||"").toLowerCase().trim()===nama
+   &&normKelas(o.kelas)===normKelas(r.kelas)
+   &&String(o.bulan||"").toLowerCase()===String(r.bulan).toLowerCase()
+   &&String(o.tahun||"")===String(r.tahun);
+  let ft=at.filter(cocok),fb=ab.filter(cocok);
+  if(ft.length)observasiText=ft[ft.length-1].observasi||ft[ft.length-1].tanggapan||"";
+  if(!balasanText&&fb.length)balasanText=fb[fb.length-1].balasan||"";
  }catch(e){}
  $("printArea").innerHTML=buildPrintSiswa(r,observasiText,balasanText);printAfterImages()}
 function exportPDFCurrent(){if(!$("nama").value){alert("Pilih siswa dulu");return}
