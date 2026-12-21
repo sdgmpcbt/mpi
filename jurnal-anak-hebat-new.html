@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 10px;
 tr.selected{background:#FFF4E8}#printArea{display:none}
 @media print{body{background:#fff}body>*{display:none!important}#printArea{display:block!important}@page{size:A4;margin:12mm}}
 .print-a4{color:#111;font-size:12px}.print-a4 h1{font-size:19px;font-weight:900;text-align:center}
-.print-a4 table{font-size:10.5px}.print-a4 th,.print-a4 td{border:1px solid #CBD5E1;padding:5px;text-align:center}.print-a4 td.left{text-align:left}
+.print-a4 table{font-size:10.5px}.print-a4 th,.print-a4 td{border:1px solid #CBD5E1;padding:5px;text-align:center}.foto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.foto-item{border:1px solid #CBD5E1;border-radius:10px;padding:6px;break-inside:avoid;page-break-inside:avoid;text-align:center}.foto-item img{width:100%;height:150px;object-fit:cover;border-radius:8px}.foto-cap{font-size:10px;font-weight:800;margin-top:5px}.thumb{width:56px;height:56px;object-fit:cover;border-radius:12px;border:2px solid #fff;cursor:pointer}.thumb-sm{width:42px;height:42px;object-fit:cover;border-radius:9px;cursor:pointer}
 </style></head><body>
 <div class="max-w-7xl mx-auto px-3 md:px-6 py-4">
 <header class="card flex flex-col md:flex-row md:items-center gap-4 justify-between">
@@ -55,7 +55,7 @@ tr.selected{background:#FFF4E8}#printArea{display:none}
 <div class="card"><h2 class="font-black">📱 Ganti HP?</h2><p class="text-xs font-bold text-slate-500 mt-1">Data tersimpan di cloud per bulan. Klik pulihkan untuk menarik lagi.</p>
 <button type="button" class="btn btn-main w-full mt-3" onclick="loadJurnal()">⬇️ Pulihkan dari Cloud (Jika Ganti HP)</button></div></div></section>
 <section class="card"><h2 class="font-black">Rekap Jurnal Bulan Ini</h2>
-<div class="overflow-auto max-h-[360px] mt-2"><table><thead><tr><th>Tgl</th><th>Kebiasaan</th><th>Jam</th><th>Kegiatan</th><th>✓</th></tr></thead><tbody id="rekapBody"></tbody></table></div>
+<div class="overflow-auto max-h-[360px] mt-2"><table><thead><tr><th>Tgl</th><th>Kebiasaan</th><th>Jam</th><th>Kegiatan</th><th>Foto</th><th>✓</th></tr></thead><tbody id="rekapBody"></tbody></table></div>
 <p id="rekapEmpty" class="text-xs font-bold text-slate-500 mt-2 hidden">📭 Belum ada jurnal di bulan ini.</p></section>
 <section class="card"><h2 class="font-black text-lg">👨‍👩‍👧 Tanggapan Orang Tua / Wali</h2>
 <div class="grid md:grid-cols-3 gap-3 mt-3">
@@ -104,9 +104,11 @@ tr.selected{background:#FFF4E8}#printArea{display:none}
 </div>
 <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 p-3 overflow-y-auto" onclick="if(event.target===this)closeDetail()">
 <div class="card max-w-3xl mx-auto my-6" style="max-height:92vh;overflow-y:auto"><div id="detailContent"></div></div></div>
+<div id="fotoModal" class="hidden fixed inset-0 z-[60] bg-black/70 p-3 overflow-y-auto" onclick="if(event.target===this)closeFoto()"><div class="card max-w-2xl mx-auto my-6 text-center"><img id="fotoBesar" alt="Foto bukti kegiatan" style="max-width:100%;max-height:75vh;margin:0 auto;border-radius:14px"><p id="fotoCaption" class="text-sm font-black mt-3"></p><button type="button" class="btn btn-main mt-3" onclick="closeFoto()">✕ Tutup</button></div></div>
 <div id="printArea"></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbzcM2pmhzWcG9swdY_5eLeF1xRobvjd5BF0v8CobzG-KVGf9lRSpZaF9nyZ74Wl3jat/exec";
+const TALLY_FORM_URL="https://tally.so/r/Ge0ebO";
 const PASS="admin123",GURU_PASS=["guru123","admin123"];
 const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const HABITS=[
@@ -142,7 +144,7 @@ function setMode(m){$("modeOrtu").classList.toggle("hidden",m!=="ortu");$("modeG
 function renderPanduan(){$("panduan").innerHTML=HABITS.map(h=>`<div class="rounded-2xl p-3" style="background:${h.bg}"><b>${h.emoji} ${esc(h.name)}</b>
  <p class="text-[11px] font-bold text-slate-500">${esc(h.info)}</p><div class="flex flex-wrap gap-1.5 mt-2">
  ${h.contoh.map((c,i)=>`<button type="button" class="badge bg-white border" onclick="pakaiPanduan('${h.id}',${i})">${esc(c)}</button>`).join("")}</div></div>`).join("")}
-function ensureDay(d){if(!jurnal[d]){jurnal[d]={};HABITS.forEach(h=>jurnal[d][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:""})}return jurnal[d]}
+function ensureDay(d){if(!jurnal[d]){jurnal[d]={};HABITS.forEach(h=>jurnal[d][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:"",foto_url:""})}return jurnal[d]}
 function pakaiPanduan(hid,idx){if(!$("nama").value){alert("Pilih kelas & nama siswa dulu");return}
  if(!canEdit()){alert("Bulan ini terkunci. Minta guru membuka kunci.");return}
  let h=HABITS.find(x=>x.id===hid);ensureDay(tanggalAktif)[hid].checked=true;ensureDay(tanggalAktif)[hid].kegiatan=h.contoh[idx];renderAll();saveJurnal(tanggalAktif,hid)}
@@ -192,11 +194,16 @@ function parseJurnalInto(arr,nama,kelas,bulan,tahun,target){const namaLow=nama.t
   b=String(o.bulan||o.Bulan||"").toLowerCase(),t=String(o.tahun||o.Tahun||"").trim();
   return (n.includes(namaLow)||n.includes(first))&&k===normKelas(kelas)&&b===bulan.toLowerCase()&&(t===String(tahun)||t==="")})
  .forEach(o=>{let tgl=Number(o.tanggal||o.hari||o.tgl||0);if(!tgl)return;
-  if(!target[tgl]){target[tgl]={};HABITS.forEach(h=>target[tgl][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:""})}
+  if(!target[tgl]){target[tgl]={};HABITS.forEach(h=>target[tgl][h.id]={checked:false,mulai:"",berakhir:"",kegiatan:"",foto_url:""})}
   let hid=habitIdFromText(o.kebiasaan||o.habit||o.habitName||o.jenis||"");
-  target[tgl][hid]={checked:(o.checked===true||String(o.checked).toUpperCase()==="TRUE"||String(o.checked)==="1"),
+  let foto=String(o.foto_url||o.foto||o.fotoUrl||o.url_foto||"").trim();
+  let checked=(o.checked===true||String(o.checked).toUpperCase()==="TRUE"||String(o.checked)==="1");
+  let kegiatan=String(o.kegiatan||o.catatan||"");
+  let cur=target[tgl][hid];
+  if(foto&&!checked&&!kegiatan&&!o.mulai&&!o.berakhir&&(cur.checked||cur.kegiatan)){cur.foto_url=foto;return}
+  target[tgl][hid]={checked:checked,
    mulai:formatJam(o.mulai||o.jam_mulai||""),berakhir:formatJam(o.berakhir||o.jam_selesai||o.jam_berakhir||""),
-   kegiatan:String(o.kegiatan||o.catatan||"")}});return target}
+   kegiatan:kegiatan,foto_url:foto||cur.foto_url||""}});return target}
 function statsFor(j,days){let total=0,per={};HABITS.forEach(h=>per[h.id]=0);
  for(let d=1;d<=days;d++)HABITS.forEach(h=>{if(j[d]&&j[d][h.id]&&j[d][h.id].checked){total++;per[h.id]++}});
  let target=days*7,persen=target?Math.round(total/target*100):0;
@@ -219,6 +226,10 @@ function renderAll(){const locked=isLocked(),editable=canEdit(),dim=daysInMonth(
  <input type="time" value="${esc(v.mulai)}" ${editable?"":"disabled"} onchange="updHabit('${h.id}','mulai',this.value)" class="inp">
  <input type="time" value="${esc(v.berakhir)}" ${editable?"":"disabled"} onchange="updHabit('${h.id}','berakhir',this.value)" class="inp">
  <input value="${esc(v.kegiatan)}" ${editable?"":"disabled"} oninput="updHabit('${h.id}','kegiatan',this.value,true)" placeholder="Kegiatan..." class="inp col-span-2 md:col-span-1">
+ </div>
+ <div class="flex flex-wrap items-center gap-2 mt-2">
+ <button type="button" class="btn btn-light" ${editable?"":"disabled"} onclick="bukaFotoTally('${h.id}')">📷 ${v.foto_url?"Ganti Foto":"Upload Foto"}</button>
+ ${v.foto_url?`<img src="${esc(v.foto_url)}" alt="Foto bukti ${esc(h.name)}" class="thumb" loading="lazy" onclick="lihatFoto('${h.id}')" onerror="this.style.display='none'"><a class="badge bg-white border" target="_blank" rel="noopener" href="${esc(v.foto_url)}">Lihat foto</a><span class="text- font-black text-emerald-700">Foto bukti terpasang, klik thumbnail untuk memperbesar</span>`:`<span class="text- font-bold text-slate-500">Belum ada foto bukti</span>`}
  </div></div>`}).join("");
  let st=statsFor(jurnal,dim);$("persen").textContent=st.persen+"%";$("level").textContent=st.level;
  $("bintang").textContent="⭐ "+st.bintang;$("bar").style.width=st.persen+"%";$("totalCentang").textContent=st.total+" / "+st.target;
@@ -226,11 +237,25 @@ function renderAll(){const locked=isLocked(),editable=canEdit(),dim=daysInMonth(
  <div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full" style="width:${dim?st.per[h.id]/dim*100:0}%;background:${h.color}"></div></div>
  <span>${st.per[h.id]}/${dim}</span></div>`).join("");
  let rows=[];for(let d=1;d<=dim;d++)HABITS.forEach(h=>{let v=jurnal[d]&&jurnal[d][h.id];
-  if(v&&(v.checked||v.kegiatan))rows.push(`<tr><td>${d}</td><td>${h.emoji} ${esc(h.name)}</td><td>${esc(v.mulai)}${v.berakhir?" - "+esc(v.berakhir):""}</td><td>${esc(v.kegiatan)}</td><td>${v.checked?"✓":""}</td></tr>`)});
+    if(v&&(v.checked||v.kegiatan||v.foto_url))rows.push(`<tr><td>${d}</td><td>${h.emoji} ${esc(h.name)}</td><td>${esc(v.mulai)}${v.berakhir?" - "+esc(v.berakhir):""}</td><td>${esc(v.kegiatan)}</td><td>${v.foto_url?`<img src="${esc(v.foto_url)}" alt="Foto bukti" class="thumb-sm" loading="lazy" onclick="lihatFoto('${h.id}',${d})" onerror="this.outerHTML='📷'">`:""}</td><td>${v.checked?"✓":""}</td></tr>`)});
  $("rekapBody").innerHTML=rows.join("");$("rekapEmpty").classList.toggle("hidden",rows.length>0)}
 function updHabit(hid,field,val,debounce){if(!$("nama").value){alert("Pilih siswa dulu");renderAll();return}
  ensureDay(tanggalAktif)[hid][field]=val;let key=tanggalAktif+"_"+hid;clearTimeout(saveTimers[key]);
  saveTimers[key]=setTimeout(()=>{saveJurnal(tanggalAktif,hid);renderAll()},debounce?800:150);if(field==="checked")renderAll()}
+ function bukaFotoTally(hid){if(!$("nama").value||!$("kelas").value){alert("Pilih kelas & nama siswa dulu");return}
+ if(!canEdit()){alert("Bulan ini terkunci. Minta guru membuka kunci.");return}
+ let h=HABITS.find(x=>x.id===hid);
+ let q=new URLSearchParams({nama:$("nama").value,kelas:normKelas($("kelas").value),bulan:$("bulan").value,
+  tahun:$("tahun").value,tanggal:String(tanggalAktif),kebiasaan:h.name});
+ window.open(TALLY_FORM_URL+"?"+q.toString(),"_blank");
+ setStatus("Upload foto "+h.name+" di Tally, lalu kembali dan klik Pulihkan dari Cloud 📷")}
+function lihatFotoUrl(url,caption){if(!url)return;$("fotoBesar").src=url;$("fotoCaption").textContent=caption||"Foto bukti kegiatan";
+ $("fotoModal").classList.remove("hidden");document.body.style.overflow="hidden"}
+function lihatFoto(hid,tgl){let d=tgl||tanggalAktif,h=HABITS.find(x=>x.id===hid);
+ let v=jurnal[d]&&jurnal[d][hid];if(!v||!v.foto_url)return;
+ lihatFotoUrl(v.foto_url,h.emoji+" "+h.name+" • "+d+" "+$("bulan").value+" "+$("tahun").value)}
+function lihatFotoDetail(i){let f=(window._detailFotos||[])[i];if(f)lihatFotoUrl(f.url,f.caption)}
+function closeFoto(){$("fotoModal").classList.add("hidden");$("fotoBesar").src="";document.body.style.overflow=""}
 async function postJSON(body){await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)})}
 async function saveJurnal(tgl,hid){if(!canEdit())return;let h=HABITS.find(x=>x.id===hid),v=jurnal[tgl][hid];
  setStatus(`Menyimpan tgl ${tgl} • ${h.name}...`);
@@ -302,6 +327,9 @@ function renderDashboard(){if(!dashRows.length){
 function detailById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;selectedId=id;renderDashboard();
  let heat="";for(let d=1;d<=r.dim;d++){let c=HABITS.filter(h=>r.jurnal[d]&&r.jurnal[d][h.id]&&r.jurnal[d][h.id].checked).length;
   heat+=`<div class="day ${c===7?"full":c>0?"part":""}" style="display:grid;place-items:center;cursor:default">${d}<small>${c}/7</small></div>`}
+   window._detailFotos=[];for(let d=1;d<=r.dim;d++)HABITS.forEach(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];
+  if(v&&v.foto_url)window._detailFotos.push({url:v.foto_url,caption:h.emoji+" "+h.name+" • "+d+" "+r.bulan+" "+r.tahun})});
+ let fotoHtml=window._detailFotos.length?`<h4 class="font-black mt-5">📷 Foto Bukti (${window._detailFotos.length})</h4><div class="grid grid-cols-3 md:grid-cols-4 gap-2 mt-2">${window._detailFotos.map((f,i)=>`<button type="button" class="text-left" onclick="lihatFotoDetail(${i})"><img src="${esc(f.url)}" alt="Foto bukti" loading="lazy" style="width:100%;height:90px;object-fit:cover;border-radius:12px" onerror="this.style.display='none'"><span class="text- font-black text-slate-500">${esc(f.caption)}</span></button>`).join("")}</div>`:`<p class="text-xs font-bold text-slate-400 mt-5">📷 Belum ada foto bukti bulan ini.</p>`;
  $("detailContent").innerHTML=`<div class="flex flex-wrap justify-between gap-2"><div><h3 class="font-black text-xl">${esc(r.nama)}</h3>
  <p class="text-xs font-bold text-slate-500">Kelas ${esc(r.kelas)} • ${esc(r.bulan)} ${esc(r.tahun)} • ${r.persen}% • ${esc(r.level)} • ⭐ ${r.bintang} • Hari ini ${r.hariIni}/7</p></div>
  <div class="flex gap-2"><button type="button" class="btn btn-orange" onclick="exportPDFById(${r.id})">🖨️ Rekap A4</button>
@@ -311,6 +339,7 @@ function detailById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;selectedI
  <div class="grid md:grid-cols-2 gap-3 mt-4">${HABITS.map(h=>`<div class="flex items-center gap-2 text-xs font-black">
  <span class="w-36">${h.emoji} ${esc(h.name)}</span><div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
  <div class="h-full" style="width:${r.dim?r.per[h.id]/r.dim*100:0}%;background:${h.color}"></div></div>${r.per[h.id]}/${r.dim}</div>`).join("")}</div>
+ ${fotoHtml}
  <label class="text-xs font-black block mt-5">Balasan / Apresiasi Guru
  <textarea id="balasanGuru" class="inp mt-1" rows="3" placeholder="Terima kasih Bapak/Ibu, perkembangan ananda..."></textarea></label>
  <button type="button" class="btn btn-main mt-2" onclick="kirimBalasan(${r.id})">Kirim Balasan Guru</button>`;
@@ -326,10 +355,12 @@ function exportCSV(){if(!dashRows.length){alert("Tarik data dulu");return}
   ...HABITS.map(h=>r.per[h.id])].join(",")+"\n");
  let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
  a.download=`Rekap_Kelas_${$("dKelas").value}_${$("dBulan").value}_${$("dTahun").value}.csv`;a.click()}
-function buildPrintSiswa(r,observasiText,balasanText){let body="";
+function buildPrintSiswa(r,observasiText){let body="",fotos=[];
  for(let d=1;d<=r.dim;d++){body+=`<tr><td>${d}</td>`+HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];
-  return`<td>${v&&v.checked?"✓":""}${v&&v.mulai?"<br><small>"+esc(v.mulai)+"</small>":""}</td>`}).join("")
+  if(v&&v.foto_url)fotos.push({d:d,h:h,v:v});
+  return`<td>${v&&v.checked?"✓":""}${v&&v.mulai?"<br><small>"+esc(v.mulai)+"</small>":""}${v&&v.foto_url?"<br><small>📷</small>":""}</td>`}).join("")
   +`<td class="left">${esc(HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];return v&&v.kegiatan?h.emoji+" "+v.kegiatan:""}).filter(Boolean).join("; "))}</td></tr>`}
+ let lampiran=fotos.length?`<h3 style="font-weight:900;margin-top:16px">Lampiran Foto Bukti (${fotos.length} foto)</h3><div class="foto-grid">${fotos.map(f=>`<div class="foto-item"><img src="${esc(f.v.foto_url)}" alt="Foto bukti"><div class="foto-cap">Tgl ${f.d} • ${f.h.emoji} ${esc(f.h.name)}${f.v.kegiatan?"<br>"+esc(f.v.kegiatan):""}</div></div>`).join("")}</div>`:"";
  return`<div class="print-a4"><div style="text-align:center;border-bottom:3px double #0A7A64;padding-bottom:10px;margin-bottom:12px">
  <div style="font-size:11px;letter-spacing:2px;font-weight:900">SD GLOBAL MANDIRI PATROL</div>
  <h1>REKAP JURNAL 7 KEBIASAAN ANAK INDONESIA HEBAT</h1><div style="font-weight:800">${esc(r.bulan)} ${esc(r.tahun)}</div></div>
@@ -339,11 +370,18 @@ function buildPrintSiswa(r,observasiText,balasanText){let body="";
  <td class="left"><b>Persentase</b></td><td class="left">${r.persen}%</td><td class="left"><b>Bintang</b></td><td class="left">⭐ ${r.bintang}</td></tr></table>
  <table><thead><tr><th>Tgl</th>${HABITS.map(h=>`<th>${h.emoji}<br>${esc(h.name)}</th>`).join("")}<th>Kegiatan</th></tr></thead>
  <tbody>${body}</tbody><tfoot><tr><td><b>Total</b></td>${HABITS.map(h=>`<td><b>${r.per[h.id]}/${r.dim}</b></td>`).join("")}<td></td></tr></tfoot></table>
+ ${lampiran}
  ${observasiText?`<h3 style="font-weight:900;margin-top:16px">Tanggapan Orang Tua</h3><div style="border:1px solid #CBD5E1;border-radius:10px;padding:12px;white-space:pre-wrap">${esc(observasiText)}</div>`:""}
  ${balasanText?`<h3 style="font-weight:900;margin-top:16px">Balasan / Apresiasi Guru</h3><div style="border:1px solid #A7F3D0;background:#F0FAF4;border-radius:10px;padding:12px;white-space:pre-wrap">${esc(balasanText)}</div>`:""}
  <div style="display:flex;justify-content:space-between;margin-top:36px;text-align:center">
  <div>Orang Tua / Wali<br><br><br>__________________</div>
  <div>Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`}
+function printAfterImages(){let imgs=[...$("printArea").querySelectorAll("img")];
+ if(!imgs.length){setTimeout(()=>window.print(),100);return}
+ let done=0,printed=false;const go=()=>{if(!printed){printed=true;window.print()}};
+ imgs.forEach(img=>{if(img.complete){done++;if(done>=imgs.length)go()}
+  else{img.onload=img.onerror=()=>{done++;if(done>=imgs.length)go()}}});
+ setTimeout(go,6000)}
 async function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
  let observasiText="",balasanText="";
  try{let q=`&kelas=${encodeURIComponent(r.kelas)}&bulan=${encodeURIComponent(r.bulan)}&tahun=${encodeURIComponent(r.tahun)}`;
@@ -358,13 +396,13 @@ async function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
   if(ft.length)observasiText=ft[ft.length-1].observasi||"";
   if(fb.length)balasanText=fb[fb.length-1].balasan||"";
  }catch(e){}
- $("printArea").innerHTML=buildPrintSiswa(r,observasiText,balasanText);setTimeout(()=>window.print(),100)}
+ $("printArea").innerHTML=buildPrintSiswa(r,observasiText,balasanText);printAfterImages()}
 function exportPDFCurrent(){if(!$("nama").value){alert("Pilih siswa dulu");return}
  let dim=daysInMonth(),st=statsFor(jurnal,dim);
  let r={nama:$("nama").value,kelas:$("kelas").value,bulan:$("bulan").value,tahun:$("tahun").value,dim,jurnal,...st};
  let balasanText=$("balasanGuruView")?$("balasanGuruView").textContent.trim():"";
  if(balasanText.startsWith("Pilih kelas")||balasanText.startsWith("Belum ada")||balasanText.startsWith("Mengecek")||balasanText.startsWith("Balasan guru belum"))balasanText="";
- $("printArea").innerHTML=buildPrintSiswa(r,$("observasi").value,balasanText);setTimeout(()=>window.print(),100)}
+ $("printArea").innerHTML=buildPrintSiswa(r,$("observasi").value,balasanText);printAfterImages()}
 function printRekapKelas(){if(!dashRows.length){alert("Tarik data kelas dulu");return}
  let rows=dashRows.map((r,i)=>`<tr><td>${i+1}</td><td class="left">${esc(r.nama)}</td><td>${r.hariIni}/7</td>
  <td>${r.total}/${r.target}</td><td>${r.persen}%</td><td>${esc(r.level)}</td><td>⭐ ${r.bintang}</td>
@@ -376,6 +414,6 @@ function printRekapKelas(){if(!dashRows.length){alert("Tarik data kelas dulu");r
  ${HABITS.map(h=>`<th>${h.emoji}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
  <div style="display:flex;justify-content:flex-end;margin-top:36px;text-align:center"><div>
  Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`;
- setTimeout(()=>window.print(),100)}
+ printAfterImages()}
 init();
 </script></body></html>
