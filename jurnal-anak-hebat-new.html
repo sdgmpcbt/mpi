@@ -355,7 +355,8 @@ function exportCSV(){if(!dashRows.length){alert("Tarik data dulu");return}
   ...HABITS.map(h=>r.per[h.id])].join(",")+"\n");
  let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
  a.download=`Rekap_Kelas_${$("dKelas").value}_${$("dBulan").value}_${$("dTahun").value}.csv`;a.click()}
-function buildPrintSiswa(r,observasiText){let body="",fotos=[];
+function buildPrintSiswa(r,observasiText,balasanText){let body="",fotos=[];
+ observasiText=String(observasiText||"");balasanText=String(balasanText||"");
  for(let d=1;d<=r.dim;d++){body+=`<tr><td>${d}</td>`+HABITS.map(h=>{let v=r.jurnal[d]&&r.jurnal[d][h.id];
   if(v&&v.foto_url)fotos.push({d:d,h:h,v:v});
   return`<td>${v&&v.checked?"✓":""}${v&&v.mulai?"<br><small>"+esc(v.mulai)+"</small>":""}${v&&v.foto_url?"<br><small>📷</small>":""}</td>`}).join("")
@@ -376,12 +377,13 @@ function buildPrintSiswa(r,observasiText){let body="",fotos=[];
  <div style="display:flex;justify-content:space-between;margin-top:36px;text-align:center">
  <div>Orang Tua / Wali<br><br><br>__________________</div>
  <div>Patrol, ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}<br>Wali Kelas<br><br><br>__________________</div></div></div>`}
-function printAfterImages(){let imgs=[...$("printArea").querySelectorAll("img")];
- if(!imgs.length){setTimeout(()=>window.print(),100);return}
- let done=0,printed=false;const go=()=>{if(!printed){printed=true;window.print()}};
- imgs.forEach(img=>{if(img.complete){done++;if(done>=imgs.length)go()}
-  else{img.onload=img.onerror=()=>{done++;if(done>=imgs.length)go()}}});
- setTimeout(go,6000)}
+function printAfterImages(){setStatus("Menyiapkan PDF, tunggu foto termuat...");
+ let imgs=[...$("printArea").querySelectorAll("img")];
+ let printed=false;const go=()=>{if(!printed){printed=true;setStatus("Membuka dialog PDF...");window.print()}};
+ if(!imgs.length){setTimeout(go,150);return}
+ let done=0;const tick=()=>{done++;if(done>=imgs.length)go()};
+ imgs.forEach(img=>{if(img.complete)tick();else{img.onload=tick;img.onerror=tick}});
+ setTimeout(go,2500)}
 async function exportPDFById(id){let r=dashRows.find(x=>x.id===id);if(!r)return;
  let observasiText="",balasanText="";
  try{let q=`&kelas=${encodeURIComponent(r.kelas)}&bulan=${encodeURIComponent(r.bulan)}&tahun=${encodeURIComponent(r.tahun)}`;
