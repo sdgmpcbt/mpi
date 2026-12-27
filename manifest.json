@@ -1,0 +1,9 @@
+{
+  "name": "SapaChat Messenger",
+  "short_name": "SapaChat",
+  "start_url": "./sapachat.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "description": "Aplikasi chatting real-time berbasis web."
+}
