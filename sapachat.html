@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SapaChat — Real-time Messenger</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 h-dvh flex flex-col overflow-hidden transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 md:px-4 py-2.5 flex items-center justify-between shadow-sm z-20 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <button id="btn-toggle-sidebar" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700" title="Pilih Ruang">
+        ☰
+      </button>
+      <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-base shadow">
+        SC
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <h1 class="font-bold text-base leading-tight">SapaChat</h1>
+          <span id="active-room-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-600/20 text-brand-600 dark:text-brand-100">#umum</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="status-text">Menghubungkan...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button id="btn-sound" title="Suara Notifikasi" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm transition">
+        🔔
+      </button>
+      <button id="btn-change-name" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium transition">
+        Profil
+      </button>
+      <button id="btn-theme" title="Ganti Tema" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm transition">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <div class="flex-1 flex overflow-hidden max-w-6xl w-full mx-auto bg-white dark:bg-slate-900 shadow-xl md:my-3 md:rounded-2xl border border-slate-200 dark:border-slate-800 relative">
+
+    <!-- Sidebar Multi-Room -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-30 w-64 bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ruang Obrolan</span>
+        <button id="btn-close-sidebar" class="md:hidden text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <nav id="room-list" class="flex-1 overflow-y-auto p-2 space-y-1">
+        <!-- Diisi oleh JS -->
+      </nav>
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+        <div class="font-semibold text-slate-700 dark:text-slate-200 truncate" id="sidebar-username">Pengguna</div>
+        <div class="truncate opacity-75" id="sidebar-uid">UID: -</div>
+      </div>
+    </aside>
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-950/40 z-20 hidden md:hidden"></div>
+
+    <!-- Area Chat -->
+    <main class="flex-1 flex flex-col h-full min-w-0">
+      <!-- Daftar Pesan -->
+      <div id="messages-container" class="flex-1 overflow-y-auto p-3 md:p-4 space-y-2.5 bg-slate-50/70 dark:bg-slate-950/50">
+        <div id="loading-state" class="h-full flex flex-col items-center justify-center text-slate-400 text-sm">
+          <p>Memuat percakapan...</p>
+        </div>
+      </div>
+
+      <!-- Banner Mode Reply / Edit -->
+      <div id="context-banner" class="hidden px-4 py-2 bg-brand-50 dark:bg-slate-800/90 border-t border-brand-200 dark:border-slate-700 flex items-center justify-between text-xs shrink-0">
+        <div class="truncate pr-4">
+          <span id="context-label" class="font-bold text-brand-600 dark:text-brand-100"></span>
+          <span id="context-preview" class="text-slate-600 dark:text-slate-300 ml-1"></span>
+        </div>
+        <button id="btn-cancel-context" class="text-slate-500 hover:text-red-500 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Form Input Pesan -->
+      <form id="chat-form" class="p-2.5 md:p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
+        <input
+          id="message-input"
+          type="text"
+          maxlength="1000"
+          placeholder="Tulis pesan di #umum..."
+          autocomplete="off"
+          required
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-950 outline-none text-sm transition"
+        />
+        <button
+          type="submit"
+          id="btn-send"
+          class="px-4 md:px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+        >
+          Kirim
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Modal Profil / Nama -->
+  <div id="name-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <h2 class="text-lg font-bold mb-1">Profil SapaChat</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Masukkan nama tampilan Anda (maksimal 24 karakter).</p>
+      <input
+        id="username-input"
+        type="text"
+        placeholder="Contoh: Afrizal"
+        maxlength="24"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:border-brand-500 outline-none text-sm mb-4"
+      />
+      <button id="btn-save-name" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+        Simpan & Masuk
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase Modular SDK v10 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+      collection, addDoc, onSnapshot, query, where, orderBy, limitToLast,
+      serverTimestamp, updateDoc, deleteDoc, doc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ========================================================
+    // GANTI DENGAN KONFIGURASI FIREBASE PROYEK ANDA
+    // ========================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQE4h86A_rGroZDxKutCHICuzCG4gcbVE",
+      authDomain: "sapachat-web.firebaseapp.com",
+      projectId: "sapachat-web",
+      storageBucket: "sapachat-web.firebasestorage.app",
+      messagingSenderId: "569527776861",
+      appId: "1:569527776861:web:dec8a789ea65c04b8bbfb4"
+    };
+
+    // Inisialisasi App, Auth & Firestore (dengan Offline Persistence)
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    });
+    const messagesRef = collection(db, "sapachat_messages");
+
+    // Daftar Ruang Obrolan (Multi-Room)
+    const ROOMS = [
+      { id: "umum", name: "umum", desc: "Obrolan santai & umum" },
+      { id: "pengumuman", name: "pengumuman", desc: "Informasi penting" },
+      { id: "diskusi", name: "diskusi", desc: "Ruang kerja & kolaborasi" },
+      { id: "tanya-jawab", name: "tanya-jawab", desc: "Bantuan & pertanyaan" },
+    ];
+
+    // Elemen DOM
+    const messagesContainer = document.getElementById("messages-container");
+    const chatForm = document.getElementById("chat-form");
+    const messageInput = document.getElementById("message-input");
+    const btnSend = document.getElementById("btn-send");
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const contextBanner = document.getElementById("context-banner");
+    const contextLabel = document.getElementById("context-label");
+    const contextPreview = document.getElementById("context-preview");
+    const btnCancelContext = document.getElementById("btn-cancel-context");
+    const nameModal = document.getElementById("name-modal");
+    const usernameInput = document.getElementById("username-input");
+    const btnSaveName = document.getElementById("btn-save-name");
+    const btnChangeName = document.getElementById("btn-change-name");
+    const btnTheme = document.getElementById("btn-theme");
+    const btnSound = document.getElementById("btn-sound");
+    const roomListEl = document.getElementById("room-list");
+    const activeRoomBadge = document.getElementById("active-room-badge");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebar-overlay");
+    const btnToggleSidebar = document.getElementById("btn-toggle-sidebar");
+    const btnCloseSidebar = document.getElementById("btn-close-sidebar");
+    const sidebarUsername = document.getElementById("sidebar-username");
+    const sidebarUid = document.getElementById("sidebar-uid");
+
+    // State Aplikasi
+    let currentUser = null;
+    let userName = localStorage.getItem("sapachat_name") || "";
+    let activeRoom = "umum";
+    let unsubscribeRoom = null;
+    let replyTo = null;
+    let editingDocId = null;
+    let soundEnabled = localStorage.getItem("sapachat_sound") !== "off";
+    let unreadCount = 0;
+    let isFirstLoad = true;
+    let isCooldown = false;
+
+    // Web Audio API untuk Notifikasi Suara (tanpa file mp3)
+    function playNotificationSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08); // A5
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    // Update tombol suara
+    function updateSoundIcon() {
+      btnSound.textContent = soundEnabled ? "🔔" : "🔕";
+    }
+    updateSoundIcon();
+    btnSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("sapachat_sound", soundEnabled ? "on" : "off");
+      updateSoundIcon();
+    });
+
+    // Reset judul tab saat tab kembali aktif
+    window.addEventListener("focus", () => {
+      unreadCount = 0;
+      document.title = "SapaChat — Real-time Messenger";
+    });
+
+    // Tema Dark / Light
+    if (localStorage.getItem("sapachat_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+      btnTheme.textContent = "☀️";
+    }
+    btnTheme.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      btnTheme.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("sapachat_theme", isDark ? "dark" : "light");
+    });
+
+    // Sidebar Mobile Toggle
+    function toggleSidebar(show) {
+      if (show) {
+        sidebar.classList.remove("-translate-x-full");
+        sidebarOverlay.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        sidebarOverlay.classList.add("hidden");
+      }
+    }
+    btnToggleSidebar.addEventListener("click", () => toggleSidebar(true));
+    btnCloseSidebar.addEventListener("click", () => toggleSidebar(false));
+    sidebarOverlay.addEventListener("click", () => toggleSidebar(false));
+
+    // Render Daftar Room
+    function renderRooms() {
+      roomListEl.innerHTML = "";
+      ROOMS.forEach(room => {
+        const isActive = room.id === activeRoom;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left px-3 py-2 rounded-xl transition flex flex-col ${
+          isActive
+            ? "bg-brand-600 text-white shadow-sm"
+            : "hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"
+        }`;
+        btn.innerHTML = `
+          <span class="font-semibold text-sm"># ${room.name}</span>
+          <span class="text-[11px] truncate ${isActive ? "text-brand-100" : "text-slate-400"}">${room.desc}</span>
+        `;
+        btn.onclick = () => {
+          if (activeRoom !== room.id) {
+            activeRoom = room.id;
+            activeRoomBadge.textContent = `#${room.name}`;
+            messageInput.placeholder = `Tulis pesan di #${room.name}...`;
+            cancelContext();
+            renderRooms();
+            subscribeToRoom(room.id);
+          }
+          toggleSidebar(false);
+        };
+        roomListEl.appendChild(btn);
+      });
+    }
+
+    // Status Internet Browser
+    function updateOnlineStatus() {
+      if (navigator.onLine) {
+        statusDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        statusText.textContent = "Online • Tersinkronisasi";
+      } else {
+        statusDot.className = "w-2 h-2 rounded-full bg-amber-500";
+        statusText.textContent = "Offline • Mode Cache";
+      }
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    // Profil / Nama
+    function updateProfileUI() {
+      sidebarUsername.textContent = userName || "Pengguna";
+      if (currentUser) {
+        sidebarUid.textContent = `UID: ${currentUser.uid.slice(0, 10)}...`;
+      }
+    }
+    if (!userName) nameModal.classList.remove("hidden");
+    btnChangeName.addEventListener("click", () => {
+      usernameInput.value = userName;
+      nameModal.classList.remove("hidden");
+    });
+    btnSaveName.addEventListener("click", () => {
+      const val = usernameInput.value.trim();
+      if (val) {
+        userName = val;
+        localStorage.setItem("sapachat_name", userName);
+        updateProfileUI();
+        nameModal.classList.add("hidden");
+      }
+    });
+
+    // Batal Reply / Edit
+    function cancelContext() {
+      replyTo = null;
+      editingDocId = null;
+      contextBanner.classList.add("hidden");
+      btnSend.textContent = "Kirim";
+      messageInput.value = "";
+    }
+    btnCancelContext.addEventListener("click", cancelContext);
+
+    // Helper Tanggal & Waktu
+    function getDateLabel(timestamp) {
+      if (!timestamp) return "Hari ini";
+      const d = timestamp.toDate();
+      const today = new Date();
+      const yesterday = new Date();
+      yesterday.setDate(today.getDate() - 1);
+      if (d.toDateString() === today.toDateString()) return "Hari ini";
+      if (d.toDateString() === yesterday.toDateString()) return "Kemarin";
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+    function formatTime(timestamp) {
+      if (!timestamp) return "...";
+      return timestamp.toDate().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Subscribe ke Room Aktif (limitToLast 50 pesan agar hemat kuota)
+    function subscribeToRoom(roomId) {
+      if (unsubscribeRoom) unsubscribeRoom();
+      isFirstLoad = true;
+      messagesContainer.innerHTML = `<div class="h-full flex items-center justify-center text-slate-400 text-sm">Memuat #${roomId}...</div>`;
+
+      const q = query(
+        messagesRef,
+        where("room", "==", roomId),
+        orderBy("createdAt", "asc"),
+        limitToLast(50)
+      );
+
+      unsubscribeRoom = onSnapshot(q, (snapshot) => {
+        if (!isFirstLoad) {
+          snapshot.docChanges().forEach((change) => {
+            if (change.type === "added") {
+              const data = change.doc.data();
+              if (currentUser && data.senderId !== currentUser.uid) {
+                playNotificationSound();
+                if (document.hidden) {
+                  unreadCount++;
+                  document.title = `(${unreadCount}) SapaChat`;
+                }
+              }
+            }
+          });
+        }
+        isFirstLoad = false;
+
+        messagesContainer.innerHTML = "";
+        if (snapshot.empty) {
+          messagesContainer.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-slate-400 text-sm text-center p-6">
+              <p class="font-semibold mb-1">Belum ada pesan di #${roomId}</p>
+              <p>Mulai obrolan pertama Anda sekarang!</p>
+            </div>`;
+          return;
+        }
+
+        let lastDateLabel = "";
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const isMe = currentUser && data.senderId === currentUser.uid;
+          const dateLabel = getDateLabel(data.createdAt);
+
+          if (dateLabel !== lastDateLabel) {
+            const divider = document.createElement("div");
+            divider.className = "flex justify-center my-2";
+            divider.innerHTML = `<span class="text-[11px] font-medium px-3 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${dateLabel}</span>`;
+            messagesContainer.appendChild(divider);
+            lastDateLabel = dateLabel;
+          }
+
+          const wrapper = document.createElement("div");
+          wrapper.className = `flex flex-col ${isMe ? "items-end" : "items-start"} group`;
+
+          let replyHtml = "";
+          if (data.replyTo) {
+            replyHtml = `
+              <div class="mb-1.5 px-2.5 py-1 rounded-lg text-[11px] border-l-2 ${
+                isMe
+                  ? "bg-brand-700/60 border-white/60 text-brand-50"
+                  : "bg-slate-100 dark:bg-slate-900 border-brand-500 text-slate-600 dark:text-slate-300"
+              }">
+                <div class="font-semibold">${escapeHtml(data.replyTo.senderName)}</div>
+                <div class="truncate">${escapeHtml(data.replyTo.text)}</div>
+              </div>`;
+          }
+
+          const bubble = document.createElement("div");
+          bubble.className = `max-w-[85%] md:max-w-[70%] rounded-2xl px-3.5 py-2 shadow-sm ${
+            isMe
+              ? "bg-brand-600 text-white rounded-br-sm"
+              : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-bl-sm"
+          }`;
+          bubble.innerHTML = `
+            ${!isMe ? `<div class="text-[11px] font-bold text-brand-600 dark:text-brand-100 mb-0.5">${escapeHtml(data.senderName || "Anonim")}</div>` : ""}
+            ${replyHtml}
+            <div class="text-sm leading-relaxed break-words whitespace-pre-wrap">${escapeHtml(data.text)}</div>
+            <div class="flex items-center justify-end gap-1.5 mt-1 text-[10px] ${isMe ? "text-brand-100" : "text-slate-400"}">
+              ${data.editedAt ? `<span class="italic">diedit</span>` : ""}
+              <span>${formatTime(data.createdAt)}</span>
+            </div>`;
+
+          const actions = document.createElement("div");
+          actions.className = "flex items-center gap-2.5 mt-0.5 px-1 opacity-0 group-hover:opacity-100 transition text-[11px] text-slate-400";
+
+          const replyBtn = document.createElement("button");
+          replyBtn.textContent = "Balas";
+          replyBtn.className = "hover:text-brand-600";
+          replyBtn.onclick = () => {
+            editingDocId = null;
+            replyTo = { senderName: data.senderName || "Anonim", text: data.text };
+            contextLabel.textContent = `Membalas ${replyTo.senderName}:`;
+            contextPreview.textContent = replyTo.text;
+            contextBanner.classList.remove("hidden");
+            btnSend.textContent = "Kirim";
+            messageInput.focus();
+          };
+          actions.appendChild(replyBtn);
+
+          if (isMe) {
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.className = "hover:text-amber-500";
+            editBtn.onclick = () => {
+              replyTo = null;
+              editingDocId = docSnap.id;
+              contextLabel.textContent = "Mengedit pesan:";
+              contextPreview.textContent = data.text;
+              contextBanner.classList.remove("hidden");
+              messageInput.value = data.text;
+              btnSend.textContent = "Simpan";
+              messageInput.focus();
+            };
+            actions.appendChild(editBtn);
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "Hapus";
+            delBtn.className = "hover:text-red-500";
+            delBtn.onclick = async () => {
+              if (confirm("Hapus pesan ini?")) {
+                await deleteDoc(doc(db, "sapachat_messages", docSnap.id));
+              }
+            };
+            actions.appendChild(delBtn);
+          }
+
+          wrapper.appendChild(bubble);
+          wrapper.appendChild(actions);
+          messagesContainer.appendChild(wrapper);
+        });
+
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, (error) => {
+        console.error("Firestore Error:", error);
+        statusDot.className = "w-2 h-2 rounded-full bg-red-500";
+        statusText.textContent = "Gagal memuat (cek Rules / Index)";
+      });
+    }
+
+    // Kirim atau Edit Pesan (dengan Anti-Spam 1.5 detik)
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      if (!userName) {
+        nameModal.classList.remove("hidden");
+        return;
+      }
+      if (isCooldown) return;
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      isCooldown = true;
+      btnSend.disabled = true;
+      setTimeout(() => { isCooldown = false; btnSend.disabled = false; }, 1500);
+
+      try {
+        if (editingDocId) {
+          await updateDoc(doc(db, "sapachat_messages", editingDocId), {
+            text,
+            editedAt: serverTimestamp()
+          });
+          cancelContext();
+        } else {
+          const payload = {
+            room: activeRoom,
+            text,
+            senderId: currentUser.uid,
+            senderName: userName,
+            createdAt: serverTimestamp()
+          };
+          if (replyTo) payload.replyTo = replyTo;
+          cancelContext();
+          await addDoc(messagesRef, payload);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Gagal mengirim pesan. Pastikan Anonymous Auth & Firestore Rules sudah aktif.");
+      }
+    });
+
+    // Jalankan Anonymous Auth
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        updateOnlineStatus();
+        updateProfileUI();
+        renderRooms();
+        subscribeToRoom(activeRoom);
+      } else {
+        signInAnonymously(auth).catch((err) => {
+          console.error("Auth Error:", err);
+          statusDot.className = "w-2 h-2 rounded-full bg-red-500";
+          statusText.textContent = "Aktifkan Anonymous Auth di Firebase";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
